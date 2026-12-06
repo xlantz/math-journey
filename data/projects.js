@@ -1,207 +1,229 @@
 /* Claude's project ideas. One entry per project; the Projects page and chapter pages read this.
-   Fields: id, chapter, section ("2.1" or "capstone"), title, time, materials, skills,
+   Every project is practical and about real people: who it helps, what you hand them, and
+   the math that backs it. They can be done anywhere, not only at home.
+   Fields: id, chapter, section ("2.1" or "capstone"), title, who (the real person or group it
+   helps), deliverable (what you hand them), time, materials, skills,
    parts: [{h, steps: [...]}], formula (optional), explain, mastery: [...], stretch (optional),
    submit (capstone), rubric (capstone). */
 window.PROJECTS = [
 {
   id: "ch2-2-1", chapter: 2, section: "2.1",
-  title: "Map your home on a coordinate plane",
-  time: "1.5 to 2 hrs",
-  materials: "Tape measure, graph paper, ruler, pencil, Desmos.",
-  skills: "Plotting ordered pairs in all four quadrants, the distance formula, the midpoint formula, graphing an equation by plotting points, finding x- and y-intercepts.",
+  title: "Find the fair meeting spot",
+  who: "Two or three friends or family members who live in different places and want to meet up.",
+  deliverable: "A one-page map with everyone's coordinates, the halfway point, and a suggested place to meet, sent to the group.",
+  time: "About 1.5 hrs",
+  materials: "A maps app (screenshot of your area), graph paper or a printed grid, ruler, Desmos.",
+  skills: "Plotting ordered pairs in all four quadrants, the distance formula, the midpoint formula, graphing a line from a table, finding x- and y-intercepts.",
   parts: [
-    { h: "Part A: Build the map (30 min)", steps: [
-      "Pick one room. Choose a spot near the middle as the origin (0, 0), such as a rug corner or table leg. Choose which wall direction is +x and which is +y.",
-      "Measure 8 to 10 objects (door, bed corners, lamp, window edges, outlets) from the origin, in feet or inches. Objects behind or left of the origin get negative coordinates, so make sure you land something in <b>every quadrant</b>.",
-      "Plot them on graph paper with a scale (for example, 1 square = 1 ft). Label each point with its name and coordinates."
+    { h: "Part A: Put people on the grid (20 min)", steps: [
+      "Screenshot a map that shows where each person lives. Pick a central landmark (a main intersection or your home) as the origin (0, 0), with east as +x and north as +y, 1 grid square = 1 mile (or 1 block).",
+      "Read off each person's coordinates, plus 3 or 4 places people actually go (work, school, a favorite café). Get at least one point in <b>every quadrant</b>."
     ] },
-    { h: "Part B: Distances and midpoints (30 min)", steps: [
-      "Pick 4 pairs of objects. Use the distance formula to predict the straight-line distance between each pair.",
-      "Measure the real distance with the tape measure. Record predicted, measured, and percent difference in a table.",
-      "Find the midpoint between 2 pairs with the midpoint formula. Go stand at (or put a coin on) that spot, and measure to confirm it really is halfway."
+    { h: "Part B: Meet halfway (30 min)", steps: [
+      "For the two people who meet most often, use the <b>midpoint formula</b> to find the exact halfway point. Find a real café, park, or restaurant near it.",
+      "Use the <b>distance formula</b> to compute each person's straight-line distance to that spot, so you can show it's fair.",
+      "Compare with the driving or walking distance the maps app gives. Write one sentence on why the app's number is always longer."
     ] },
-    { h: "Part C: A path through the room (30 min)", steps: [
-      "Write an equation for a straight path across your room, such as y = 0.5x − 2. Make a table of at least 5 points and graph it on your map.",
-      "Find its x- and y-intercepts by hand (set y = 0, then x = 0). Tape a piece of string along the line on the floor and check which objects it passes near.",
-      "Repeat with one curved path, such as y = x² − 4 or y = |x| − 3, plotting at least 7 points."
+    { h: "Part C: Who's in range? (30 min)", steps: [
+      "A pizza place or pharmacy near you delivers within a set radius (say 3 miles). Put it on your grid and use the distance formula to decide, for each person, in or out of range.",
+      "A straight road or bus line runs through town. Write it as an equation (for example y = 0.5x − 2), make a table, and graph it. Find its intercepts: where it crosses your two main streets (the axes)."
     ] }
   ],
   formula: "d = √((x₂ − x₁)² + (y₂ − y₁)²)     M = ((x₁ + x₂) / 2, (y₁ + y₂) / 2)",
-  explain: "In 3 to 5 sentences, explain why the distance formula is just the Pythagorean theorem. Draw the right triangle for one of your pairs and label its legs with numbers from your map.",
+  explain: "Show the group, in 3 to 5 sentences and one drawing, why the straight-line distance formula is just the Pythagorean theorem: the east-west gap and north-south gap are the legs.",
   mastery: [
-    "Map with 8+ labeled points, at least one in each quadrant and one on an axis",
-    "Distance table with 4 predicted vs measured values, each within about 5%",
-    "2 midpoints computed and physically checked",
-    "One linear and one nonlinear path graphed from a table, intercepts found by hand",
-    "Desmos screenshot matching your hand graph",
-    "Explain-why paragraph with labeled triangle"
+    "Map with every person and place labeled, at least one point in each quadrant",
+    "Midpoint found and matched to a real meeting place",
+    "Straight-line distances computed and compared with the maps app",
+    "In-range or out-of-range decided for every person with the distance formula",
+    "A road graphed from a table with both intercepts found by hand",
+    "Map sent to the group, with the Pythagorean explanation"
   ],
-  stretch: "Your phone's map app uses latitude and longitude, which is a coordinate system too. Pick 3 nearby places and plot them using their coordinates (rounded) on a small grid."
+  stretch: "Use real latitude and longitude for 3 places (rounded to 2 decimals) as coordinates. Why does the distance formula give an answer in degrees, and why is it only roughly right?"
 },
 {
   id: "ch2-2-2", chapter: 2, section: "2.2",
-  title: "Phone plan and recipe equation solver",
+  title: "Which plan actually saves money?",
+  who: "A friend or family member deciding between two phone plans, gyms, streaming bundles, or ride options.",
+  deliverable: "A short recommendation with a graph: \"Plan A is cheaper until you use more than ___; after that, Plan B.\"",
   time: "1 to 1.5 hrs",
-  materials: "Two real bills or price lists (phone, streaming, gym, ride-share), a recipe, graph paper.",
-  skills: "Solving linear equations (including fractions and variables on both sides), rational equations that reduce to linear, slope, writing equations of lines (point-slope, slope-intercept, standard), parallel and perpendicular lines.",
+  materials: "Two real price plans (ask the person which choice they're stuck on), graph paper or Desmos, a tape measure for Part C.",
+  skills: "Solving linear equations (including fractions and variables on both sides), slope, writing equations of lines (point-slope, slope-intercept, standard), parallel and perpendicular lines.",
   parts: [{ h: "Steps", steps: [
-    "<b>Break-even (30 min).</b> Find two plans with a fixed fee plus a per-unit cost (for example, a gym at $10/month + $5/class vs $40/month unlimited). Write each as a linear equation, set them equal, and solve by hand for the break-even point. Graph both lines and mark where they cross.",
-    "<b>Scale a recipe (20 min).</b> Take a recipe that serves 4. Write and solve an equation with fractions, such as (3/4)x + 1/2 = 5, to find how many batches you can make with the flour you actually have. Clear the fractions by multiplying by the LCD and show every step.",
-    "<b>Lines on the wall (25 min).</b> Pick a staircase, ramp, or roof line. Measure rise and run, compute the slope, and write the line's equation in all three forms. Then write the equation of a line parallel to it through (0, 3) and one perpendicular to it through the origin. Graph all three."
+    "<b>Interview (10 min).</b> Ask the person how much they use the thing each month (data, gym visits, rides). That's your x.",
+    "<b>Break-even (30 min).</b> Write each plan as cost = fixed fee + rate × x. Set the two equal and solve by hand for the break-even point. Graph both lines and mark where they cross. Then tell the person which plan wins at <i>their</i> usage.",
+    "<b>Fractions in real life (15 min).</b> A coworker splits a bill: they pay ⅓ of it plus a $12 share of the tip, and that came to $47. Write (1/3)x + 12 = 47, clear the fraction, and find the full bill. Make up one more from something that actually happened to you.",
+    "<b>Is this ramp legal? (25 min).</b> Wheelchair ramps in the US must have a slope no steeper than 1/12 (1 inch of rise per 12 inches of run). Measure a ramp at a store, library, or school. Compute its slope, decide if it passes, and write its line in point-slope, slope-intercept, and standard form. Then write the line of a parallel handrail 3 ft higher, and a perpendicular line through the bottom of the ramp."
   ] }],
-  explain: "Why do perpendicular slopes multiply to −1? Use your graph: rotate your slope triangle 90° and explain what happens to rise and run.",
+  explain: "Explain to the person, without the word \"slope,\" what the steeper line on your graph means for their wallet. Then explain why perpendicular slopes multiply to −1 by rotating your ramp's slope triangle 90°.",
   mastery: [
-    "Two cost equations, break-even solved algebraically and confirmed on a graph",
-    "Fraction equation solved by clearing the LCD, with a check by substitution",
-    "One measured slope written in point-slope, slope-intercept, and standard form",
-    "Parallel and perpendicular lines found and graphed",
-    "Explain-why paragraph"
+    "Two real plans written as equations, break-even solved and confirmed on a graph",
+    "A clear recommendation given to the person at their actual usage",
+    "A fraction equation from real life solved by clearing the LCD and checked",
+    "A real ramp measured, judged against 1:12, and written in three forms",
+    "Parallel and perpendicular lines found",
+    "Explain-why answers in plain words"
   ]
 },
 {
   id: "ch2-2-3", chapter: 2, section: "2.3",
-  title: "Model real household problems",
+  title: "Plan a group outing that adds up",
+  who: "A group of friends, coworkers, or family planning a dinner, road trip, or party and splitting the cost.",
+  deliverable: "A one-page plan for the group: cost per person, departure times, and the most you can spend, with the math shown underneath.",
   time: "About 1.5 hrs",
-  materials: "Tape measure, a timer, a recent receipt or utility bill.",
-  skills: "Translating words into a linear equation, using formulas (perimeter, area, distance = rate × time), solving a formula for a given variable.",
+  materials: "Real prices for the outing (venue, gas, food), a maps app for distances and drive times, a receipt with tax and tip.",
+  skills: "Translating words into a linear equation, using formulas (distance = rate × time, perimeter, area), solving a formula for a given variable.",
   parts: [{ h: "Steps", steps: [
-    "<b>Distance-rate-time (25 min).</b> Walk a measured stretch (a hallway or 50 ft of sidewalk) and time it. Compute your rate. Solve d = rt for t, then predict how long a trip to a known place (store, park) would take. Walk it and compare.",
-    "<b>Fence or frame problem (25 min).</b> You have a fixed length of string (say 20 ft) to border a rectangular area whose length is 2 ft more than twice the width. Write and solve the equation, then actually lay the string out on the floor to check.",
-    "<b>Your own word problem (30 min).</b> Write a word problem from your life (a bill, savings goal, tip, or mixing two drinks/cleaners at different strengths). Solve it, then rewrite the key formula solved for a different variable, such as solving A = P(1 + rt) for r."
+    "<b>Split the cost (25 min).</b> The outing has a fixed cost (a rental, a cabin, a party room) plus a per-person cost (food, tickets). Write total = fixed + rate × n. Then solve for how many people must come so each person pays no more than an amount the group picks.",
+    "<b>Leave on time (25 min).</b> Two cars leave from different places toward the same destination. Use d = rt to work out when each must leave so they arrive together. Solve the formula for t first. Check your times against the maps app.",
+    "<b>Undo the receipt (20 min).</b> A receipt shows only the total after 8% tax and a 20% tip on the pre-tax amount. Write total = p + 0.08p + 0.20p, solve for p, and check it against a real receipt.",
+    "<b>Your own (20 min).</b> Write a word problem from the outing itself (sharing gas, how many pizzas, a mixing problem for punch) and solve it with variables defined and units on every number."
   ] }],
-  explain: "A model is only as good as its assumptions. List 2 assumptions your walking-time model made and how each could make the prediction wrong.",
+  explain: "Every model makes assumptions. Name 2 assumptions in your drive-time model (steady speed? no stops?) and tell the group how each could make you late.",
   mastery: [
-    "Walking prediction vs actual time, with percent error",
-    "Rectangle equation set up from words, solved, and laid out physically",
-    "One original word problem: variables defined, equation, solution, check",
-    "One formula rearranged for a different variable",
-    "Explain-why paragraph"
+    "Cost-per-person equation solved for the number of people",
+    "Departure times from d = rt, checked against a maps app",
+    "Pre-tax price recovered from a real receipt",
+    "One original word problem with variables, units, and a check",
+    "Plan shared with the group",
+    "Explain-why answer about assumptions"
   ]
 },
 {
   id: "ch2-2-4", chapter: 2, section: "2.4",
-  title: "Rotations with i on a paper plane",
+  title: "Be the sound engineer: complex numbers in speakers",
+  who: "Anyone setting up speakers (a friend's car audio, a church or event sound system), and the electricians and engineers who use complex numbers every day.",
+  deliverable: "A one-page cheat sheet that explains to a non-math friend why two speakers wired together change the load on an amplifier, with the complex-number math as proof.",
   time: "1 to 1.5 hrs",
-  materials: "Graph paper, a paper arrow (cut from cardstock) or a pen, a protractor if you have one.",
+  materials: "Paper, a calculator, a speaker label if you have one (it shows ohms, Ω). Optional: a 5-minute video on AC impedance.",
   skills: "Writing square roots of negatives with i, plotting complex numbers, adding, subtracting, multiplying, and dividing complex numbers (conjugates), simplifying powers of i.",
   parts: [{ h: "Steps", steps: [
-    "<b>Build the complex plane (15 min).</b> Draw a grid with a real axis (horizontal) and imaginary axis (vertical). Plot 6 complex numbers, such as 3 + 2i, −1 + 4i, and −√(−16).",
-    "<b>Multiplying by i is a quarter-turn (25 min).</b> Place your paper arrow from the origin to 3 + 2i. Multiply by i by hand, plot the result, and turn the arrow to point at it. Repeat four times and record what you see. Use this to explain why i⁴ = 1, then simplify i²⁷ and i¹⁰⁰ by dividing the exponent by 4.",
-    "<b>Adding is sliding (15 min).</b> Show (3 + 2i) + (1 − 4i) by drawing the arrows tip to tail.",
-    "<b>Division drill (20 min).</b> Divide 3 tricky pairs, such as (5 + 3i)/(2 − i), using the conjugate. Check each by multiplying back."
+    "<b>The real-world idea (10 min).</b> In AC circuits, engineers write a speaker's opposition to current (its impedance) as a complex number Z = R + Xi, where R is resistance and X is reactance, both in ohms. Its size is |Z| = √(R² + X²). Plot Z = 8 + 6i on the complex plane and show |Z| = 10 Ω.",
+    "<b>Current from a 12-volt source (20 min).</b> Current is I = V / Z. Compute 12 / (8 + 6i) by multiplying by the conjugate. You should get 0.96 − 0.72i amps. Check: its size should be 12 ÷ 10 = 1.2 amps.",
+    "<b>Two speakers (20 min).</b> In series, impedances add: (8 + 6i) + (4 − 3i). In parallel, Z = Z₁Z₂ / (Z₁ + Z₂). Compute both for two identical 8 + 6i speakers, and explain which wiring is harder on the amplifier.",
+    "<b>Quarter-turns (15 min).</b> Game and animation programmers rotate things by multiplying by i. Rotate the point 3 + 2i by i four times, plot each, and use the pattern to simplify i²⁷ and i¹⁰⁰."
   ] }],
-  explain: "Why does multiplying by the conjugate always produce a real number? Write (a + bi)(a − bi) out in general and explain each step.",
+  explain: "Why does multiplying by the conjugate always give a real number? Write (a + bi)(a − bi) out in general and explain each step to your friend.",
   mastery: [
-    "Complex plane with 6 correctly plotted numbers",
-    "Four rotations by i drawn, with the pattern of powers of i explained",
-    "Tip-to-tail addition diagram",
-    "3 divisions with conjugates, each checked by multiplication",
-    "Explain-why paragraph with the general proof"
+    "Impedance plotted and its size found with the Pythagorean theorem",
+    "Current found by dividing complex numbers with the conjugate, and checked",
+    "Series and parallel impedances computed and compared",
+    "Four rotations by i drawn, with powers of i simplified",
+    "Cheat sheet explained to someone who isn't studying math",
+    "General proof for the conjugate"
   ]
 },
 {
   id: "ch2-2-5", chapter: 2, section: "2.5",
-  title: "Ball-toss parabola",
+  title: "Price a bake sale and coach a free throw",
+  who: "A school, club, or charity running a bake sale or fundraiser, and a friend or kid practicing basketball.",
+  deliverable: "A pricing sheet for the organizers (\"charge $___ to raise $___\") and a short video breakdown for the player of how high and how long the ball flies.",
   time: "About 2 hrs",
-  materials: "A small ball, phone with slow-motion video, painter's tape and tape measure to mark heights on a wall, scissors and a sheet of paper.",
+  materials: "A phone with slow-motion video, a ball and a hoop (or any wall with a marked height), a tape measure, Desmos.",
   skills: "Solving quadratics by factoring, the square root property, completing the square, and the quadratic formula; using the discriminant; the Pythagorean theorem.",
   parts: [{ h: "Steps", steps: [
-    "<b>Drop test (25 min).</b> Mark heights every foot on a wall with tape. Drop the ball from a measured height h (in feet). A dropped object follows height = h − 16t². Set it to 0 and use the <b>square root property</b> to predict the fall time. Film in slow motion and compare to the real time (count frames, or use the video scrubber).",
-    "<b>Toss test (35 min).</b> Toss the ball up from hand height h₀ and film it. Measure the total time T until it hits the floor. In height = −16t² + v₀t + h₀, plug in t = T and height = 0 and solve for v₀. Then use the <b>quadratic formula</b> to predict both times the ball passes a tape mark (say 6 ft). Check against the video. Use the <b>discriminant</b> to find a mark the ball never reaches.",
-    "<b>Box problem (25 min).</b> You want an open box with a base area of 24 square inches. Start from a rectangular sheet whose length is 2 inches more than its width, and cut 1-inch squares from each corner. Write a quadratic for the base area, solve it by <b>completing the square</b>, then make the box from paper and measure.",
-    "<b>Factoring check (10 min).</b> Solve one quadratic from step 3 or your own by factoring as well, and confirm you get the same answers.",
-    "<b>Pythagorean check (10 min).</b> Measure the width and height of your TV or laptop screen and use a² + b² = c² to predict the advertised diagonal."
+    "<b>Price the sale (30 min).</b> Organizers estimate that at a price of p dollars they'll sell 100 − 10p items. Revenue is p(100 − 10p). Find the prices that raise exactly $210 by <b>factoring</b>. Find the best price by <b>completing the square</b>. Use the <b>discriminant</b> to show whether $300 is even possible. Write the advice in one sentence for the organizers.",
+    "<b>Drop test (20 min).</b> Drop a ball from a measured height h (in feet). It follows height = h − 16t². Set it to 0 and use the <b>square root property</b> to predict the fall time, then check it in slow motion.",
+    "<b>Free throw (40 min).</b> Film a friend's shot from the side. Measure the release height h₀ and the time T until the ball would hit the floor (or estimate it from the video). Use height = −16t² + v₀t + h₀ to find v₀. Then use the <b>quadratic formula</b> to find both times the ball is at rim height, 10 ft. If the discriminant is negative, the shot can never reach the rim: tell the player what that means.",
+    "<b>TV for a friend (10 min).</b> A friend's wall space is 48 in wide and 30 in tall. Use a² + b² = c² to find the biggest advertised TV size (the diagonal) that fits."
   ] }],
-  explain: "Derive the quadratic formula yourself by completing the square on ax² + bx + c = 0. Write one sentence explaining each step. This is your first full derivation.",
+  explain: "Derive the quadratic formula yourself by completing the square on ax² + bx + c = 0. Write one sentence per step, as if you were teaching it.",
   mastery: [
-    "Drop-time prediction vs video, with percent error",
-    "v₀ found, two crossing times predicted and checked on video",
-    "A height that gives a negative discriminant, and what that means physically",
-    "Paper box built from a completed-the-square solution",
-    "All four solving methods used at least once",
-    "Quadratic formula derivation in your own words"
+    "Fundraiser prices found by factoring, best price by completing the square",
+    "Discriminant used to answer whether a revenue goal is possible",
+    "Drop-time prediction checked with slow-motion video",
+    "Free-throw v₀ found and rim-height times computed with the quadratic formula",
+    "TV size found with the Pythagorean theorem",
+    "Quadratic formula derived in your own words"
   ]
 },
 {
   id: "ch2-2-6", chapter: 2, section: "2.6",
-  title: "Pendulum and the square-root equation",
+  title: "The formulas police, painters, and investors use",
+  who: "Drivers (how police estimate speed from skid marks), roommates or coworkers sharing a job, and anyone tracking savings or a home's price.",
+  deliverable: "A 3-card \"real formulas\" set: each card has a real situation, the equation, the solved answer, and one line on what it means for the person.",
   time: "About 1.5 hrs",
-  materials: "String, a key ring or washer, tape, a phone stopwatch, a measuring cup, a cube-shaped box or container.",
-  skills: "Radical equations (and extraneous solutions), rational exponents, factoring by grouping, absolute value equations, equations in quadratic form, rational equations.",
+  materials: "Paper or index cards, a phone timer, a calculator, Desmos.",
+  skills: "Radical equations (and extraneous solutions), rational exponents, rational equations, absolute value equations, factoring by grouping, equations in quadratic form.",
   parts: [{ h: "Steps", steps: [
-    "<b>One-second pendulum (35 min).</b> A pendulum's swing time (one full back-and-forth) is T = 2π√(L/32), with L in feet and T in seconds. Solve this radical equation for L so that T = 1 second, and also T = 2 seconds. Build both with string and keys, time 10 swings, and divide by 10. Then solve √(L + 3) = L − 3 by hand and show which answer is extraneous, and why squaring created it.",
-    "<b>Rational exponents (15 min).</b> Fill a cube-shaped container with water using a measuring cup to find its volume V (1 cup ≈ 14.44 cubic inches). Predict the side length with s = V^(1/3), then measure it.",
-    "<b>Two workers (15 min).</b> Time how long it takes you to fold a load of laundry or wash dishes. Estimate how long someone else would take. Write and solve the rational equation 1/a + 1/b = 1/t for how long it takes together.",
-    "<b>Mixed drill (20 min).</b> Solve one of each by hand: an absolute value equation (|2x − 5| = 9), factoring by grouping (x³ + 3x² − 4x − 12 = 0), and quadratic in form (x⁴ − 13x² + 36 = 0). Check each in Desmos by graphing both sides and reading the intersections."
+    "<b>Skid marks (25 min).</b> Accident investigators use s = √(30df): speed s in mph, skid length d in feet, and road drag factor f (about 0.7 on dry asphalt). Find the speed for 100 ft of skid. Then solve the radical equation for d: how long a skid would a car going 35 mph leave? Then solve √(x + 3) = x − 3 by hand and show which answer is extraneous, and why squaring created it.",
+    "<b>Sharing the work (20 min).</b> Time yourself on a real job (cleaning a room, folding laundry, washing a car). Ask a friend or roommate how long it takes them. Solve 1/a + 1/b = 1/t to find how long it takes together. Then do it together and compare.",
+    "<b>Growth rate (20 min).</b> Look up what a home, a car, or a savings balance was worth a few years ago and now. Solve A = P(1 + r)ᵗ for r using a rational exponent: r = (A/P)^(1/t) − 1. Tell the person their yearly growth rate.",
+    "<b>Quick drill (15 min).</b> Solve one of each by hand: |2x − 5| = 9 (a reading that's 9 off a target of 2.5 in either direction), x³ + 3x² − 4x − 12 = 0 by grouping, and x⁴ − 13x² + 36 = 0. Check each in Desmos."
   ] }],
-  explain: "Explain why squaring both sides of an equation can create a false solution but adding the same number to both sides never can. Give a tiny example, like x = 3 versus x² = 9.",
+  explain: "Explain why squaring both sides of an equation can create a false solution, but adding the same number to both sides never can. Use x = 3 versus x² = 9.",
   mastery: [
-    "Pendulum lengths solved, built, and timed within about 5%",
-    "Radical equation with an extraneous solution identified and explained",
-    "Cube side predicted from volume with a rational exponent",
-    "Work-rate rational equation from your own timing",
-    "Absolute value, grouping, and quadratic-form equations solved and checked graphically",
-    "Explain-why paragraph"
+    "Skid-mark speed found, and the radical equation solved for distance",
+    "An extraneous solution identified and explained",
+    "Work-together time predicted and tested with a real person",
+    "A real growth rate found with a rational exponent",
+    "Absolute value, grouping, and quadratic-form equations solved and checked",
+    "Three cards finished and explained to someone"
   ]
 },
 {
   id: "ch2-2-7", chapter: 2, section: "2.7",
-  title: "Tolerance and budget limits",
+  title: "Safe ranges people rely on",
+  who: "Someone working out how many hours they need to cover rent, a student who wants to know what grade they need, and family members checking their resting heart rate.",
+  deliverable: "Three short answers handed to real people: \"You need at least ___ hours,\" \"You need ___ or better on the final,\" and \"Your heart rate is inside or outside the normal range.\"",
   time: "1 to 1.5 hrs",
-  materials: "A kitchen scale or measuring cups, a thermometer (or your thermostat), a grocery list, number-line strips drawn on paper.",
+  materials: "A real paycheck or wage, a real grade breakdown (yours or a friend's), a watch or phone timer, a kitchen scale for Part 4.",
   skills: "Interval notation, properties of inequalities (flipping the sign when multiplying by a negative), compound inequalities, absolute value inequalities.",
   parts: [{ h: "Steps", steps: [
-    "<b>Budget inequality (20 min).</b> You have a fixed amount (say $60) for groceries. Pick fixed items and one item you can buy in any quantity. Write and solve the linear inequality for how many you can buy. Write the answer in interval notation and on a number line, then explain why only whole numbers make sense.",
-    "<b>Comfort zone (20 min).</b> Record your home's temperature 5 times over a day. Write a compound inequality for the range you find comfortable, such as 68 ≤ T ≤ 74. Rewrite it as an absolute value inequality |T − 71| ≤ 3. Convert it to Celsius by solving 68 ≤ (9/5)C + 32 ≤ 74.",
-    "<b>Tolerance test (25 min).</b> Weigh 10 \"identical\" items (eggs, cookies, coins, or nuts). Choose a target weight and a tolerance, write |w − target| ≤ tolerance, and solve it. Which items pass? Then write the \"reject\" condition as a \"greater than\" absolute value inequality and show it gives two separate intervals (an \"or\" statement).",
-    "<b>Sign flip (10 min).</b> Solve −3x + 7 &gt; 1 two ways: once by dividing by −3 and flipping, and once by moving x to the other side so you never divide by a negative. Confirm both give the same interval."
+    "<b>Cover the bills (20 min).</b> Pick a real hourly wage and monthly costs (rent, phone, food). Write wage × h − deductions ≥ costs and solve for the hours h needed. Give the answer in interval notation and on a number line, and explain why it rounds up.",
+    "<b>The grade you need (15 min).</b> Using a real course's weights, write the inequality for the final exam score needed to get at least a B (80%). Solve it. If the answer is above 100, say what that means.",
+    "<b>Heart rate check (20 min).</b> A normal adult resting heart rate is 60 to 100 beats per minute. Write it as a compound inequality, then as |h − 80| ≤ 20. Count 3 or 4 willing people's pulses for 30 seconds and double. Who is inside the range? (This is a math exercise, not medical advice.)",
+    "<b>Is the bag honest? (20 min).</b> Weigh 6 or more packaged items labeled with the same weight (chip bags, cereal boxes, candy bars). Pick a tolerance, write |w − label| ≤ tolerance, and solve it. Which pass? Write the \"reject\" condition as a greater-than absolute value inequality and show it gives two intervals (an \"or\" statement)."
   ] }],
-  explain: "Why does multiplying both sides of an inequality by a negative number reverse it? Use two specific numbers on a number line, such as 2 &lt; 5, and show what multiplying by −1 does to their positions.",
+  explain: "Why does multiplying both sides of an inequality by a negative number reverse it? Use 2 &lt; 5 on a number line and show what multiplying by −1 does to the two points.",
   mastery: [
-    "Budget inequality solved, in interval notation and on a number line",
-    "Temperature range as a compound inequality, an absolute value inequality, and in Celsius",
-    "Tolerance data table with pass/fail, and both the \"less than\" and \"greater than\" absolute value forms solved",
-    "Sign-flip problem solved two ways",
-    "Explain-why paragraph"
+    "Hours-needed inequality solved from real numbers, in interval notation",
+    "Needed final-exam score found and interpreted",
+    "Heart-rate range written as a compound and an absolute value inequality, with real readings classified",
+    "Package-weight tolerance solved in both the less-than and greater-than forms",
+    "Answers given to the people they're for",
+    "Explain-why answer about the sign flip"
   ]
 },
 {
   id: "ch2-cap", chapter: 2, section: "capstone",
-  title: "Redesign a room (or garden) with math",
-  time: "5 to 7 hrs over a week",
-  materials: "Everything from the mini-projects, plus your 2.1 map if you want to reuse it.",
-  skills: "Every Chapter 2 skill. You will plan a real rearrangement of one room, or a small garden or balcony, where every decision is backed by a Chapter 2 skill.",
+  title: "Plan and run a real fundraiser or group event",
+  who: "A real group: a club, a church, a team, coworkers, or friends raising money or throwing an event.",
+  deliverable: "An event plan the organizers can actually use, then a short debrief comparing your predictions with what really happened.",
+  time: "5 to 7 hrs over one to two weeks",
+  materials: "Real prices and quotes, a maps app, a phone for photos and a teach-back video, Desmos.",
+  skills: "Every Chapter 2 skill, used to make real decisions for real people.",
   parts: [{ h: "The brief", steps: [
-    "<b>Map it (2.1).</b> Draw the space on a coordinate plane with the origin at a corner of your choice. Plot every major object. Compute the walking distance between the 3 spots you use most (bed, desk, door) and the midpoint where a lamp or plant would light or reach both.",
-    "<b>Rotate it (2.4).</b> Write each furniture corner as a complex number x + yi. Multiply by i to rotate one piece of furniture 90° about the origin, then add a complex number to slide it into its new place. Plot before and after.",
-    "<b>Size it (2.5).</b> Pick a rug, planter bed, or desk mat that must have a set area, with a border of equal width around it that fits a fixed outer space. Example: a 6 ft by 8 ft floor zone holds a rug with area 24 sq ft and an even border. Write the quadratic, solve it with two different methods, and reject any answer that does not make physical sense.",
-    "<b>Fit it (2.6).</b> A square item (a shelf cube or planter) must hold a set volume or area. Find its side with a radical or rational exponent. Then check the room's diagonal: will a long item (a mirror, a board) fit through the door at an angle? Use the Pythagorean theorem and a radical equation.",
-    "<b>Pay for it (2.2, 2.3, 2.7).</b> Price the change from two stores or options with different fixed and per-item costs (for example, delivery fee vs no delivery). Find the break-even point. Set a budget and write the inequality for how many items you can afford, in interval notation.",
-    "<b>Tolerances (2.7).</b> Pick one constraint with wiggle room, such as \"the walkway must be 3 ft wide, give or take 4 inches.\" Write it as an absolute value inequality, solve it, and measure your final layout to show it passes.",
-    "<b>Build it (optional but best).</b> Actually move the furniture or lay out the bed with string, and photograph it next to your plan."
+    "<b>Pick the spot (2.1).</b> Put the organizers' or guests' locations on a coordinate grid. Use midpoints and the distance formula to choose a fair venue and show nobody travels much farther than anyone else.",
+    "<b>Pick the vendor (2.2, 2.3).</b> Compare two real options with different fixed and per-unit costs (a caterer vs buying supplies, two venues, two printing shops). Find the break-even point and recommend one at your expected headcount. Work out the cost per person.",
+    "<b>Set the price (2.5).</b> Write a demand estimate like sales = a − bp and a revenue model p(a − bp). Find the price that hits your goal, the price that earns the most, and use the discriminant to say whether a stretch goal is possible.",
+    "<b>Staff it (2.6).</b> Time real setup tasks and use work-rate equations to decide how many helpers you need to finish setup in under an hour.",
+    "<b>Sound check (2.4).</b> If you use speakers, compute the combined impedance of the setup with complex numbers and check it against what the amplifier allows. If not, explain how the event's sound system would be checked.",
+    "<b>Set the limits (2.7).</b> Write the budget as an inequality, and one safety or comfort limit with wiggle room (room temperature, a crowd limit, a time window) as an absolute value inequality.",
+    "<b>Run it and debrief.</b> Run the event (or a small version of it), then record what really happened: actual sales, costs, setup time. Compare each to your prediction and give the percent error."
   ] }],
   submit: [
-    "A 2 to 4 page report (handwritten and photographed is fine), one section per step, every equation solved by hand with a check.",
-    "The before and after maps, plus Desmos screenshots where they help.",
-    "A 5-minute recorded teach-back: explain steps 3 and 6 out loud as if teaching a friend. Teaching it is the strongest proof you know it.",
-    "A one-paragraph reflection on which step was hardest and which section you'd reread."
+    "The event plan as you gave it to the organizers, with each decision backed by its equation and a check.",
+    "The before-and-after debrief table: predicted vs actual, with percent error.",
+    "A 5-minute recorded teach-back explaining the pricing and staffing math to someone who wasn't involved.",
+    "A one-paragraph reflection on which model was furthest off and why."
   ],
-  explain: "In your teach-back, explain why you rejected any answers in steps 3 and 4, not only how you found them.",
+  explain: "In your teach-back, explain why you rejected any answers that made no real-world sense (negative prices, fractions of people, a goal with a negative discriminant), not only how you found them.",
   mastery: [
-    "Report with one section per step, every equation checked",
-    "Before and after maps",
-    "Two quadratic methods used in step 3",
-    "5-minute teach-back recorded",
-    "Reflection paragraph",
-    "Scored at least 18 of 20 on the rubric"
+    "Venue chosen with midpoints and distances",
+    "Vendor chosen with a break-even equation",
+    "Price set with a quadratic model, solved two ways",
+    "Helpers planned with a work-rate equation",
+    "Budget and limits written as inequalities",
+    "Predictions compared with what really happened, and teach-back recorded"
   ],
   rubricNote: "Aim for at least 18 of 20 points. Below that, redo the weakest step before moving to Chapter 3.",
   rubric: [
     ["Correctness", "Every equation solved correctly and checked by substitution or graph", "Minor errors, or checks missing"],
-    ["Setup", "Variables defined with units; equations clearly come from the real situation", "Some equations appear without explanation"],
-    ["Range of methods", "All 7 sections used, including two quadratic methods", "1 to 2 sections skipped or thin"],
-    ["Reasonableness", "Extraneous and impossible answers rejected with a reason", "Answers accepted without a sense check"],
-    ["Communication", "Report and teach-back explain <i>why</i>, not only <i>how</i>", "Steps listed without reasons"]
+    ["Real-world setup", "Variables defined with units; every equation comes from real prices, times, or places", "Some numbers made up or unexplained"],
+    ["Usefulness", "The organizers could act on the plan as written", "The plan needs the math explained before anyone could use it"],
+    ["Reasonableness", "Impossible or extraneous answers rejected with a reason; predictions compared with reality", "Answers accepted without a sense check"],
+    ["Communication", "Plan and teach-back explain <i>why</i>, not only <i>how</i>", "Steps listed without reasons"]
   ]
 }
 ];

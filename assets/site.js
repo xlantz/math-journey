@@ -41,6 +41,8 @@ function renderProject(p, open){
   return `<details class="proj" id="${p.id}"${open?" open":""}>
 <summary><span class="chip ${p.section==="capstone"?"ca":"cb"}">${sec}</span> ${esc(p.title)} <span class="hint" data-prog="${p.id}">${pr.done} / ${pr.total} ticked</span></summary>
 <div class="meta"><span><b>Time:</b> ${esc(p.time)}</span><span><b>Materials:</b> ${esc(p.materials)}</span></div>
+${p.who ? `<p><b>Who it helps:</b> ${esc(p.who)}</p>` : ""}
+${p.deliverable ? `<p><b>What you hand them:</b> ${esc(p.deliverable)}</p>` : ""}
 <p><b>Skills:</b> ${esc(p.skills)}</p>
 ${parts}
 ${p.formula ? `<div class="formula">${esc(p.formula)}</div>` : ""}
