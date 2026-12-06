@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coordinates and Graphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: clear, hands-on, a little playful
+   IDEA a sheet of engineering graph paper you can drag pencil marks across
+   PICTURE a large live coordinate plane with two draggable points, their right triangle and midpoint
+   COLOUR white paper / night board, cyan grid, ink navy, red pencil A, blue pencil B, amber midpoint
+   TYPE Outfit for headings, Atkinson Hyperlegible for text and numbers
+   LAYOUT laptop: plane left, worked math right; phone: title, plane, math stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1822);--panel:light-dark(#f2f8fb,#152331);--ink:light-dark(#14213d,#e8f1f7);--mut:light-dark(#4a5a75,#9fb4c6);--grid:light-dark(#cfe8f2,#1f3647);--grid2:light-dark(#9fd0e3,#2c4c63);--ax:light-dark(#14213d,#cfe0ec);--a:light-dark(#d62839,#ff5a67);--b:light-dark(#1d4ed8,#6c9bff);--m:light-dark(#d98a00,#ffc23d);--ok:light-dark(#127a3e,#4fd28a);--band:light-dark(#14213d,#09121a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--b)}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#eef5fa;padding-bottom:20px}
+.top p{color:#c7d7e4}
+.top a{color:#9cc2ff}
+.src{font-size:14px;color:#a9bccc;margin-bottom:6px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;width:100%;max-width:620px;aspect-ratio:1/1;margin-inline:auto;background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--grid2)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#p1{touch-action:none;cursor:grab}
+#p4{cursor:crosshair}
+svg text{font:600 13px "Atkinson Hyperlegible",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{font:700 15px Outfit,sans-serif;fill:var(--ink)}
+svg .q{font:800 30px Outfit,sans-serif;fill:var(--grid2);stroke:none}
+.gl{stroke:var(--grid);stroke-width:1}
+.gl5{stroke:var(--grid2);stroke-width:1}
+.ax{stroke:var(--ax);stroke-width:2}
+.pa{fill:var(--a)}.pb{fill:var(--b)}.pm{fill:var(--m)}
+.leg{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.hyp{stroke:var(--ink);stroke-width:3;fill:none}
+.curve{stroke:var(--a);stroke-width:3;fill:none}
+.ring{fill:var(--bg);stroke:var(--m);stroke-width:3}
+.dot{fill:var(--b)}
+.panel{background:var(--panel);border-radius:14px;padding:20px 22px}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+.chip{display:inline-block;font:700 15px Outfit,sans-serif;padding:2px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.ca{background:var(--a)}.cb{background:var(--b)}.cm{background:var(--m);color:#1a1200}
+.math{font-variant-numeric:tabular-nums;line-height:1.9}
+.math b{white-space:nowrap}
+.big{font:800 clamp(26px,3vw,34px) Outfit,sans-serif;white-space:nowrap}
+.hint{font-size:14.5px;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--grid2);margin:14px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:700 15px Outfit,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--grid2);text-align:right;white-space:nowrap}
+th{font:700 14px Outfit,sans-serif;color:var(--mut)}
+tr.done td{background:color-mix(in srgb,var(--a) 10%,transparent)}
+label{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
+input[type=range]{width:100%;height:44px;accent-color:var(--a)}
+.fb{min-height:3.2em;font-weight:700}
+.good{color:var(--ok)}.bad{color:var(--a)}
+.score{font:800 22px Outfit,sans-serif}
+details{background:var(--panel);border-radius:12px;padding:4px 18px;margin-bottom:12px}
+summary{cursor:pointer;font:700 17px Outfit,sans-serif;padding:12px 0;min-height:44px}
+details ol{padding-left:1.3em;margin-top:0}
+details li{margin-bottom:6px}
+.ex{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--panel)}
+.alt .panel{background:var(--bg)}
+.alt details{background:var(--bg)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:10px}
+.key div{background:var(--panel);border-radius:12px;padding:14px 16px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.4);opacity:0}}}
+@media(max-width:600px){th,td{padding:6px 5px;font-size:14px}.panel{padding:16px}}
+.site{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font:700 15px Outfit,sans-serif;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #2c4c63}
+.site a{color:#eef5fa;text-decoration:none;padding:6px 0}
+.site a:hover{text-decoration:underline}
+.site a[aria-current]{color:#ffc23d}
+.site .home{margin-right:auto;display:flex;align-items:center;gap:8px}
+.site .home svg{width:22px;height:22px}
+</style>
+</head>
+<body data-base="../" data-here="ch2">
+<header class="band top">
+<div class="wrap">
+<nav class="site" id="site"></nav>
+<p class="src">Section 2.1 of OpenStax Algebra and Trigonometry 2e</p>
+<h1>Coordinates and graphs, by hand and by drag</h1>
+<p>Every point on a flat surface can be named by two numbers: how far across (x) and how far up (y). Drag the two points below and watch the distance and midpoint formulas work themselves out.</p>
+<nav class="nav" aria-label="Sections">
+<a href="#plane">Points, distance, midpoint</a><a href="#plot">Graph by plotting points</a><a href="#intercepts">Intercepts</a><a href="#practice">Practice</a><a href="#examples">Worked examples</a>
+</nav>
+</div>
+</header>
+
+<section class="band" id="plane">
+<div class="wrap hero">
+<div>
+<div class="fig"><svg id="p1" role="img" aria-label="Coordinate plane with draggable points A and B"></svg></div>
+<p class="hint" style="text-align:center;margin-top:8px">Drag A or B, or tap anywhere to move the closer point. Points snap to whole numbers.</p>
+</div>
+<div class="panel math" id="read" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>The four ideas in 2.1</h2>
+<div class="key">
+<div><h3>Ordered pair (x, y)</h3>x first, always. Move across, then up or down. Order matters: (2, 5) and (5, 2) are different places.</div>
+<div><h3>Quadrants</h3>The axes cut the plane into four parts, numbered I to IV counterclockwise from the top right. Points on an axis are in no quadrant.</div>
+<div><h3>Distance formula</h3>The Pythagorean theorem in disguise: the horizontal and vertical gaps are the legs, the distance is the hypotenuse.</div>
+<div><h3>Midpoint formula</h3>The average of the x's and the average of the y's. Halfway in each direction is halfway overall.</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="plot">
+<div class="wrap two">
+<div>
+<h2>Graph an equation by plotting points</h2>
+<p>Pick x values, substitute each into the equation to get y, plot the pairs, and connect them. Plot one point at a time and see the shape appear.</p>
+<div class="btns" id="presets"></div>
+<div class="scroll"><table id="tbl"></table></div>
+<div class="btns"><button id="next">Plot next point</button><button id="all">Plot all</button><button id="clr">Clear</button></div>
+<div id="intx" class="panel math" style="margin-top:10px"></div>
+</div>
+<div class="fig"><svg id="p2" role="img" aria-label="Graph of the chosen equation"></svg></div>
+</div>
+</section>
+
+<section class="band alt" id="intercepts">
+<div class="wrap two">
+<div class="fig"><svg id="p3" role="img" aria-label="Line with its intercepts marked"></svg></div>
+<div>
+<h2>Intercepts: where a graph crosses the axes</h2>
+<p>The x-intercept has y = 0, so it sits on the x-axis. The y-intercept has x = 0, so it sits on the y-axis. To find one, set the other variable to zero and solve.</p>
+<div class="panel math">
+<label for="m">Slope m <span id="mv"></span></label>
+<input id="m" type="range" min="-3" max="3" step="0.5" value="0.5">
+<label for="bb">Constant b <span id="bv"></span></label>
+<input id="bb" type="range" min="-6" max="6" step="1" value="-2">
+<hr>
+<div id="iread"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="practice">
+<div class="wrap hero">
+<div><div class="fig"><svg id="p4" role="img" aria-label="Practice plane"></svg></div></div>
+<div>
+<h2>Practice until it's automatic</h2>
+<div class="btns"><button id="mPlot" class="on">Plot the point</button><button id="mQuad">Name the quadrant</button></div>
+<div class="panel">
+<div id="task" class="big"></div>
+<div id="qbtns" class="btns" hidden></div>
+<p id="fb" class="fb" aria-live="polite"></p>
+<div class="row"><span class="score" id="score">0 / 0</span><span class="hint">correct so far</span><button id="reset" style="margin-left:auto">Reset score</button></div>
+</div>
+<p class="hint" style="margin-top:12px">Ten in a row without a miss means you're ready for the 2.1 exercises.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="examples">
+<div class="wrap">
+<h2>Worked examples</h2>
+<p>Try each on paper first, then open it to check every step.</p>
+<div class="ex">
+<details><summary>1. Distance from (−3, −1) to (2, 3)</summary><ol>
+<li>Label: (x₁, y₁) = (−3, −1) and (x₂, y₂) = (2, 3).</li>
+<li>Gaps: x₂ − x₁ = 2 − (−3) = 5 and y₂ − y₁ = 3 − (−1) = 4.</li>
+<li>d = √(5² + 4²) = √(25 + 16) = √41.</li>
+<li>√41 ≈ 6.40 units. 41 has no square factor, so √41 is fully simplified.</li></ol></details>
+<details><summary>2. Midpoint of (2, −1) and (−4, 5)</summary><ol>
+<li>Average the x's: (2 + (−4)) / 2 = −2 / 2 = −1.</li>
+<li>Average the y's: (−1 + 5) / 2 = 4 / 2 = 2.</li>
+<li>M = (−1, 2). Check: from (2, −1) to (−1, 2) is 3 left and 3 up; from (−1, 2) to (−4, 5) is also 3 left and 3 up.</li></ol></details>
+<details><summary>3. Intercepts of 2x + 3y = 12</summary><ol>
+<li>y-intercept: set x = 0. 3y = 12, so y = 4. Point (0, 4).</li>
+<li>x-intercept: set y = 0. 2x = 12, so x = 6. Point (6, 0).</li>
+<li>Two points make a line: plot (0, 4) and (6, 0) and connect them. This is the fastest way to graph a line in standard form.</li></ol></details>
+<details><summary>4. Walking versus straight-line distance</summary><ol>
+<li>Home is at (0, 0) and the store is 6 blocks east and 8 blocks north, at (6, 8).</li>
+<li>Walking the streets: 6 + 8 = 14 blocks.</li>
+<li>Straight line (a bird or a drone): √(6² + 8²) = √100 = 10 blocks.</li>
+<li>The straight line is the hypotenuse, which is always shorter than the two legs added together.</li></ol></details>
+<details><summary>5. Which quadrant is (−0.5, 7)?</summary><ol>
+<li>x is negative, so the point is left of the y-axis.</li>
+<li>y is positive, so it's above the x-axis.</li>
+<li>Left and up is Quadrant II.</li></ol></details>
+<details><summary>6. Make a table for y = x² − 4 and find intercepts</summary><ol>
+<li>x = −3, −2, −1, 0, 1, 2, 3 gives y = 5, 0, −3, −4, −3, 0, 5.</li>
+<li>y-intercept is where x = 0: (0, −4).</li>
+<li>x-intercepts solve 0 = x² − 4: x² = 4, so x = 2 or x = −2. Points (−2, 0) and (2, 0).</li>
+<li>The table already showed y = 0 twice, which confirms the algebra.</li></ol></details>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<h2>Next: prove it with your hands</h2>
+<p>Do the 2.1 mini-project, mapping your room on a coordinate plane, on the <a href="../projects/index.html#ch2-2-1">2.1 project page</a> (or the original <a href="https://claude.ai/artifact/U2K82nHzjMMYZm1C4VMfHM">Chapter 2 projects doc</a>). Check hand graphs in the free <a href="https://www.desmos.com/calculator">Desmos calculator</a>. Textbook: <a href="https://openstax.org/details/books/algebra-and-trigonometry-2e">OpenStax Algebra and Trigonometry 2e</a>.</p>
+</div>
+</footer>
+
+<script src="../data/journey.js"></script>
+<script src="../data/projects.js"></script>
+<script src="../data/my-ideas.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+{
+const R=10;
+const fm=n=>{const v=Math.abs(n-Math.round(n))<1e-9?Math.round(n):+n.toFixed(2);return String(v).replace('-','−')};
+const pr=n=>n<0?`(${fm(n)})`:fm(n);
+const quad=(x,y)=>x===0&&y===0?'the origin':x===0?'on the y-axis':y===0?'on the x-axis':x>0&&y>0?'Quadrant I':x<0&&y>0?'Quadrant II':x<0?'Quadrant III':'Quadrant IV';
+const simp=n=>{if(n===0)return '0';const r=Math.sqrt(n);if(Number.isInteger(r))return String(r);for(let k=Math.floor(r);k>1;k--)if(n%(k*k)===0)return `${k}√${n/(k*k)} ≈ ${r.toFixed(2)}`;return `√${n} ≈ ${r.toFixed(2)}`};
+const obs=[];
+function plane(svg,extra,opt={}){
+  const draw=()=>{
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+    const S=Math.min(W,H),pad=S<420?14:24,u=(S-2*pad)/(2*R),ox=W/2,oy=H/2;
+    const X=x=>ox+x*u,Y=y=>oy-y*u,step=S<420?5:2;
+    let g='';
+    for(let i=-R;i<=R;i++){if(i===0)continue;const c=i%5===0?'gl5':'gl';g+=`<line class="${c}" x1="${X(i)}" y1="${Y(R)}" x2="${X(i)}" y2="${Y(-R)}"/><line class="${c}" x1="${X(-R)}" y1="${Y(i)}" x2="${X(R)}" y2="${Y(i)}"/>`}
+    if(opt.quads)g+=`<text class="q" x="${X(R/2)}" y="${Y(R/2)+10}" text-anchor="middle">I</text><text class="q" x="${X(-R/2)}" y="${Y(R/2)+10}" text-anchor="middle">II</text><text class="q" x="${X(-R/2)}" y="${Y(-R/2)+10}" text-anchor="middle">III</text><text class="q" x="${X(R/2)}" y="${Y(-R/2)+10}" text-anchor="middle">IV</text>`;
+    g+=`<line class="ax" x1="${X(-R)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="${Y(-R)}" x2="${X(0)}" y2="${Y(R)}"/>`;
+    for(let i=-R;i<=R;i+=step){if(i===0)continue;g+=`<text x="${X(i)}" y="${Y(0)+17}" text-anchor="middle">${fm(i)}</text><text x="${X(0)-7}" y="${Y(i)+4}" text-anchor="end">${fm(i)}</text>`}
+    g+=`<text class="lab" x="${X(R)-4}" y="${Y(0)-8}" text-anchor="end">x</text><text class="lab" x="${X(0)+10}" y="${Y(R)+14}">y</text>`;
+    const id=svg.id+'c';
+    g+=`<defs><clipPath id="${id}"><rect x="${X(-R)}" y="${Y(R)}" width="${2*R*u}" height="${2*R*u}"/></clipPath></defs>`;
+    svg._m={X,Y,u,ox,oy};
+    svg.innerHTML=g+`<g clip-path="url(#${id})">${extra?extra({X,Y,u}):''}</g>`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(svg);obs.push(ro);
+  return draw;
+}
+function at(svg,e){const r=svg.getBoundingClientRect(),m=svg._m;const c=v=>Math.max(-R,Math.min(R,Math.round(v)));return [c((e.clientX-r.left-m.ox)/m.u),c(-(e.clientY-r.top-m.oy)/m.u)]}
+function path(f,X,Y){let d='',pen=false;for(let x=-R;x<=R+1e-9;x+=0.05){const y=f(x);if(!isFinite(y)||Math.abs(y)>R+3){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}return d}
+
+/* 1. draggable points */
+const s1=document.getElementById('p1'),read=document.getElementById('read');
+const P={A:[-3,-2],B:[5,4]};let drag=null;
+const draw1=plane(s1,({X,Y})=>{
+  const [x1,y1]=P.A,[x2,y2]=P.B,mx=(x1+x2)/2,my=(y1+y2)/2;
+  let g='';
+  if(x1!==x2&&y1!==y2)g+=`<path class="leg" d="M${X(x1)} ${Y(y1)}H${X(x2)}V${Y(y2)}"/><text x="${X((x1+x2)/2)}" y="${Y(y1)+(y2>y1?20:-10)}" text-anchor="middle">${Math.abs(x2-x1)}</text><text x="${X(x2)+(x1<x2?10:-10)}" y="${Y((y1+y2)/2)+4}" text-anchor="${x1<x2?'start':'end'}">${Math.abs(y2-y1)}</text>`;
+  g+=`<line class="hyp" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}"/>`;
+  g+=`<rect class="pm" x="${X(mx)-7}" y="${Y(my)-7}" width="14" height="14" transform="rotate(45 ${X(mx)} ${Y(my)})"/>`;
+  const lab=(p,n,c)=>{const [x,y]=p,right=x<=7;return `<circle class="${c}" cx="${X(x)}" cy="${Y(y)}" r="11"/><text class="lab" x="${X(x)+(right?16:-16)}" y="${Y(y)-12}" text-anchor="${right?'start':'end'}">${n}(${fm(x)}, ${fm(y)})</text>`};
+  return g+lab(P.A,'A','pa')+lab(P.B,'B','pb');
+},{quads:true});
+function upd1(){
+  const [x1,y1]=P.A,[x2,y2]=P.B,dx=x2-x1,dy=y2-y1,s=dx*dx+dy*dy;
+  read.innerHTML=`<div class="row"><span class="chip ca">A (${fm(x1)}, ${fm(y1)})</span><span>${quad(x1,y1)}</span></div>
+<div class="row"><span class="chip cb">B (${fm(x2)}, ${fm(y2)})</span><span>${quad(x2,y2)}</span></div><hr>
+<h3>Distance from A to B</h3>
+<div>Across: <b>x₂ − x₁ = ${fm(x2)} − ${pr(x1)} = ${fm(dx)}</b></div>
+<div>Up: <b>y₂ − y₁ = ${fm(y2)} − ${pr(y1)} = ${fm(dy)}</b></div>
+<div><b>d = √((${fm(dx)})² + (${fm(dy)})²)</b> = <b>√(${dx*dx} + ${dy*dy})</b> = <b>√${s}</b></div>
+<div class="big">d = ${simp(s)}</div><hr>
+<h3>Midpoint <span class="chip cm">M</span></h3>
+<div><b>x: (${fm(x1)} + ${pr(x2)}) / 2 = ${fm((x1+x2)/2)}</b></div>
+<div><b>y: (${fm(y1)} + ${pr(y2)}) / 2 = ${fm((y1+y2)/2)}</b></div>
+<div class="big">M = (${fm((x1+x2)/2)}, ${fm((y1+y2)/2)})</div>
+<p class="hint" style="margin-top:8px">The dashed legs are the gaps across and up. The solid line is the hypotenuse, so the distance formula is just a² + b² = c².</p>`;
+  draw1();
+}
+s1.addEventListener('pointerdown',e=>{const [x,y]=at(s1,e);const dA=(x-P.A[0])**2+(y-P.A[1])**2,dB=(x-P.B[0])**2+(y-P.B[1])**2;drag=dA<=dB?'A':'B';P[drag]=[x,y];s1.setPointerCapture(e.pointerId);upd1()});
+s1.addEventListener('pointermove',e=>{if(!drag)return;const p=at(s1,e);if(p[0]!==P[drag][0]||p[1]!==P[drag][1]){P[drag]=p;upd1()}});
+const stop=()=>{drag=null};s1.addEventListener('pointerup',stop);s1.addEventListener('pointercancel',stop);
+upd1();
+
+/* 2. plot by table */
+const PRE=[
+ {n:'y = 2x − 1',f:x=>2*x-1,w:x=>`2${pr(x)} − 1`,i:['y-intercept: x = 0 → y = 2(0) − 1 = −1 → (0, −1)','x-intercept: 0 = 2x − 1 → 2x = 1 → x = 0.5 → (0.5, 0)'],pts:[[0,-1],[0.5,0]]},
+ {n:'y = −½x + 3',f:x=>-x/2+3,w:x=>`−½${pr(x)} + 3`,i:['y-intercept: x = 0 → y = 3 → (0, 3)','x-intercept: 0 = −½x + 3 → ½x = 3 → x = 6 → (6, 0)'],pts:[[0,3],[6,0]]},
+ {n:'y = x² − 4',f:x=>x*x-4,w:x=>`${pr(x)}² − 4`,i:['y-intercept: x = 0 → y = −4 → (0, −4)','x-intercepts: 0 = x² − 4 → x² = 4 → x = ±2 → (−2, 0) and (2, 0)'],pts:[[0,-4],[-2,0],[2,0]]},
+ {n:'y = |x| − 3',f:x=>Math.abs(x)-3,w:x=>`|${fm(x)}| − 3`,i:['y-intercept: x = 0 → y = −3 → (0, −3)','x-intercepts: 0 = |x| − 3 → |x| = 3 → x = ±3 → (−3, 0) and (3, 0)'],pts:[[0,-3],[-3,0],[3,0]]}
+];
+const XS=[-3,-2,-1,0,1,2,3];let cur=0,shown=0;
+const s2=document.getElementById('p2'),tbl=document.getElementById('tbl'),intx=document.getElementById('intx'),pres=document.getElementById('presets');
+pres.innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+const draw2=plane(s2,({X,Y})=>{
+  const p=PRE[cur];let g='';
+  if(shown===XS.length)g+=`<path class="curve" d="${path(p.f,X,Y)}"/>`+p.pts.map(([x,y])=>`<circle class="ring" cx="${X(x)}" cy="${Y(y)}" r="8"/>`).join('');
+  g+=XS.slice(0,shown).map((x,k)=>`<circle class="dot${k===shown-1?' pop':''}" style="transform-origin:${X(x)}px ${Y(p.f(x))}px" cx="${X(x)}" cy="${Y(p.f(x))}" r="7"/>`).join('');
+  return g;
+});
+function upd2(){
+  const p=PRE[cur];
+  [...pres.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+  tbl.innerHTML=`<thead><tr><th>x</th><th>Substitute</th><th>y</th><th>Point</th></tr></thead><tbody>`+XS.map((x,k)=>`<tr class="${k<shown?'done':''}"><td>${fm(x)}</td><td>${p.w(x)}</td><td>${fm(p.f(x))}</td><td>${k<shown?`(${fm(x)}, ${fm(p.f(x))})`:''}</td></tr>`).join('')+'</tbody>';
+  intx.innerHTML=shown===XS.length?`<h3>Intercepts (amber rings)</h3>${p.i.map(t=>`<div>${t}</div>`).join('')}`:`<span class="hint">Plot all ${XS.length} points to connect the graph and reveal its intercepts. ${shown} plotted.</span>`;
+  draw2();
+}
+pres.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;shown=0;upd2()});
+document.getElementById('next').onclick=()=>{if(shown<XS.length)shown++;upd2()};
+document.getElementById('all').onclick=()=>{shown=XS.length;upd2()};
+document.getElementById('clr').onclick=()=>{shown=0;upd2()};
+upd2();
+
+/* 3. intercept sliders */
+const s3=document.getElementById('p3'),mi=document.getElementById('m'),bi=document.getElementById('bb'),ir=document.getElementById('iread');
+const draw3=plane(s3,({X,Y})=>{
+  const m=+mi.value,b=+bi.value;let g=`<path class="curve" d="M${X(-R)} ${Y(m*-R+b)}L${X(R)} ${Y(m*R+b)}"/>`;
+  g+=`<circle class="ring" cx="${X(0)}" cy="${Y(b)}" r="8"/>`;
+  if(m!==0)g+=`<circle class="ring" cx="${X(-b/m)}" cy="${Y(0)}" r="8"/>`;
+  return g;
+});
+function upd3(){
+  const m=+mi.value,b=+bi.value;
+  document.getElementById('mv').textContent=fm(m);document.getElementById('bv').textContent=fm(b);
+  const eq=`y = ${m===0?'':fm(m)+'x'}${m===0?fm(b):b===0?'':b>0?' + '+fm(b):' − '+fm(-b)}`;
+  let xi;
+  if(m===0)xi=b===0?'The line is the x-axis itself, so every point on it is an x-intercept.':`Set y = 0: 0 = ${fm(b)}, which is false. A horizontal line off the axis has <b>no x-intercept</b>.`;
+  else xi=`Set y = 0: <b>0 = ${fm(m)}x ${b<0?'− '+fm(-b):'+ '+fm(b)}</b> → <b>${fm(m)}x = ${fm(-b)}</b> → <b>x = ${fm(-b)} / ${pr(m)} = ${fm(-b/m)}</b>. Point <b>(${fm(-b/m)}, 0)</b>.`;
+  ir.innerHTML=`<div class="big">${eq}</div><div style="margin-top:6px">y-intercept: set x = 0 → <b>y = ${fm(b)}</b>. Point <b>(0, ${fm(b)})</b>.</div><div>x-intercept: ${xi}</div>`;
+  draw3();
+}
+mi.oninput=upd3;bi.oninput=upd3;upd3();
+
+/* 4. practice */
+const s4=document.getElementById('p4'),task=document.getElementById('task'),fb=document.getElementById('fb'),qb=document.getElementById('qbtns'),sc=document.getElementById('score');
+let mode='plot',T=[0,0],tap=null,ok=0,tot=0,lock=false;
+const rnd=()=>{let v=0;while(v===0)v=Math.floor(Math.random()*17)-8;return v};
+const draw4=plane(s4,({X,Y})=>{
+  let g='';
+  if(mode==='quad')g+=`<circle class="pb" cx="${X(T[0])}" cy="${Y(T[1])}" r="9"/>`;
+  if(tap){const hit=tap[0]===T[0]&&tap[1]===T[1];g+=`<circle class="${hit?'pm':'pa'}" cx="${X(tap[0])}" cy="${Y(tap[1])}" r="9"/>`;if(!hit)g+=`<circle class="ring" cx="${X(T[0])}" cy="${Y(T[1])}" r="9"/>`}
+  return g;
+},{quads:false});
+const QS=['Quadrant I','Quadrant II','Quadrant III','Quadrant IV','On an axis'];
+qb.innerHTML=QS.map(q=>`<button data-q="${q}">${q.replace('Quadrant ','')}</button>`).join('');
+function newTask(){
+  tap=null;lock=false;fb.textContent='';
+  if(mode==='plot'){T=[rnd(),rnd()];task.textContent=`Plot (${fm(T[0])}, ${fm(T[1])})`;qb.hidden=true}
+  else{T=Math.random()<.15?(Math.random()<.5?[rnd(),0]:[0,rnd()]):[rnd(),rnd()];task.textContent='Which quadrant is the blue point in?';qb.hidden=false}
+  draw4();
+}
+function score(good){tot++;if(good)ok++;sc.textContent=`${ok} / ${tot}`}
+s4.addEventListener('pointerdown',e=>{
+  if(mode!=='plot'||lock)return;tap=at(s4,e);lock=true;
+  const good=tap[0]===T[0]&&tap[1]===T[1];score(good);
+  if(good){fb.className='fb good';fb.textContent='Correct. Across first, then up or down.'}
+  else{fb.className='fb bad';fb.textContent=tap[0]===T[1]&&tap[1]===T[0]?`You plotted (${fm(tap[0])}, ${fm(tap[1])}): x and y are swapped. The first number is always across.`:`You plotted (${fm(tap[0])}, ${fm(tap[1])}). The ring shows (${fm(T[0])}, ${fm(T[1])}).`}
+  draw4();setTimeout(newTask,good?900:2600);
+});
+qb.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||lock)return;lock=true;
+  const ans=quad(T[0],T[1]).startsWith('on')?'On an axis':quad(T[0],T[1]);const good=b.dataset.q===ans;score(good);
+  fb.className='fb '+(good?'good':'bad');
+  fb.textContent=`The point is (${fm(T[0])}, ${fm(T[1])}): ${good?'correct, ':''}${ans==='On an axis'?'a zero coordinate puts it on an axis, in no quadrant.':ans+'.'}`;
+  setTimeout(newTask,good?1100:2600);
+});
+const setMode=m=>{mode=m;document.getElementById('mPlot').classList.toggle('on',m==='plot');document.getElementById('mQuad').classList.toggle('on',m==='quad');newTask()};
+document.getElementById('mPlot').onclick=()=>setMode('plot');
+document.getElementById('mQuad').onclick=()=>setMode('quad');
+document.getElementById('reset').onclick=()=>{ok=0;tot=0;sc.textContent='0 / 0'};
+newTask();
+}
+</script>
+</body>
+</html>

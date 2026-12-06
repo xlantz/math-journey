@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Equations and inequalities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<!-- To make a new chapter page: copy this file to chN/index.html and change data-ch below. -->
+<body data-base="../" data-here="ch2" data-ch="2">
+<header class="band top">
+<div class="wrap">
+<nav class="site" id="site"></nav>
+<p class="src" id="src"></p>
+<h1 id="title"></h1>
+<p>Each section has an interactive explainer (it appears when you reach that section) and an at-home mini-project. The capstone at the end proves you own the whole chapter.</p>
+<nav class="nav" aria-label="On this page"><a href="#sections">Sections</a><a href="#capstone">Capstone</a><a href="#ideas">Your ideas for this chapter</a></nav>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<div class="fig wide" style="aspect-ratio:auto;height:130px"><svg id="line" role="img" aria-label="Sections of this chapter on a number line"></svg></div>
+</div>
+</section>
+
+<section class="band alt" id="sections" style="padding-top:clamp(26px,4vw,56px)">
+<div class="wrap">
+<h2>Sections</h2>
+<ol class="steps" id="list"></ol>
+</div>
+</section>
+
+<section class="band" id="capstone">
+<div class="wrap">
+<h2>Capstone</h2>
+<p>Do this after the chapter's practice test. Tick each box as you finish it; your ticks are remembered in this browser.</p>
+<div id="cap"></div>
+</div>
+</section>
+
+<section class="band alt" id="ideas">
+<div class="wrap">
+<h2>Your ideas for this chapter</h2>
+<div class="key" id="mine"></div>
+<div class="btns"><a class="btn" href="../projects/index.html#add">Add an idea</a></div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p class="hint">Textbook: <a href="https://openstax.org/details/books/algebra-and-trigonometry-2e">OpenStax Algebra and Trigonometry 2e</a>. Videos: The Organic Chemistry Tutor on YouTube. Graph checks: <a href="https://www.desmos.com/calculator">Desmos</a>.</p>
+</div>
+</footer>
+
+<script src="../data/journey.js"></script>
+<script src="../data/projects.js"></script>
+<script src="../data/my-ideas.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+{
+const {B, J, P, esc, chapterOf, renderProject, progress, allIdeas, openHash} = MJ;
+const n = +document.body.dataset.ch, c = chapterOf(n);
+document.getElementById("src").textContent = `Chapter ${n} of ${J.book}`;
+document.getElementById("title").textContent = `Chapter ${n}: ${c.title}`;
+const secs = c.sections || [];
+const ci = secs.findIndex(s => s.id === J.current);
+const st = i => c.status === "done" || (ci >= 0 && i < ci) ? "done" : i === ci ? "now" : "later";
+
+/* section list */
+document.getElementById("list").innerHTML = secs.map((s, i) => {
+  const p = P.find(x => x.id === s.project), pr = p ? progress(p) : null;
+  return `<li class="${st(i)}"><span class="id">${esc(s.id)}</span><div><h3 style="margin:0">${esc(s.title)}</h3>
+  <div class="hint">${st(i) === "now" ? '<span class="chip cm">You are here</span> ' : st(i) === "done" ? '<span class="chip ci">Done</span> ' : ""}${p ? `Project: ${esc(p.title)}${pr.done ? ` · ${pr.done} of ${pr.total} ticked` : ""}` : ""}</div></div>
+  <div class="acts">${s.page ? `<a class="btn go" href="${B}${s.page}">Explainer</a>` : `<span class="hint">Explainer comes when you get here</span>`}${p ? `<a class="btn" href="${B}projects/index.html#${p.id}">Project</a>` : ""}</div></li>`;
+}).join("");
+
+/* capstone */
+const cap = P.find(p => p.id === c.capstone);
+document.getElementById("cap").innerHTML = cap ? renderProject(cap, true) : '<p class="hint">The capstone is written when you start this chapter.</p>';
+
+/* ideas */
+const mine = allIdeas().filter(i => +i.chapter === n);
+document.getElementById("mine").innerHTML = mine.length ? mine.map(i => `<div><div class="row">${i.section ? `<span class="chip cb">${esc(i.section)}</span>` : ""}${i.saved === "local" ? '<span class="chip cg">This browser</span>' : ""}</div><h3>${esc(i.title)}</h3><p>${esc(i.note)}</p></div>`).join("") : '<p class="hint">None yet. When something from your life looks like a Chapter ' + n + ' problem, add it.</p>';
+
+/* number line picture */
+const svg = document.getElementById("line");
+function draw(){
+  const W = svg.clientWidth, H = svg.clientHeight; if(!W) return;
+  const narrow = W < 560, pad = narrow ? 24 : 40, k = secs.length + (cap ? 1 : 0);
+  const X = i => pad + (W - 2*pad) * (k > 1 ? i / (k - 1) : .5), y = H/2 - 6;
+  let g = `<line class="ax" x1="${pad - 16}" y1="${y}" x2="${W - pad + 16}" y2="${y}"/>`;
+  if(ci > 0) g += `<line style="stroke:var(--ink);stroke-width:6;stroke-linecap:round" x1="${X(0)}" y1="${y}" x2="${X(ci)}" y2="${y}"/>`;
+  secs.forEach((s, i) => {
+    const x = X(i), t = st(i);
+    g += `<a href="#sections"><line class="gl5" x1="${x}" y1="${y - 14}" x2="${x}" y2="${y + 14}"/>` +
+      (t === "now" ? `<g class="pulse"><rect class="pm" x="${x-10}" y="${y-10}" width="20" height="20" transform="rotate(45 ${x} ${y})"/></g>`
+       : t === "done" ? `<circle cx="${x}" cy="${y}" r="10" style="fill:var(--ink)"/>` : `<circle class="ring" cx="${x}" cy="${y}" r="9"/>`) +
+      `<text class="${t === "now" ? "lab" : ""}" x="${x}" y="${y + 38}" text-anchor="middle">${esc(s.id)}</text></a>`;
+    if(!narrow && t === "now") g += `<text class="lab" x="${x}" y="${y - 24}" text-anchor="middle">You are here</text>`;
+  });
+  if(cap){ const x = X(k - 1); g += `<a href="#capstone"><circle class="pa" cx="${x}" cy="${y}" r="12"/><text class="lab" x="${x}" y="${y + 38}" text-anchor="middle">${narrow ? "Cap" : "Capstone"}</text></a>` }
+  svg.innerHTML = g;
+}
+const lineObs = new ResizeObserver(draw); lineObs.observe(svg);
+openHash();
+}
+</script>
+</body>
+</html>

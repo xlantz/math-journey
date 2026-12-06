@@ -1,0 +1,112 @@
+/* VOICE everyday learning: clear, hands-on, a little playful
+   IDEA a sheet of engineering graph paper you can drag pencil marks across
+   PICTURE live coordinate planes: the journey itself is plotted as points on a curve
+   COLOUR white paper / night board, cyan grid, ink navy, red pencil A, blue pencil B, amber midpoint
+   TYPE Outfit for headings, Atkinson Hyperlegible for text and numbers
+   LAYOUT laptop: plane left, words right; phone: title, plane, words stacked
+   Shared by every page. Section explainer pages keep their own copy of these tokens inline. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1822);--panel:light-dark(#f2f8fb,#152331);--ink:light-dark(#14213d,#e8f1f7);--mut:light-dark(#4a5a75,#9fb4c6);--grid:light-dark(#cfe8f2,#1f3647);--grid2:light-dark(#9fd0e3,#2c4c63);--ax:light-dark(#14213d,#cfe0ec);--a:light-dark(#d62839,#ff5a67);--b:light-dark(#1d4ed8,#6c9bff);--m:light-dark(#d98a00,#ffc23d);--ok:light-dark(#127a3e,#4fd28a);--band:light-dark(#14213d,#09121a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--b)}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#eef5fa;padding-bottom:20px}
+.top p{color:#c7d7e4}
+.top a{color:#9cc2ff}
+.src{font-size:14px;color:#a9bccc;margin-bottom:6px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.site{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font:700 15px Outfit,sans-serif;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #2c4c63}
+.site a{color:#eef5fa;text-decoration:none;padding:6px 0}
+.site a:hover{text-decoration:underline}
+.site a[aria-current]{color:#ffc23d}
+.site .home{margin-right:auto;display:flex;align-items:center;gap:8px}
+.site .home svg{width:22px;height:22px}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;width:100%;max-width:620px;aspect-ratio:1/1;margin-inline:auto;background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--grid2)}
+.fig.wide{max-width:none;aspect-ratio:16/10}
+@media(max-width:600px){.fig.wide{aspect-ratio:4/5}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg text{font:600 13px "Atkinson Hyperlegible",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{font:700 15px Outfit,sans-serif;fill:var(--ink)}
+.gl{stroke:var(--grid);stroke-width:1}
+.gl5{stroke:var(--grid2);stroke-width:1}
+.ax{stroke:var(--ax);stroke-width:2}
+.pa{fill:var(--a)}.pb{fill:var(--b)}.pm{fill:var(--m)}
+.curve{stroke:var(--a);stroke-width:3;fill:none}
+.trail{stroke:var(--ink);stroke-width:3;fill:none}
+.ahead{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.ring{fill:var(--bg);stroke:var(--b);stroke-width:3}
+.pt{cursor:pointer}
+.pt:focus{outline:none}.pt:focus-visible .hit{stroke:var(--m);stroke-width:3}
+.hit{fill:transparent}
+.panel{background:var(--panel);border-radius:14px;padding:20px 22px}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+.chip{display:inline-block;font:700 15px Outfit,sans-serif;padding:2px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.ca{background:var(--a)}.cb{background:var(--b)}.cm{background:var(--m);color:#1a1200}.ci{background:var(--ink);color:var(--bg)}
+.cg{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 2px var(--grid2)}
+.big{font:800 clamp(26px,3vw,34px) Outfit,sans-serif}
+.hint{font-size:14.5px;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--grid2);margin:14px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,.btn{display:inline-flex;align-items:center;font:700 15px Outfit,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:var(--panel)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+button.on,.btn.go{background:var(--ink);color:var(--bg)}
+.btn.go:hover{opacity:.9}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid var(--grid2);text-align:left;vertical-align:top}
+th{font:700 14px Outfit,sans-serif;color:var(--mut)}
+details{background:var(--panel);border-radius:12px;padding:4px 18px;margin-bottom:12px}
+summary{cursor:pointer;font:700 17px Outfit,sans-serif;padding:12px 0;min-height:44px}
+.alt{background:var(--panel)}
+.alt .panel,.alt details,.alt .key>div,.alt .card{background:var(--bg)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:10px}
+.key>div,.card{background:var(--panel);border-radius:12px;padding:14px 16px}
+.card h3{margin-top:6px}
+.card.done{box-shadow:inset 0 0 0 2px var(--ok)}
+.card.now{box-shadow:inset 0 0 0 3px var(--m)}
+.card.later{opacity:.8}
+.card a.stretch{text-decoration:none;color:inherit}
+/* forms */
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],select,textarea{width:100%;font:16px "Atkinson Hyperlegible",sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:2px solid var(--grid2);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.fgrid{display:grid;gap:0 14px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+/* sections list */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--panel);border-radius:12px;padding:12px 16px}
+.alt .steps li{background:var(--bg)}
+.steps .id{font:800 24px Outfit,sans-serif}
+.steps .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.steps li.now{box-shadow:inset 0 0 0 3px var(--m)}
+@media(max-width:700px){.steps li{grid-template-columns:3.4em minmax(0,1fr)}.steps .acts{grid-column:1/-1;justify-content:flex-start}}
+/* project detail */
+.proj .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 10px}
+.proj ol{padding-left:1.3em}
+.proj li{margin-bottom:6px;max-width:72ch}
+.proj .formula{font:700 17px "Atkinson Hyperlegible",sans-serif;background:var(--bg);border-radius:10px;padding:10px 14px;margin:8px 0 14px;overflow-x:auto;white-space:pre}
+.alt .proj .formula{background:var(--panel)}
+.check{list-style:none;padding:0}
+.check li{margin:0}
+.check label{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:0;padding:8px 0;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.check input:checked+span{color:var(--mut);text-decoration:line-through}
+.bar{height:10px;border-radius:99px;background:var(--grid);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.toast{min-height:1.6em;font-weight:700;color:var(--ok)}
+footer.band{border-top:1px solid var(--grid2)}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{50%{transform:scale(1.25)}}}
+@media(max-width:600px){.panel{padding:16px}th,td{padding:7px 6px;font-size:15px}}
