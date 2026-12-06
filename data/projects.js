@@ -47,7 +47,7 @@ window.PROJECTS = [
   who: "A friend or family member deciding between two phone plans, gyms, streaming bundles, or ride options.",
   deliverable: "A short recommendation with a graph: \"Plan A is cheaper until you use more than ___; after that, Plan B.\"",
   time: "1 to 1.5 hrs",
-  materials: "Two real price plans (ask the person which choice they're stuck on), graph paper or Desmos, a tape measure for Part C.",
+  materials: "Two real price plans (ask the person which choice they're stuck on), graph paper or Desmos, a tape measure for the ramp step.",
   skills: "Solving linear equations (including fractions and variables on both sides), slope, writing equations of lines (point-slope, slope-intercept, standard), parallel and perpendicular lines.",
   parts: [{ h: "Steps", steps: [
     "<b>Interview (10 min).</b> Ask the person how much they use the thing each month (data, gym visits, rides). That's your x.",
@@ -139,7 +139,7 @@ window.PROJECTS = [
 },
 {
   id: "ch2-2-6", chapter: 2, section: "2.6",
-  title: "The formulas police, painters, and investors use",
+  title: "The formulas police, roommates, and investors use",
   who: "Drivers (how police estimate speed from skid marks), roommates or coworkers sharing a job, and anyone tracking savings or a home's price.",
   deliverable: "A 3-card \"real formulas\" set: each card has a real situation, the equation, the solved answer, and one line on what it means for the person.",
   time: "About 1.5 hrs",
@@ -167,7 +167,7 @@ window.PROJECTS = [
   who: "Someone working out how many hours they need to cover rent, a student who wants to know what grade they need, and family members checking their resting heart rate.",
   deliverable: "Three short answers handed to real people: \"You need at least ___ hours,\" \"You need ___ or better on the final,\" and \"Your heart rate is inside or outside the normal range.\"",
   time: "1 to 1.5 hrs",
-  materials: "A real paycheck or wage, a real grade breakdown (yours or a friend's), a watch or phone timer, a kitchen scale for Part 4.",
+  materials: "A real paycheck or wage, a real grade breakdown (yours or a friend's), a watch or phone timer, a kitchen scale for step 4.",
   skills: "Interval notation, properties of inequalities (flipping the sign when multiplying by a negative), compound inequalities, absolute value inequalities.",
   parts: [{ h: "Steps", steps: [
     "<b>Cover the bills (20 min).</b> Pick a real hourly wage and monthly costs (rent, phone, food). Write wage × h − deductions ≥ costs and solve for the hours h needed. Give the answer in interval notation and on a number line, and explain why it rounds up.",
