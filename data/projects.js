@@ -1,7 +1,8 @@
 /* Claude's project ideas. One entry per project; the Projects page and chapter pages read this.
    Every project is practical and about real people: who it helps, what you hand them, and
    the math that backs it. They can be done anywhere, not only at home.
-   Fields: id, chapter, section ("2.1" or "capstone"), title, who (the real person or group it
+   Fields: id, chapter, section ("2.1" or "capstone"), title, problem (the story that sets up the
+   question, shown first), who (the real person or group it
    helps), deliverable (what you hand them), time, materials, skills,
    parts: [{h, steps: [...]}], formula (optional), explain, mastery: [...], stretch (optional),
    submit (capstone), rubric (capstone). */
@@ -9,6 +10,7 @@ window.PROJECTS = [
 {
   id: "ch2-2-1", chapter: 2, section: "2.1",
   title: "Find the fair meeting spot",
+  problem: "Jordan lives across town from you, and Sam lives somewhere else again. Every time you meet, someone ends up driving twice as far, and it starts to feel unfair. Where is the spot that's truly halfway, and how can you show everyone it's fair? On top of that, which of you is close enough for the pizza place to deliver? A map is really a coordinate plane, so the midpoint and distance formulas answer both questions.",
   who: "Two or three friends or family members who live in different places and want to meet up.",
   deliverable: "A one-page map with everyone's coordinates, the halfway point, and a suggested place to meet, sent to the group.",
   time: "About 1.5 hrs",
@@ -44,6 +46,7 @@ window.PROJECTS = [
 {
   id: "ch2-2-2", chapter: 2, section: "2.2",
   title: "Which plan actually saves money?",
+  problem: "A friend is stuck choosing between two plans: one has a low monthly fee but charges for every use, the other costs more up front but has no extra charges. The salesperson says either one is \"a great deal.\" Which plan is actually cheaper for how your friend really lives, and at what point does the other one win? Each plan is a straight line, and the answer is where the two lines cross.",
   who: "A friend or family member deciding between two phone plans, gyms, streaming bundles, or ride options.",
   deliverable: "A short recommendation with a graph: \"Plan A is cheaper until you use more than ___; after that, Plan B.\"",
   time: "1 to 1.5 hrs",
@@ -68,6 +71,7 @@ window.PROJECTS = [
 {
   id: "ch2-2-3", chapter: 2, section: "2.3",
   title: "Plan a group outing that adds up",
+  problem: "Your group wants to rent a cabin (or a party room) and split the cost. Some people might drop out, two cars are leaving from different places, and nobody wants to be the one who shows up an hour early. How many people need to come to keep the cost per person under budget, and when should each car leave? Turning the plan into equations gives clear answers instead of guesses.",
   who: "A group of friends, coworkers, or family planning a dinner, road trip, or party and splitting the cost.",
   deliverable: "A one-page plan for the group: cost per person, departure times, and the most you can spend, with the math shown underneath.",
   time: "About 1.5 hrs",
@@ -92,6 +96,7 @@ window.PROJECTS = [
 {
   id: "ch2-2-4", chapter: 2, section: "2.4",
   title: "Be the sound engineer: complex numbers in speakers",
+  problem: "A friend wires two speakers to one amplifier, and the amp gets hot and shuts off. The labels say 8 ohms, so what went wrong? Speakers don't just resist current, they also push back in a way that shifts with the music, and engineers track both parts at once with a single complex number. How does wiring two speakers together change the load on the amp, and how much current flows?",
   who: "Anyone setting up speakers (a friend's car audio, a church or event sound system), and the electricians and engineers who use complex numbers every day.",
   deliverable: "A one-page cheat sheet that explains to a non-math friend why two speakers wired together change the load on an amplifier, with the complex-number math as proof.",
   time: "1 to 1.5 hrs",
@@ -116,6 +121,7 @@ window.PROJECTS = [
 {
   id: "ch2-2-5", chapter: 2, section: "2.5",
   title: "Price a bake sale and coach a free throw",
+  problem: "The school bake sale wants to raise $210. Price the cookies too low and you don't make enough; price them too high and nobody buys. Meanwhile, a friend keeps missing free throws short. What price hits the goal, what price earns the most, and how high does the ball actually need to go? Both questions come down to the same shape, a parabola, and solving a quadratic equation.",
   who: "A school, club, or charity running a bake sale or fundraiser, and a friend or kid practicing basketball.",
   deliverable: "A pricing sheet for the organizers (\"charge $___ to raise $___\") and a short video breakdown for the player of how high and how long the ball flies.",
   time: "About 2 hrs",
@@ -140,6 +146,7 @@ window.PROJECTS = [
 {
   id: "ch2-2-6", chapter: 2, section: "2.6",
   title: "The formulas police, roommates, and investors use",
+  problem: "After a fender-bender, a police officer measures the skid marks and says the driver was going about 46 mph. How can a tape measure tell speed? Some of the most useful formulas in real life have square roots, fractions, or powers in them: skid marks, two people sharing a job, how fast a home's value grew. How do you solve them, and how do you catch the fake answers that algebra sometimes produces?",
   who: "Drivers (how police estimate speed from skid marks), roommates or coworkers sharing a job, and anyone tracking savings or a home's price.",
   deliverable: "A 3-card \"real formulas\" set: each card has a real situation, the equation, the solved answer, and one line on what it means for the person.",
   time: "About 1.5 hrs",
@@ -164,6 +171,7 @@ window.PROJECTS = [
 {
   id: "ch2-2-7", chapter: 2, section: "2.7",
   title: "Safe ranges people rely on",
+  problem: "Lots of real decisions aren't about one exact number, they're about a range. How many hours do you need to work to cover rent, at least? What score on the final keeps your B? Is a heart rate of 58 normal, and is a chip bag labeled 8 oz close enough to 8 oz? Inequalities give the whole range of answers that work, not just one.",
   who: "Someone working out how many hours they need to cover rent, a student who wants to know what grade they need, and family members checking their resting heart rate.",
   deliverable: "Three short answers handed to real people: \"You need at least ___ hours,\" \"You need ___ or better on the final,\" and \"Your heart rate is inside or outside the normal range.\"",
   time: "1 to 1.5 hrs",
@@ -188,6 +196,7 @@ window.PROJECTS = [
 {
   id: "ch2-cap", chapter: 2, section: "capstone",
   title: "Plan and run a real fundraiser or group event",
+  problem: "A club, team, or group of friends wants to put on an event or raise money, and they need someone to plan it. Where should it be so it's fair for everyone? Which vendor is cheaper? What should you charge? How many helpers do you need? Is the budget safe? This time you're the one making the calls, every decision backed by a Chapter 2 skill, and afterward you'll find out how close your predictions came to what actually happened.",
   who: "A real group: a club, a church, a team, coworkers, or friends raising money or throwing an event.",
   deliverable: "An event plan the organizers can actually use, then a short debrief comparing your predictions with what really happened.",
   time: "5 to 7 hrs over one to two weeks",

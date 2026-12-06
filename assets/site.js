@@ -40,6 +40,7 @@ function renderProject(p, open){
   const rub = p.rubric ? `<h3>Rubric</h3><p>${p.rubricNote||""}</p><div class="scroll"><table><thead><tr><th>Criterion</th><th>4 points (mastery)</th><th>2 points (developing)</th></tr></thead><tbody>${p.rubric.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>` : "";
   return `<details class="proj" id="${p.id}"${open?" open":""}>
 <summary><span class="chip ${p.section==="capstone"?"ca":"cb"}">${sec}</span> ${esc(p.title)} <span class="hint" data-prog="${p.id}">${pr.done} / ${pr.total} ticked</span></summary>
+${p.problem ? `<h3>The problem</h3><p>${esc(p.problem)}</p>` : ""}
 <div class="meta"><span><b>Time:</b> ${esc(p.time)}</span><span><b>Materials:</b> ${esc(p.materials)}</span></div>
 ${p.who ? `<p><b>Who it helps:</b> ${esc(p.who)}</p>` : ""}
 ${p.deliverable ? `<p><b>What you hand them:</b> ${esc(p.deliverable)}</p>` : ""}
