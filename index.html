@@ -59,10 +59,11 @@
 <script src="data/journey.js"></script>
 <script src="data/projects.js"></script>
 <script src="data/my-ideas.js"></script>
+<script src="data/my-work.js"></script>
 <script src="assets/site.js"></script>
 <script>
 {
-const {J, P, esc, sectionOf, progress, allIdeas} = MJ;
+const {J, P, W, esc, sectionOf, progress, allIdeas} = MJ;
 const C = J.chapters, N = C.length;
 const cur = sectionOf(J.current);
 const state = c => c.status === "done" ? "done" : c.status === "current" ? "now" : "later";
@@ -73,7 +74,7 @@ const proj = cur && P.find(p => p.id === cur.s.project);
 const pr = proj ? progress(proj) : null;
 document.getElementById("now").innerHTML = cur ? `<div class="row"><span class="chip cm">You are here</span><span class="hint">Chapter ${cur.c.n}</span></div>
 <div class="big">${esc(cur.s.id)} ${esc(cur.s.title)}</div>
-<div class="btns">${cur.s.page ? `<a class="btn go" href="${cur.s.page}">Open the ${esc(cur.s.id)} explainer</a>` : ""}${proj ? `<a class="btn" href="projects/index.html#${proj.id}">Do the mini-project</a>` : ""}</div>
+<div class="btns">${cur.s.page ? `<a class="btn go" href="${cur.s.page}">Open the ${esc(cur.s.id)} explainer</a>` : ""}${proj ? (W.find(w => w.project === proj.id) ? `<a class="btn" href="projects/index.html#work-${proj.id}">See your finished project</a>` : `<a class="btn" href="projects/index.html#${proj.id}">Do the mini-project</a>`) : ""}</div>
 ${pr ? `<div class="hint">Mini-project proof of mastery: ${pr.done} of ${pr.total} ticked</div><div class="bar"><i style="width:${100*pr.done/pr.total}%"></i></div>` : ""}` : "";
 
 /* chapter detail panel */
@@ -137,7 +138,7 @@ document.getElementById("chapters").innerHTML = C.map(c => {
 /* projects teaser */
 const mine = allIdeas().length;
 const chP = P.filter(p => p.chapter === (cur ? cur.c.n : 2));
-document.getElementById("ptease").innerHTML = `<div class="row"><span class="big">${P.length}</span><span>project ideas from Claude</span></div><div class="row"><span class="big">${mine}</span><span>of your own so far</span></div><hr>
+document.getElementById("ptease").innerHTML = `<div class="row"><span class="big">${P.length}</span><span>project ideas from Claude</span></div><div class="row"><span class="big">${mine}</span><span>of your own ideas so far</span></div><div class="row"><span class="big">${W.length}</span><span>finished, with your own map and math</span></div>${W.length ? '<a href="projects/index.html#workBox">See your finished work</a>' : ""}<hr>
 <h3>Chapter ${cur ? cur.c.n : 2}</h3><ul style="margin:0;padding-left:1.2em">${chP.map(p => `<li><a href="projects/index.html#${p.id}">${p.section === "capstone" ? "Capstone" : esc(p.section)}: ${esc(p.title)}</a></li>`).join("")}</ul>`;
 }
 </script>

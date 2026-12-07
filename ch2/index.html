@@ -58,10 +58,11 @@
 <script src="../data/journey.js"></script>
 <script src="../data/projects.js"></script>
 <script src="../data/my-ideas.js"></script>
+<script src="../data/my-work.js"></script>
 <script src="../assets/site.js"></script>
 <script>
 {
-const {B, J, P, esc, chapterOf, renderProject, progress, allIdeas, openHash} = MJ;
+const {B, J, P, workFor, esc, chapterOf, renderProject, progress, allIdeas, openHash} = MJ;
 const n = +document.body.dataset.ch, c = chapterOf(n);
 document.getElementById("src").textContent = `Chapter ${n} of ${J.book}`;
 document.getElementById("title").textContent = `Chapter ${n}: ${c.title}`;
@@ -73,8 +74,8 @@ const st = i => c.status === "done" || (ci >= 0 && i < ci) ? "done" : i === ci ?
 document.getElementById("list").innerHTML = secs.map((s, i) => {
   const p = P.find(x => x.id === s.project), pr = p ? progress(p) : null;
   return `<li class="${st(i)}"><span class="id">${esc(s.id)}</span><div><h3 style="margin:0">${esc(s.title)}</h3>
-  <div class="hint">${st(i) === "now" ? '<span class="chip cm">You are here</span> ' : st(i) === "done" ? '<span class="chip ci">Done</span> ' : ""}${p ? `Project: ${esc(p.title)}${pr.done ? ` · ${pr.done} of ${pr.total} ticked` : ""}` : ""}</div></div>
-  <div class="acts">${s.page ? `<a class="btn go" href="${B}${s.page}">Explainer</a>` : `<span class="hint">Explainer comes when you get here</span>`}${p ? `<a class="btn" href="${B}projects/index.html#${p.id}">Project</a>` : ""}</div></li>`;
+  <div class="hint">${st(i) === "now" ? '<span class="chip cm">You are here</span> ' : st(i) === "done" ? '<span class="chip ci">Done</span> ' : ""}${p && workFor(p.id) ? '<span class="chip cdone">Project done</span> ' : ""}${p ? `Project: ${esc(p.title)}${pr.done ? ` · ${pr.done} of ${pr.total} ticked` : ""}` : ""}</div></div>
+  <div class="acts">${s.page ? `<a class="btn go" href="${B}${s.page}">Explainer</a>` : `<span class="hint">Explainer comes when you get here</span>`}${p ? `<a class="btn" href="${B}projects/index.html#${p.id}">Project</a>` : ""}${p && workFor(p.id) ? `<a class="btn" href="${B}projects/index.html#work-${p.id}">My work</a>` : ""}</div></li>`;
 }).join("");
 
 /* capstone */
