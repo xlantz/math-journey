@@ -1,6 +1,6 @@
 /* Shared helpers for every page. Load after data/*.js. A page sets on <body>:
    data-base   path back to the site root ("" at root, "../" one folder down)
-   data-here   which nav link is current: home, chN, projects  */
+   data-here   which nav link is current: home, chN, projects, shuffler  */
 window.SITE = {
   repo: "xlantz/math-journey",          // GitHub repo, used for the "edit my ideas" link
   branch: "main"
@@ -25,7 +25,8 @@ if(nav){
   nav.setAttribute("aria-label", "Site");
   nav.innerHTML = `<a class="home" href="${B}index.html"${here==="home"?' aria-current="page"':''}>${logo}Math journey</a>` +
     live.map(c => `<a href="${B}${c.folder}/index.html"${here==="ch"+c.n?' aria-current="page"':''}>Chapter ${c.n}</a>`).join("") +
-    `<a href="${B}projects/index.html"${here==="projects"?' aria-current="page"':''}>Projects</a>`;
+    `<a href="${B}projects/index.html"${here==="projects"?' aria-current="page"':''}>Projects</a>` +
+    `<a href="${B}shuffler/index.html"${here==="shuffler"?' aria-current="page"':''}>Shuffler</a>`;
 }
 
 /* proof-of-mastery ticks are remembered in this browser */

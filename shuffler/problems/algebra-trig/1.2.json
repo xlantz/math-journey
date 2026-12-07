@@ -1,0 +1,223 @@
+{
+ "subject": "algebra-trig",
+ "chapter": 1,
+ "section": "1.2",
+ "title": "Exponents and scientific notation",
+ "problems": [
+  {
+   "id": "at-1.2-e1",
+   "level": "easy",
+   "prompt": "Simplify $x^4 \\cdot x^7$.",
+   "answer": "$x^{11}$",
+   "accept": [
+    "x^11"
+   ],
+   "steps": [
+    "Same base multiplied: add the exponents.",
+    "$x^{4+7} = x^{11}$."
+   ],
+   "verify": {
+    "same": "x^4*x^7"
+   }
+  },
+  {
+   "id": "at-1.2-e2",
+   "level": "easy",
+   "prompt": "Simplify $\\dfrac{y^9}{y^3}$.",
+   "answer": "$y^6$",
+   "accept": [
+    "y^6"
+   ],
+   "steps": [
+    "Same base divided: subtract the exponents.",
+    "$y^{9-3} = y^6$."
+   ],
+   "verify": {
+    "same": "y^9/y^3"
+   }
+  },
+  {
+   "id": "at-1.2-e3",
+   "level": "easy",
+   "prompt": "Evaluate $5^0 + 2^{-3}$.",
+   "answer": "$\\frac{9}{8}$ (or $1.125$)",
+   "accept": [
+    "9/8",
+    "1.125"
+   ],
+   "steps": [
+    "Anything nonzero to the power 0 is 1: $5^0 = 1$.",
+    "A negative exponent means flip: $2^{-3} = \\frac{1}{2^3} = \\frac{1}{8}$.",
+    "$1 + \\frac{1}{8} = \\frac{9}{8}$."
+   ],
+   "verify": {
+    "same": "5^0+2^-3"
+   }
+  },
+  {
+   "id": "at-1.2-e4",
+   "level": "easy",
+   "prompt": "Write $45{,}000$ in scientific notation.",
+   "answer": "$4.5 \\times 10^4$",
+   "accept": [
+    "4.5*10^4"
+   ],
+   "steps": [
+    "Move the decimal point so one nonzero digit is in front: $4.5$.",
+    "You moved it 4 places left, so multiply by $10^4$.",
+    "$4.5 \\times 10^4$."
+   ],
+   "form": "sci",
+   "verify": {
+    "same": "45000"
+   }
+  },
+  {
+   "id": "at-1.2-m1",
+   "level": "medium",
+   "prompt": "Simplify $(2a^3)^4$.",
+   "answer": "$16a^{12}$",
+   "accept": [
+    "16a^12"
+   ],
+   "steps": [
+    "The power applies to every factor inside: $2^4 \\cdot (a^3)^4$.",
+    "$2^4 = 16$.",
+    "Power of a power: multiply exponents, $(a^3)^4 = a^{12}$.",
+    "Answer: $16a^{12}$."
+   ],
+   "verify": {
+    "same": "(2a^3)^4"
+   }
+  },
+  {
+   "id": "at-1.2-m2",
+   "level": "medium",
+   "prompt": "Simplify $\\dfrac{3x^{-2}y^5}{x^4y^{-1}}$. Use only positive exponents.",
+   "answer": "$\\dfrac{3y^6}{x^6}$",
+   "accept": [
+    "3y^6/x^6"
+   ],
+   "steps": [
+    "Handle $x$: $x^{-2-4} = x^{-6}$.",
+    "Handle $y$: $y^{5-(-1)} = y^6$.",
+    "So you have $3x^{-6}y^6$. Move $x^{-6}$ to the bottom to make it positive.",
+    "Answer: $\\frac{3y^6}{x^6}$."
+   ],
+   "verify": {
+    "same": "3x^-2y^5/(x^4y^-1)"
+   }
+  },
+  {
+   "id": "at-1.2-m3",
+   "level": "medium",
+   "prompt": "Write $0.00072$ in scientific notation.",
+   "answer": "$7.2 \\times 10^{-4}$",
+   "accept": [
+    "7.2*10^-4"
+   ],
+   "steps": [
+    "Move the decimal point right until one nonzero digit is in front: $7.2$.",
+    "You moved it 4 places right, and the number is small, so the exponent is negative.",
+    "$7.2 \\times 10^{-4}$."
+   ],
+   "form": "sci",
+   "verify": {
+    "same": "0.00072"
+   }
+  },
+  {
+   "id": "at-1.2-m4",
+   "level": "medium",
+   "prompt": "Light travels about $3 \\times 10^8$ meters per second. How far does it go in $5 \\times 10^2$ seconds (about how long sunlight takes to reach Earth)? Use scientific notation.",
+   "answer": "$1.5 \\times 10^{11}$ meters",
+   "accept": [
+    "1.5*10^11"
+   ],
+   "steps": [
+    "Distance = speed × time: $(3 \\times 10^8)(5 \\times 10^2)$.",
+    "Multiply the numbers: $3 \\times 5 = 15$. Add the exponents: $10^{8+2} = 10^{10}$.",
+    "$15 \\times 10^{10}$ isn't scientific notation yet: $15 = 1.5 \\times 10^1$.",
+    "$1.5 \\times 10^{11}$ meters."
+   ],
+   "form": "sci",
+   "verify": {
+    "same": "3*10^8*5*10^2"
+   }
+  },
+  {
+   "id": "at-1.2-h1",
+   "level": "hard",
+   "prompt": "Simplify $\\left(\\dfrac{2x^3}{y^{-2}}\\right)^{-2}$. Use only positive exponents.",
+   "answer": "$\\dfrac{1}{4x^6y^4}$",
+   "accept": [
+    "1/(4x^6y^4)"
+   ],
+   "steps": [
+    "Dividing by $y^{-2}$ is the same as multiplying by $y^2$: inside is $2x^3y^2$.",
+    "A $-2$ power means flip and square: $\\frac{1}{(2x^3y^2)^2}$.",
+    "Square each factor: $2^2 = 4$, $(x^3)^2 = x^6$, $(y^2)^2 = y^4$.",
+    "Answer: $\\frac{1}{4x^6y^4}$."
+   ],
+   "verify": {
+    "same": "(2x^3/y^-2)^-2"
+   }
+  },
+  {
+   "id": "at-1.2-h2",
+   "level": "hard",
+   "prompt": "Simplify $\\dfrac{(3a^2b)^3}{9a^4b^5}$. Use only positive exponents.",
+   "answer": "$\\dfrac{3a^2}{b^2}$",
+   "accept": [
+    "3a^2/b^2"
+   ],
+   "steps": [
+    "Cube the top: $3^3 = 27$, $(a^2)^3 = a^6$, $b^3$. Top is $27a^6b^3$.",
+    "Numbers: $\\frac{27}{9} = 3$.",
+    "$a$: $a^{6-4} = a^2$. $b$: $b^{3-5} = b^{-2}$.",
+    "Move $b^{-2}$ down: $\\frac{3a^2}{b^2}$."
+   ],
+   "verify": {
+    "same": "(3a^2b)^3/(9a^4b^5)"
+   }
+  },
+  {
+   "id": "at-1.2-h3",
+   "level": "hard",
+   "prompt": "Compute $\\dfrac{(6 \\times 10^5)(4 \\times 10^{-2})}{8 \\times 10^{-3}}$ in scientific notation.",
+   "answer": "$3 \\times 10^6$",
+   "accept": [
+    "3*10^6"
+   ],
+   "steps": [
+    "Top numbers: $6 \\times 4 = 24$. Top powers: $10^{5 + (-2)} = 10^3$.",
+    "Divide numbers: $\\frac{24}{8} = 3$.",
+    "Divide powers: $10^{3 - (-3)} = 10^6$.",
+    "$3 \\times 10^6$."
+   ],
+   "form": "sci",
+   "verify": {
+    "same": "(6*10^5)(4*10^-2)/(8*10^-3)"
+   }
+  },
+  {
+   "id": "at-1.2-h4",
+   "level": "hard",
+   "prompt": "A city of $2.4 \\times 10^6$ people uses about $3.5 \\times 10^2$ liters of water per person each day. How many liters does the whole city use in a day? Use scientific notation.",
+   "answer": "$8.4 \\times 10^8$ liters",
+   "accept": [
+    "8.4*10^8"
+   ],
+   "steps": [
+    "Total = people × liters per person: $(2.4 \\times 10^6)(3.5 \\times 10^2)$.",
+    "Numbers: $2.4 \\times 3.5 = 8.4$.",
+    "Powers: $10^{6+2} = 10^8$.",
+    "$8.4 \\times 10^8$ liters, that's 840 million."
+   ],
+   "form": "sci",
+   "verify": {
+    "same": "2.4*10^6*3.5*10^2"
+   }
+  }
+ ]
+}

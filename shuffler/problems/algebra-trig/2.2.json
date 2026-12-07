@@ -1,0 +1,206 @@
+{
+ "subject": "algebra-trig",
+ "chapter": 2,
+ "section": "2.2",
+ "title": "Linear equations in one variable",
+ "problems": [
+  {
+   "id": "at-2.2-e1",
+   "level": "easy",
+   "prompt": "Solve $3x - 7 = 11$.",
+   "answer": "$x = 6$",
+   "accept": [
+    "6"
+   ],
+   "steps": [
+    "Add 7 to both sides: $3x = 18$.",
+    "Divide both sides by 3: $x = 6$.",
+    "Check: $3(6) - 7 = 11$. ✓"
+   ],
+   "verify": {
+    "solves": "3x-7=11"
+   }
+  },
+  {
+   "id": "at-2.2-e2",
+   "level": "easy",
+   "prompt": "Solve $5(x - 2) = 3x + 4$.",
+   "answer": "$x = 7$",
+   "accept": [
+    "7"
+   ],
+   "steps": [
+    "Distribute: $5x - 10 = 3x + 4$.",
+    "Subtract $3x$: $2x - 10 = 4$.",
+    "Add 10: $2x = 14$, so $x = 7$."
+   ],
+   "verify": {
+    "solves": "5(x-2)=3x+4"
+   }
+  },
+  {
+   "id": "at-2.2-e3",
+   "level": "easy",
+   "prompt": "Find the slope of the line through $(1, 2)$ and $(4, 11)$.",
+   "answer": "$3$",
+   "accept": [
+    "3"
+   ],
+   "steps": [
+    "Slope = rise over run: $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
+    "$m = \\frac{11 - 2}{4 - 1} = \\frac{9}{3}$.",
+    "$m = 3$."
+   ],
+   "verify": {
+    "same": "(11-2)/(4-1)"
+   }
+  },
+  {
+   "id": "at-2.2-e4",
+   "level": "easy",
+   "prompt": "Solve $\\dfrac{x}{4} + 3 = 5$.",
+   "answer": "$x = 8$",
+   "accept": [
+    "8"
+   ],
+   "steps": [
+    "Subtract 3: $\\frac{x}{4} = 2$.",
+    "Multiply by 4: $x = 8$."
+   ],
+   "verify": {
+    "solves": "x/4+3=5"
+   }
+  },
+  {
+   "id": "at-2.2-m1",
+   "level": "medium",
+   "prompt": "Solve $\\dfrac{2x}{3} - \\dfrac{x}{2} = 4$.",
+   "answer": "$x = 24$",
+   "accept": [
+    "24"
+   ],
+   "steps": [
+    "Clear fractions: multiply every term by 6 (the LCD).",
+    "$4x - 3x = 24$.",
+    "$x = 24$."
+   ],
+   "verify": {
+    "solves": "2x/3-x/2=4"
+   }
+  },
+  {
+   "id": "at-2.2-m2",
+   "level": "medium",
+   "prompt": "Write the equation of the line through $(2, -1)$ with slope $-3$ in slope-intercept form.",
+   "answer": "$y = -3x + 5$",
+   "accept": [
+    "y=-3x+5"
+   ],
+   "steps": [
+    "Point-slope form: $y - y_1 = m(x - x_1)$, so $y - (-1) = -3(x - 2)$.",
+    "$y + 1 = -3x + 6$.",
+    "Subtract 1: $y = -3x + 5$."
+   ]
+  },
+  {
+   "id": "at-2.2-m3",
+   "level": "medium",
+   "prompt": "Solve $\\dfrac{3}{x} + \\dfrac{1}{2} = \\dfrac{5}{x}$.",
+   "answer": "$x = 4$",
+   "accept": [
+    "4"
+   ],
+   "steps": [
+    "$x$ can't be 0 (it's in a denominator).",
+    "Multiply every term by $2x$: $6 + x = 10$.",
+    "$x = 4$. It isn't 0, so it's allowed."
+   ],
+   "verify": {
+    "solves": "3/x+1/2=5/x"
+   }
+  },
+  {
+   "id": "at-2.2-m4",
+   "level": "medium",
+   "prompt": "A plumber charges \\$65 to come out plus \\$48 per hour. A neighbor's bill was \\$257. How many hours did the job take?",
+   "answer": "$4$ hours",
+   "accept": [
+    "4"
+   ],
+   "steps": [
+    "Equation: $65 + 48h = 257$.",
+    "Subtract 65: $48h = 192$.",
+    "Divide by 48: $h = 4$ hours."
+   ],
+   "verify": {
+    "solves": "65+48x=257"
+   }
+  },
+  {
+   "id": "at-2.2-h1",
+   "level": "hard",
+   "prompt": "Write the equation of the line through $(-2, 4)$ that is parallel to $y = \\frac{1}{2}x - 3$, in slope-intercept form.",
+   "answer": "$y = \\frac{1}{2}x + 5$",
+   "accept": [
+    "y=(1/2)x+5"
+   ],
+   "steps": [
+    "Parallel lines have the same slope: $m = \\frac{1}{2}$.",
+    "Point-slope: $y - 4 = \\frac{1}{2}(x + 2)$.",
+    "$y - 4 = \\frac{1}{2}x + 1$.",
+    "$y = \\frac{1}{2}x + 5$."
+   ]
+  },
+  {
+   "id": "at-2.2-h2",
+   "level": "hard",
+   "prompt": "Write the equation of the line through $(3, 1)$ that is perpendicular to $2x + 3y = 6$, in slope-intercept form.",
+   "answer": "$y = \\frac{3}{2}x - \\frac{7}{2}$",
+   "accept": [
+    "y=(3/2)x-7/2"
+   ],
+   "steps": [
+    "Solve the given line for $y$: $y = -\\frac{2}{3}x + 2$, so its slope is $-\\frac{2}{3}$.",
+    "Perpendicular slope is the negative flip: $\\frac{3}{2}$.",
+    "Point-slope: $y - 1 = \\frac{3}{2}(x - 3) = \\frac{3}{2}x - \\frac{9}{2}$.",
+    "Add 1: $y = \\frac{3}{2}x - \\frac{7}{2}$."
+   ]
+  },
+  {
+   "id": "at-2.2-h3",
+   "level": "hard",
+   "prompt": "Solve $\\dfrac{x + 1}{x - 3} = \\dfrac{4}{x - 3} + 2$. If nothing works, type no solution.",
+   "answer": "No solution",
+   "accept": [
+    "no solution",
+    "none",
+    "no solutions"
+   ],
+   "steps": [
+    "$x$ can't be 3 (it would make a denominator 0).",
+    "Multiply every term by $(x - 3)$: $x + 1 = 4 + 2(x - 3)$.",
+    "$x + 1 = 2x - 2$, so $x = 3$.",
+    "But 3 is the forbidden value, so there is no solution."
+   ],
+   "form": "text"
+  },
+  {
+   "id": "at-2.2-h4",
+   "level": "hard",
+   "prompt": "Solve $0.4(2x - 5) = 0.3x + 1.5$.",
+   "answer": "$x = 7$",
+   "accept": [
+    "7"
+   ],
+   "steps": [
+    "Distribute: $0.8x - 2 = 0.3x + 1.5$.",
+    "Subtract $0.3x$: $0.5x - 2 = 1.5$.",
+    "Add 2: $0.5x = 3.5$, so $x = 7$.",
+    "Tip: multiplying everything by 10 first removes the decimals."
+   ],
+   "verify": {
+    "solves": "0.4(2x-5)=0.3x+1.5"
+   }
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "subject": "algebra-trig",
+ "chapter": 1,
+ "section": "1.3",
+ "title": "Radicals and rational exponents",
+ "problems": [
+  {
+   "id": "at-1.3-e1",
+   "level": "easy",
+   "prompt": "Simplify $\\sqrt{50}$.",
+   "answer": "$5\\sqrt{2}$",
+   "accept": [
+    "5sqrt(2)"
+   ],
+   "steps": [
+    "Find the biggest perfect square that divides 50: $50 = 25 \\cdot 2$.",
+    "$\\sqrt{25 \\cdot 2} = \\sqrt{25}\\,\\sqrt{2}$.",
+    "$\\sqrt{25} = 5$, so $5\\sqrt{2}$."
+   ],
+   "verify": {
+    "same": "sqrt(50)"
+   }
+  },
+  {
+   "id": "at-1.3-e2",
+   "level": "easy",
+   "prompt": "From height $h$ feet you can see about $d = \\sqrt{1.5h}$ miles to the horizon. How far can a lifeguard see from a 96-foot lookout tower?",
+   "answer": "$12$ miles",
+   "accept": [
+    "12"
+   ],
+   "steps": [
+    "Put $h = 96$ in: $d = \\sqrt{1.5 \\cdot 96}$.",
+    "$1.5 \\times 96 = 144$.",
+    "$\\sqrt{144} = 12$ miles."
+   ],
+   "verify": {
+    "same": "sqrt(1.5*96)"
+   }
+  },
+  {
+   "id": "at-1.3-e3",
+   "level": "easy",
+   "prompt": "Evaluate $27^{2/3}$.",
+   "answer": "$9$",
+   "accept": [
+    "9"
+   ],
+   "steps": [
+    "The bottom of the exponent is the root: $27^{2/3} = (\\sqrt[3]{27})^2$.",
+    "$\\sqrt[3]{27} = 3$ because $3^3 = 27$.",
+    "$3^2 = 9$."
+   ],
+   "verify": {
+    "same": "27^(2/3)"
+   }
+  },
+  {
+   "id": "at-1.3-e4",
+   "level": "easy",
+   "prompt": "Simplify $\\sqrt{3} \\cdot \\sqrt{12}$.",
+   "answer": "$6$",
+   "accept": [
+    "6"
+   ],
+   "steps": [
+    "Multiply under one root: $\\sqrt{3 \\cdot 12} = \\sqrt{36}$.",
+    "$\\sqrt{36} = 6$."
+   ],
+   "verify": {
+    "same": "sqrt(3)*sqrt(12)"
+   }
+  },
+  {
+   "id": "at-1.3-m1",
+   "level": "medium",
+   "prompt": "Simplify $3\\sqrt{20} - \\sqrt{45}$.",
+   "answer": "$3\\sqrt{5}$",
+   "accept": [
+    "3sqrt(5)"
+   ],
+   "steps": [
+    "$\\sqrt{20} = \\sqrt{4 \\cdot 5} = 2\\sqrt{5}$, so $3\\sqrt{20} = 6\\sqrt{5}$.",
+    "$\\sqrt{45} = \\sqrt{9 \\cdot 5} = 3\\sqrt{5}$.",
+    "Now they are like terms: $6\\sqrt{5} - 3\\sqrt{5} = 3\\sqrt{5}$."
+   ],
+   "verify": {
+    "same": "3sqrt(20)-sqrt(45)"
+   }
+  },
+  {
+   "id": "at-1.3-m2",
+   "level": "medium",
+   "prompt": "Rationalize the denominator: $\\dfrac{6}{\\sqrt{3}}$.",
+   "answer": "$2\\sqrt{3}$",
+   "accept": [
+    "2sqrt(3)"
+   ],
+   "steps": [
+    "Multiply top and bottom by $\\sqrt{3}$: $\\frac{6\\sqrt{3}}{\\sqrt{3}\\sqrt{3}}$.",
+    "The bottom becomes $3$: $\\frac{6\\sqrt{3}}{3}$.",
+    "Divide: $2\\sqrt{3}$."
+   ],
+   "verify": {
+    "same": "6/sqrt(3)"
+   }
+  },
+  {
+   "id": "at-1.3-m3",
+   "level": "medium",
+   "prompt": "Simplify $\\sqrt{18x^5}$ for $x \\ge 0$.",
+   "answer": "$3x^2\\sqrt{2x}$",
+   "accept": [
+    "3x^2sqrt(2x)"
+   ],
+   "steps": [
+    "Split into perfect squares and leftovers: $18 = 9 \\cdot 2$ and $x^5 = x^4 \\cdot x$.",
+    "$\\sqrt{9x^4} = 3x^2$ comes out.",
+    "$2x$ stays inside: $3x^2\\sqrt{2x}$."
+   ],
+   "verify": {
+    "same": "sqrt(18x^5)"
+   }
+  },
+  {
+   "id": "at-1.3-m4",
+   "level": "medium",
+   "prompt": "Evaluate $16^{-3/4}$.",
+   "answer": "$\\frac{1}{8}$",
+   "accept": [
+    "1/8",
+    "0.125"
+   ],
+   "steps": [
+    "Negative exponent means flip: $\\frac{1}{16^{3/4}}$.",
+    "Root first: $\\sqrt[4]{16} = 2$.",
+    "Then the power: $2^3 = 8$, so $\\frac{1}{8}$."
+   ],
+   "verify": {
+    "same": "16^(-3/4)"
+   }
+  },
+  {
+   "id": "at-1.3-h1",
+   "level": "hard",
+   "prompt": "Rationalize the denominator: $\\dfrac{4}{3 - \\sqrt{5}}$.",
+   "answer": "$3 + \\sqrt{5}$",
+   "accept": [
+    "3+sqrt(5)"
+   ],
+   "steps": [
+    "Multiply top and bottom by the conjugate $3 + \\sqrt{5}$.",
+    "Bottom: $(3 - \\sqrt{5})(3 + \\sqrt{5}) = 9 - 5 = 4$.",
+    "Top: $4(3 + \\sqrt{5})$.",
+    "$\\frac{4(3 + \\sqrt{5})}{4} = 3 + \\sqrt{5}$."
+   ],
+   "verify": {
+    "same": "4/(3-sqrt(5))"
+   }
+  },
+  {
+   "id": "at-1.3-h2",
+   "level": "hard",
+   "prompt": "Simplify $\\dfrac{x^{2/3} \\cdot x^{1/2}}{x^{1/6}}$.",
+   "answer": "$x$",
+   "accept": [
+    "x"
+   ],
+   "steps": [
+    "Multiply: add exponents, $\\frac{2}{3} + \\frac{1}{2} = \\frac{4}{6} + \\frac{3}{6} = \\frac{7}{6}$.",
+    "Divide: subtract, $\\frac{7}{6} - \\frac{1}{6} = \\frac{6}{6} = 1$.",
+    "$x^1 = x$."
+   ],
+   "verify": {
+    "same": "x^(2/3)*x^(1/2)/x^(1/6)"
+   }
+  },
+  {
+   "id": "at-1.3-h3",
+   "level": "hard",
+   "prompt": "Simplify $\\sqrt[3]{54a^4}$. (Type a cube root as cbrt( ) or ( )^(1/3).)",
+   "answer": "$3a\\sqrt[3]{2a}$",
+   "accept": [
+    "3a cbrt(2a)",
+    "3a(2a)^(1/3)"
+   ],
+   "steps": [
+    "Look for perfect cubes: $54 = 27 \\cdot 2$ and $a^4 = a^3 \\cdot a$.",
+    "$\\sqrt[3]{27a^3} = 3a$ comes out.",
+    "$2a$ stays inside: $3a\\sqrt[3]{2a}$."
+   ],
+   "verify": {
+    "same": "(54a^4)^(1/3)"
+   }
+  },
+  {
+   "id": "at-1.3-h4",
+   "level": "hard",
+   "prompt": "Multiply and simplify $(\\sqrt{5} + 2)(\\sqrt{5} - 3)$.",
+   "answer": "$-1 - \\sqrt{5}$",
+   "accept": [
+    "-1-sqrt(5)"
+   ],
+   "steps": [
+    "FOIL. First: $\\sqrt{5}\\cdot\\sqrt{5} = 5$.",
+    "Outer: $-3\\sqrt{5}$. Inner: $2\\sqrt{5}$. Last: $2 \\cdot (-3) = -6$.",
+    "Combine: $5 - 6 = -1$ and $-3\\sqrt{5} + 2\\sqrt{5} = -\\sqrt{5}$.",
+    "Answer: $-1 - \\sqrt{5}$."
+   ],
+   "verify": {
+    "same": "(sqrt(5)+2)(sqrt(5)-3)"
+   }
+  }
+ ]
+}

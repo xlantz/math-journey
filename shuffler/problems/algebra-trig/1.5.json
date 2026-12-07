@@ -1,0 +1,227 @@
+{
+ "subject": "algebra-trig",
+ "chapter": 1,
+ "section": "1.5",
+ "title": "Factoring polynomials",
+ "problems": [
+  {
+   "id": "at-1.5-e1",
+   "level": "easy",
+   "prompt": "Factor $6x^2 + 9x$.",
+   "answer": "$3x(2x + 3)$",
+   "accept": [
+    "3x(2x+3)"
+   ],
+   "steps": [
+    "Find the greatest common factor: 3 divides 6 and 9, and both terms have an $x$. GCF $= 3x$.",
+    "Divide each term by $3x$: $\\frac{6x^2}{3x} = 2x$, $\\frac{9x}{3x} = 3$.",
+    "Answer: $3x(2x + 3)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "6x^2+9x"
+   }
+  },
+  {
+   "id": "at-1.5-e2",
+   "level": "easy",
+   "prompt": "Factor $x^2 + 7x + 12$.",
+   "answer": "$(x + 3)(x + 4)$",
+   "accept": [
+    "(x+3)(x+4)"
+   ],
+   "steps": [
+    "Find two numbers that multiply to 12 and add to 7.",
+    "$3 \\times 4 = 12$ and $3 + 4 = 7$.",
+    "Answer: $(x + 3)(x + 4)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "x^2+7x+12"
+   }
+  },
+  {
+   "id": "at-1.5-e3",
+   "level": "easy",
+   "prompt": "Factor $x^2 - 49$.",
+   "answer": "$(x + 7)(x - 7)$",
+   "accept": [
+    "(x+7)(x-7)"
+   ],
+   "steps": [
+    "This is a difference of squares: $x^2 - 7^2$.",
+    "$a^2 - b^2 = (a + b)(a - b)$.",
+    "Answer: $(x + 7)(x - 7)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "x^2-49"
+   }
+  },
+  {
+   "id": "at-1.5-e4",
+   "level": "easy",
+   "prompt": "Factor $x^2 - 2x - 15$.",
+   "answer": "$(x - 5)(x + 3)$",
+   "accept": [
+    "(x-5)(x+3)"
+   ],
+   "steps": [
+    "Find two numbers that multiply to $-15$ and add to $-2$.",
+    "$-5 \\times 3 = -15$ and $-5 + 3 = -2$.",
+    "Answer: $(x - 5)(x + 3)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "x^2-2x-15"
+   }
+  },
+  {
+   "id": "at-1.5-m1",
+   "level": "medium",
+   "prompt": "Factor $2x^2 + 7x + 3$.",
+   "answer": "$(2x + 1)(x + 3)$",
+   "accept": [
+    "(2x+1)(x+3)"
+   ],
+   "steps": [
+    "Multiply $a \\cdot c = 2 \\cdot 3 = 6$. Find two numbers that multiply to 6 and add to 7: 1 and 6.",
+    "Split the middle: $2x^2 + x + 6x + 3$.",
+    "Group: $x(2x + 1) + 3(2x + 1)$.",
+    "Answer: $(2x + 1)(x + 3)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "2x^2+7x+3"
+   }
+  },
+  {
+   "id": "at-1.5-m2",
+   "level": "medium",
+   "prompt": "Factor $4y^2 - 25$.",
+   "answer": "$(2y + 5)(2y - 5)$",
+   "accept": [
+    "(2y+5)(2y-5)"
+   ],
+   "steps": [
+    "Both are perfect squares: $(2y)^2 - 5^2$.",
+    "Difference of squares: $(a + b)(a - b)$ with $a = 2y$, $b = 5$.",
+    "Answer: $(2y + 5)(2y - 5)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "4y^2-25"
+   }
+  },
+  {
+   "id": "at-1.5-m3",
+   "level": "medium",
+   "prompt": "Factor by grouping: $x^3 + 3x^2 + 2x + 6$.",
+   "answer": "$(x + 3)(x^2 + 2)$",
+   "accept": [
+    "(x+3)(x^2+2)"
+   ],
+   "steps": [
+    "Group in pairs: $(x^3 + 3x^2) + (2x + 6)$.",
+    "Pull out each pair's GCF: $x^2(x + 3) + 2(x + 3)$.",
+    "Both share $(x + 3)$: $(x + 3)(x^2 + 2)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "x^3+3x^2+2x+6"
+   }
+  },
+  {
+   "id": "at-1.5-m4",
+   "level": "medium",
+   "prompt": "Factor $9x^2 - 12x + 4$.",
+   "answer": "$(3x - 2)^2$",
+   "accept": [
+    "(3x-2)^2"
+   ],
+   "steps": [
+    "First and last are squares: $9x^2 = (3x)^2$ and $4 = 2^2$.",
+    "Check the middle: $2 \\cdot 3x \\cdot 2 = 12x$. It matches, so it's a perfect square trinomial.",
+    "Answer: $(3x - 2)^2$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "9x^2-12x+4"
+   }
+  },
+  {
+   "id": "at-1.5-h1",
+   "level": "hard",
+   "prompt": "Factor completely: $3x^3 - 12x$.",
+   "answer": "$3x(x + 2)(x - 2)$",
+   "accept": [
+    "3x(x+2)(x-2)"
+   ],
+   "steps": [
+    "GCF first: $3x(x^2 - 4)$.",
+    "$x^2 - 4$ is a difference of squares: $(x + 2)(x - 2)$.",
+    "Answer: $3x(x + 2)(x - 2)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "3x^3-12x"
+   }
+  },
+  {
+   "id": "at-1.5-h2",
+   "level": "hard",
+   "prompt": "Factor $x^3 - 27$.",
+   "answer": "$(x - 3)(x^2 + 3x + 9)$",
+   "accept": [
+    "(x-3)(x^2+3x+9)"
+   ],
+   "steps": [
+    "Difference of cubes: $x^3 - 3^3$.",
+    "$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ with $a = x$, $b = 3$.",
+    "Answer: $(x - 3)(x^2 + 3x + 9)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "x^3-27"
+   }
+  },
+  {
+   "id": "at-1.5-h3",
+   "level": "hard",
+   "prompt": "Factor $8a^3 + 125$.",
+   "answer": "$(2a + 5)(4a^2 - 10a + 25)$",
+   "accept": [
+    "(2a+5)(4a^2-10a+25)"
+   ],
+   "steps": [
+    "Sum of cubes: $(2a)^3 + 5^3$.",
+    "$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$. Here the first is $2a$ and the second is $5$.",
+    "Square of first $= 4a^2$, product $= 10a$, square of second $= 25$.",
+    "Answer: $(2a + 5)(4a^2 - 10a + 25)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "8a^3+125"
+   }
+  },
+  {
+   "id": "at-1.5-h4",
+   "level": "hard",
+   "prompt": "Factor completely: $x^4 - 16$.",
+   "answer": "$(x^2 + 4)(x + 2)(x - 2)$",
+   "accept": [
+    "(x^2+4)(x+2)(x-2)"
+   ],
+   "steps": [
+    "Difference of squares: $(x^2)^2 - 4^2 = (x^2 + 4)(x^2 - 4)$.",
+    "$x^2 - 4$ is a difference of squares again: $(x + 2)(x - 2)$.",
+    "$x^2 + 4$ is a sum of squares and doesn't factor over the real numbers.",
+    "Answer: $(x^2 + 4)(x + 2)(x - 2)$."
+   ],
+   "form": "factored",
+   "verify": {
+    "same": "x^4-16"
+   }
+  }
+ ]
+}

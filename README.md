@@ -16,6 +16,7 @@ data/projects.js      Claude's project write-ups (mini-projects and capstones)
 data/my-ideas.js      Alex's own ideas (edit on GitHub to make them permanent)
 assets/site.css       Shared look (same tokens as the explainer pages)
 assets/site.js        Shared nav, project renderer, checklist memory, ideas helpers
+shuffler/             Problem Shuffler: flash-card practice by section (see shuffler/README.md)
 ```
 
 ## Add a section explainer
@@ -46,3 +47,8 @@ The Projects page's "Add your idea" form saves ideas in the browser right away a
 ## Caching
 
 GitHub Pages caches files for about 10 minutes. When you change a file in `assets/` or `data/`, bump the `?v=` number on its `<script>`/`<link>` tags in every page so browsers fetch the new copy.
+
+## Add Problem Shuffler problems
+
+Every finished section gets an equal set of easy, medium and hard problems in
+`shuffler/problems/`. See `shuffler/README.md`, and run `node shuffler/tools/check.mjs` before pushing.

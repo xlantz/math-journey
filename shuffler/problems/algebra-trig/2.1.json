@@ -1,0 +1,202 @@
+{
+ "subject": "algebra-trig",
+ "chapter": 2,
+ "section": "2.1",
+ "title": "The rectangular coordinate system and graphs",
+ "problems": [
+  {
+   "id": "at-2.1-e1",
+   "level": "easy",
+   "prompt": "Which quadrant is the point $(-4, 6)$ in? Type I, II, III or IV.",
+   "answer": "Quadrant II",
+   "accept": [
+    "II",
+    "2",
+    "quadrant ii",
+    "quadrant 2",
+    "second"
+   ],
+   "steps": [
+    "$x = -4$ is negative: left of the y-axis.",
+    "$y = 6$ is positive: above the x-axis.",
+    "Left and up is Quadrant II (they count counterclockwise from the top right)."
+   ],
+   "form": "text"
+  },
+  {
+   "id": "at-2.1-e2",
+   "level": "easy",
+   "prompt": "Find the distance between $(1, 2)$ and $(4, 6)$.",
+   "answer": "$5$",
+   "accept": [
+    "5"
+   ],
+   "steps": [
+    "Run: $4 - 1 = 3$. Rise: $6 - 2 = 4$.",
+    "Distance formula: $d = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16}$.",
+    "$\\sqrt{25} = 5$."
+   ],
+   "verify": {
+    "same": "sqrt((4-1)^2+(6-2)^2)"
+   }
+  },
+  {
+   "id": "at-2.1-e3",
+   "level": "easy",
+   "prompt": "Find the midpoint of $(2, -3)$ and $(8, 5)$.",
+   "answer": "$(5, 1)$",
+   "accept": [
+    "(5,1)"
+   ],
+   "steps": [
+    "Average the x's: $\\frac{2 + 8}{2} = 5$.",
+    "Average the y's: $\\frac{-3 + 5}{2} = 1$.",
+    "Midpoint: $(5, 1)$."
+   ]
+  },
+  {
+   "id": "at-2.1-e4",
+   "level": "easy",
+   "prompt": "Find the x-intercept of $y = 2x - 6$. Type it as a point.",
+   "answer": "$(3, 0)$",
+   "accept": [
+    "(3,0)"
+   ],
+   "steps": [
+    "On the x-axis, $y = 0$: $0 = 2x - 6$.",
+    "$2x = 6$, so $x = 3$.",
+    "x-intercept: $(3, 0)$."
+   ]
+  },
+  {
+   "id": "at-2.1-m1",
+   "level": "medium",
+   "prompt": "Find both intercepts of $3x + 4y = 12$. Type the x-intercept point, a comma, then the y-intercept point.",
+   "answer": "$(4, 0)$ and $(0, 3)$",
+   "accept": [
+    "(4,0),(0,3)"
+   ],
+   "steps": [
+    "x-intercept: set $y = 0$. $3x = 12$, so $x = 4$: $(4, 0)$.",
+    "y-intercept: set $x = 0$. $4y = 12$, so $y = 3$: $(0, 3)$.",
+    "Two points are enough to draw the line."
+   ]
+  },
+  {
+   "id": "at-2.1-m2",
+   "level": "medium",
+   "prompt": "Find the distance between $(-3, 5)$ and $(2, -7)$.",
+   "answer": "$13$",
+   "accept": [
+    "13"
+   ],
+   "steps": [
+    "Run: $2 - (-3) = 5$. Rise: $-7 - 5 = -12$.",
+    "$d = \\sqrt{5^2 + (-12)^2} = \\sqrt{25 + 144}$.",
+    "$\\sqrt{169} = 13$."
+   ],
+   "verify": {
+    "same": "sqrt((2+3)^2+(-7-5)^2)"
+   }
+  },
+  {
+   "id": "at-2.1-m3",
+   "level": "medium",
+   "prompt": "Find the exact distance between $(-1, -2)$ and $(3, 4)$.",
+   "answer": "$2\\sqrt{13}$",
+   "accept": [
+    "2sqrt(13)"
+   ],
+   "steps": [
+    "Run: $3 - (-1) = 4$. Rise: $4 - (-2) = 6$.",
+    "$d = \\sqrt{16 + 36} = \\sqrt{52}$.",
+    "Simplify: $\\sqrt{52} = \\sqrt{4 \\cdot 13} = 2\\sqrt{13}$."
+   ],
+   "verify": {
+    "same": "sqrt((3+1)^2+(4+2)^2)"
+   }
+  },
+  {
+   "id": "at-2.1-m4",
+   "level": "medium",
+   "prompt": "On a town map where 1 unit is 1 block, a clinic is at $(-2, 3)$ and a pharmacy at $(6, -3)$. How many blocks apart are they in a straight line?",
+   "answer": "$10$ blocks",
+   "accept": [
+    "10"
+   ],
+   "steps": [
+    "Run: $6 - (-2) = 8$. Rise: $-3 - 3 = -6$.",
+    "$d = \\sqrt{8^2 + 6^2} = \\sqrt{64 + 36} = \\sqrt{100}$.",
+    "$10$ blocks."
+   ],
+   "verify": {
+    "same": "sqrt(8^2+6^2)"
+   }
+  },
+  {
+   "id": "at-2.1-h1",
+   "level": "hard",
+   "prompt": "The midpoint of a segment is $(3, -1)$ and one end is $(7, 4)$. Find the other end.",
+   "answer": "$(-1, -6)$",
+   "accept": [
+    "(-1,-6)"
+   ],
+   "steps": [
+    "The midpoint is halfway, so the other end is the same jump again past the midpoint.",
+    "x: from 7 to 3 is $-4$; another $-4$ gives $-1$.",
+    "y: from 4 to $-1$ is $-5$; another $-5$ gives $-6$.",
+    "Other end: $(-1, -6)$. Check: $\\left(\\frac{7 + (-1)}{2}, \\frac{4 + (-6)}{2}\\right) = (3, -1)$."
+   ]
+  },
+  {
+   "id": "at-2.1-h2",
+   "level": "hard",
+   "prompt": "Find the perimeter of the triangle with corners $A(1, 1)$, $B(5, 1)$ and $C(5, 4)$.",
+   "answer": "$12$",
+   "accept": [
+    "12"
+   ],
+   "steps": [
+    "$AB$: same y, so just $5 - 1 = 4$.",
+    "$BC$: same x, so just $4 - 1 = 3$.",
+    "$AC = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5$.",
+    "Perimeter: $4 + 3 + 5 = 12$."
+   ],
+   "verify": {
+    "same": "4+3+sqrt(4^2+3^2)"
+   }
+  },
+  {
+   "id": "at-2.1-h3",
+   "level": "hard",
+   "prompt": "Find every value of $y$ that makes the distance from $(2, y)$ to $(-1, 1)$ equal to 5. Separate answers with a comma.",
+   "answer": "$y = 5$ or $y = -3$",
+   "accept": [
+    "5, -3"
+   ],
+   "steps": [
+    "Set up the distance formula: $\\sqrt{(2 - (-1))^2 + (y - 1)^2} = 5$.",
+    "Square both sides: $9 + (y - 1)^2 = 25$, so $(y - 1)^2 = 16$.",
+    "$y - 1 = 4$ or $y - 1 = -4$.",
+    "$y = 5$ or $y = -3$. Two points work: one above and one below."
+   ],
+   "order": "any"
+  },
+  {
+   "id": "at-2.1-h4",
+   "level": "hard",
+   "prompt": "Two friends live at $(-4, 2)$ and $(6, -8)$ on a grid where 1 unit is 0.5 miles. They meet at the halfway point. Type the meeting point, a comma, then how many miles each one walks (exact, or rounded to 2 decimals).",
+   "answer": "$(1, -3)$, each walks $2.5\\sqrt{2} \\approx 3.54$ miles",
+   "accept": [
+    "(1,-3), 2.5sqrt(2)"
+   ],
+   "steps": [
+    "Midpoint: $\\left(\\frac{-4 + 6}{2}, \\frac{2 + (-8)}{2}\\right) = (1, -3)$.",
+    "Whole distance: $\\sqrt{10^2 + (-10)^2} = \\sqrt{200} = 10\\sqrt{2}$ units.",
+    "Each walks half: $5\\sqrt{2}$ units.",
+    "Convert: $5\\sqrt{2} \\times 0.5 = 2.5\\sqrt{2} \\approx 3.54$ miles."
+   ],
+   "tol": 0.01
+  }
+ ]
+}

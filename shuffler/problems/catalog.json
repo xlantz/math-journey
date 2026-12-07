@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "subjects": [
+  {
+   "id": "algebra-trig",
+   "title": "Algebra & Trig",
+   "book": "OpenStax Algebra and Trigonometry 2e",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Prerequisites",
+     "sections": [
+      {"id": "1.1", "title": "Real numbers: algebra essentials", "file": "algebra-trig/1.1.json"},
+      {"id": "1.2", "title": "Exponents and scientific notation", "file": "algebra-trig/1.2.json"},
+      {"id": "1.3", "title": "Radicals and rational exponents", "file": "algebra-trig/1.3.json"},
+      {"id": "1.4", "title": "Polynomials", "file": "algebra-trig/1.4.json"},
+      {"id": "1.5", "title": "Factoring polynomials", "file": "algebra-trig/1.5.json"},
+      {"id": "1.6", "title": "Rational expressions", "file": "algebra-trig/1.6.json"}
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Equations and inequalities",
+     "sections": [
+      {"id": "2.1", "title": "The rectangular coordinate system and graphs", "file": "algebra-trig/2.1.json"},
+      {"id": "2.2", "title": "Linear equations in one variable", "file": "algebra-trig/2.2.json"}
+     ]
+    }
+   ]
+  },
+  {"id": "calc-1", "title": "Calculus 1", "soon": true, "chapters": []},
+  {"id": "linear-algebra", "title": "Linear algebra", "soon": true, "chapters": []},
+  {"id": "statistics", "title": "Statistics", "soon": true, "chapters": []},
+  {"id": "proofs", "title": "Proofs", "soon": true, "chapters": []}
+ ]
+}

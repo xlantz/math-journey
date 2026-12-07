@@ -1,0 +1,221 @@
+{
+ "subject": "algebra-trig",
+ "chapter": 1,
+ "section": "1.1",
+ "title": "Real numbers: algebra essentials",
+ "problems": [
+  {
+   "id": "at-1.1-e1",
+   "level": "easy",
+   "prompt": "Evaluate $12 - 3 \\cdot 2 + 4$.",
+   "answer": "$10$",
+   "accept": [
+    "10"
+   ],
+   "steps": [
+    "Multiply before adding or subtracting: $3 \\cdot 2 = 6$.",
+    "Now it reads $12 - 6 + 4$. Work left to right: $12 - 6 = 6$.",
+    "$6 + 4 = 10$."
+   ],
+   "verify": {
+    "same": "12-3*2+4"
+   }
+  },
+  {
+   "id": "at-1.1-e2",
+   "level": "easy",
+   "prompt": "Evaluate $(5 - 8)^2 - 4$.",
+   "answer": "$5$",
+   "accept": [
+    "5"
+   ],
+   "steps": [
+    "Parentheses first: $5 - 8 = -3$.",
+    "Exponent next: $(-3)^2 = 9$. A negative times a negative is positive.",
+    "$9 - 4 = 5$."
+   ],
+   "verify": {
+    "same": "(5-8)^2-4"
+   }
+  },
+  {
+   "id": "at-1.1-e3",
+   "level": "easy",
+   "prompt": "Evaluate $2x + 7$ when $x = -3$.",
+   "answer": "$1$",
+   "accept": [
+    "1"
+   ],
+   "steps": [
+    "Replace $x$ with $(-3)$, keeping the parentheses: $2(-3) + 7$.",
+    "Multiply: $2(-3) = -6$.",
+    "$-6 + 7 = 1$."
+   ],
+   "verify": {
+    "same": "2*(-3)+7"
+   }
+  },
+  {
+   "id": "at-1.1-e4",
+   "level": "easy",
+   "prompt": "Simplify $3a + 5b - a + 2b$.",
+   "answer": "$2a + 7b$",
+   "accept": [
+    "2a+7b"
+   ],
+   "steps": [
+    "Group like terms: $(3a - a) + (5b + 2b)$.",
+    "$3a - a = 2a$ and $5b + 2b = 7b$.",
+    "Answer: $2a + 7b$."
+   ],
+   "verify": {
+    "same": "3a+5b-a+2b"
+   }
+  },
+  {
+   "id": "at-1.1-m1",
+   "level": "medium",
+   "prompt": "Evaluate $\\dfrac{18 - 2 \\cdot 3}{4} + 2^3$.",
+   "answer": "$11$",
+   "accept": [
+    "11"
+   ],
+   "steps": [
+    "The fraction bar groups the top. Multiply first: $2 \\cdot 3 = 6$, so the top is $18 - 6 = 12$.",
+    "Divide: $\\frac{12}{4} = 3$.",
+    "Exponent: $2^3 = 8$.",
+    "$3 + 8 = 11$."
+   ],
+   "verify": {
+    "same": "(18-2*3)/4+2^3"
+   }
+  },
+  {
+   "id": "at-1.1-m2",
+   "level": "medium",
+   "prompt": "Simplify $4(2x - 3) - 2(x + 5)$.",
+   "answer": "$6x - 22$",
+   "accept": [
+    "6x-22"
+   ],
+   "steps": [
+    "Distribute the 4: $8x - 12$.",
+    "Distribute the $-2$ to both terms: $-2x - 10$.",
+    "Combine: $8x - 2x = 6x$ and $-12 - 10 = -22$.",
+    "Answer: $6x - 22$."
+   ],
+   "verify": {
+    "same": "4(2x-3)-2(x+5)"
+   }
+  },
+  {
+   "id": "at-1.1-m3",
+   "level": "medium",
+   "prompt": "A phone plan costs \\$25 a month plus \\$0.10 per text: $C = 25 + 0.10t$. What does a month with 340 texts cost, in dollars?",
+   "answer": "\\$59",
+   "accept": [
+    "59",
+    "59.00"
+   ],
+   "steps": [
+    "Put $t = 340$ into the formula: $C = 25 + 0.10(340)$.",
+    "Multiply: $0.10 \\times 340 = 34$.",
+    "Add the monthly fee: $25 + 34 = 59$, so \\$59."
+   ],
+   "verify": {
+    "same": "25+0.10*340"
+   }
+  },
+  {
+   "id": "at-1.1-m4",
+   "level": "medium",
+   "prompt": "Evaluate $-3^2 + (-3)^2$.",
+   "answer": "$0$",
+   "accept": [
+    "0"
+   ],
+   "steps": [
+    "In $-3^2$ the exponent touches only the 3, so it means $-(3^2) = -9$.",
+    "In $(-3)^2$ the parentheses square the whole $-3$: $(-3)(-3) = 9$.",
+    "$-9 + 9 = 0$."
+   ],
+   "verify": {
+    "same": "-3^2+(-3)^2"
+   }
+  },
+  {
+   "id": "at-1.1-h1",
+   "level": "hard",
+   "prompt": "Simplify $3[2 - 4(x - 1)] + 5x$.",
+   "answer": "$18 - 7x$",
+   "accept": [
+    "18-7x",
+    "-7x+18"
+   ],
+   "steps": [
+    "Work inside the brackets first. Distribute: $-4(x - 1) = -4x + 4$.",
+    "Inside the brackets: $2 - 4x + 4 = 6 - 4x$.",
+    "Distribute the 3: $3(6 - 4x) = 18 - 12x$.",
+    "Add $5x$: $18 - 12x + 5x = 18 - 7x$."
+   ],
+   "verify": {
+    "same": "3(2-4(x-1))+5x"
+   }
+  },
+  {
+   "id": "at-1.1-h2",
+   "level": "hard",
+   "prompt": "Evaluate $\\dfrac{a^2 - b^2}{a - b}$ when $a = 7$ and $b = -2$.",
+   "answer": "$5$",
+   "accept": [
+    "5"
+   ],
+   "steps": [
+    "Top: $7^2 - (-2)^2 = 49 - 4 = 45$.",
+    "Bottom: $7 - (-2) = 7 + 2 = 9$. Subtracting a negative adds.",
+    "$\\frac{45}{9} = 5$.",
+    "Check with a shortcut: $\\frac{a^2-b^2}{a-b} = a + b = 7 + (-2) = 5$."
+   ],
+   "verify": {
+    "same": "(7^2-(-2)^2)/(7-(-2))"
+   }
+  },
+  {
+   "id": "at-1.1-h3",
+   "level": "hard",
+   "prompt": "Simplify $\\frac{2}{3}(9x - 6) - \\frac{1}{2}(4x + 10)$.",
+   "answer": "$4x - 9$",
+   "accept": [
+    "4x-9"
+   ],
+   "steps": [
+    "Distribute $\\frac{2}{3}$: $\\frac{2}{3} \\cdot 9x = 6x$ and $\\frac{2}{3} \\cdot 6 = 4$, giving $6x - 4$.",
+    "Distribute $-\\frac{1}{2}$: $-2x - 5$.",
+    "Combine: $6x - 2x = 4x$ and $-4 - 5 = -9$.",
+    "Answer: $4x - 9$."
+   ],
+   "verify": {
+    "same": "(2/3)(9x-6)-(1/2)(4x+10)"
+   }
+  },
+  {
+   "id": "at-1.1-h4",
+   "level": "hard",
+   "prompt": "Evaluate $\\dfrac{-4 - 2(-3)^2}{|3 - 8|}$.",
+   "answer": "$-\\frac{22}{5}$ (or $-4.4$)",
+   "accept": [
+    "-22/5",
+    "-4.4"
+   ],
+   "steps": [
+    "Exponent first on top: $(-3)^2 = 9$.",
+    "Then multiply: $2 \\cdot 9 = 18$, so the top is $-4 - 18 = -22$.",
+    "Bottom: $3 - 8 = -5$, and $|-5| = 5$. Absolute value is distance from 0, never negative.",
+    "$\\frac{-22}{5} = -4.4$."
+   ],
+   "verify": {
+    "same": "(-4-2*(-3)^2)/5"
+   }
+  }
+ ]
+}

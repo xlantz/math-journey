@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Problem Shuffler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=20261207c">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<style>
+/* Problem Shuffler: one column, thumb-sized buttons, nothing extra. */
+.top.slim{padding-block:14px 18px}
+.top.slim h1{font-size:clamp(28px,6vw,40px);margin:0}
+.top.slim .site{margin-bottom:12px}
+.app{max-width:640px;margin:0 auto;padding:18px max(4vw,14px) calc(110px + env(safe-area-inset-bottom))}
+.step{font:700 14px Outfit,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;border-radius:99px;padding:8px 16px;border:2px solid var(--grid2);background:var(--bg);color:var(--ink);font:700 15px Outfit,sans-serif}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pill:disabled{opacity:.55;cursor:default;border-style:dashed}
+.pill small{font:400 12px "Atkinson Hyperlegible",sans-serif;margin-left:6px;opacity:.8}
+.chap{background:var(--panel);border-radius:14px;padding:12px;margin-bottom:10px}
+.chap header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.chap h3{margin:0;font-size:17px}
+.chap .all{min-height:36px;padding:4px 12px;font-size:14px;border-width:2px}
+.secs{display:grid;gap:6px}
+.sec{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;border-radius:12px;border:2px solid transparent;background:var(--bg);padding:8px 12px;font:400 15.5px "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
+.sec b{font:800 18px Outfit,sans-serif;min-width:2.4em}
+.sec span{flex:1}
+.sec .tick{width:26px;height:26px;border-radius:8px;border:2px solid var(--grid2);flex:none;display:grid;place-items:center}
+.sec[aria-pressed=true]{border-color:var(--ink)}
+.sec[aria-pressed=true] .tick{background:var(--ink);border-color:var(--ink)}
+.sec[aria-pressed=true] .tick::after{content:"";width:10px;height:6px;border:solid var(--bg);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.sec .acc{font-size:13px;color:var(--mut);white-space:nowrap}
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--grid2);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));z-index:5}
+.dock .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.dock .in>*{flex:1;white-space:nowrap;justify-content:center;min-height:52px;font-size:17px}
+.dock .grow{flex:2}
+.btn.go:disabled,button.go:disabled{opacity:.45;cursor:default}
+button.go{background:var(--ink);color:var(--bg)}
+.lev{font:700 13px Outfit,sans-serif;padding:2px 10px;border-radius:99px;color:#fff}
+.lev.easy{background:var(--ok)}.lev.medium{background:var(--m);color:#1a1200}.lev.hard{background:var(--a)}
+:root[data-theme=dark] .lev.easy{color:#06140c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lev.easy{color:#06140c}}
+.meter{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.meter .bar{flex:1;margin:0}
+.meter .n{font:700 15px Outfit,sans-serif;white-space:nowrap}
+.card{background:var(--panel);border-radius:18px;padding:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:12px}
+.prompt{font-size:20px;line-height:1.5;margin:0 0 16px}
+.prompt .katex{font-size:1.08em}
+.ans{display:flex;gap:8px}
+.ans input{flex:1;font:18px "Atkinson Hyperlegible",sans-serif;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--grid2);background:var(--bg);color:var(--ink)}
+.ans input:focus{border-color:var(--b);outline:none}
+.ans button{min-height:52px}
+.keys{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.keys button{min-height:40px;min-width:44px;padding:4px 10px;border-width:1.5px;border-color:var(--grid2);font:700 17px "Atkinson Hyperlegible",sans-serif;justify-content:center;flex:none}
+.fb{min-height:1.6em;font:700 17px Outfit,sans-serif;margin:12px 0 4px}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--a)}.fb .hint{font:400 14.5px "Atkinson Hyperlegible",sans-serif;display:block}
+.key-ans{background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:17px}
+ol.how{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+ol.how li{counter-increment:s;position:relative;padding:10px 12px 10px 44px;background:var(--bg);border-radius:12px;margin-bottom:6px;animation:in .25s ease-out}
+ol.how li::before{content:counter(s);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:99px;background:var(--m);color:#1a1200;font:800 14px/24px Outfit,sans-serif;text-align:center}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){ol.how li{animation:none}}
+.linkish{background:none;border:0;min-height:44px;padding:4px 0;color:var(--b);text-decoration:underline;font:700 15px Outfit,sans-serif}
+.score{font:800 64px/1 Outfit,sans-serif;margin:8px 0}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.split div{background:var(--panel);border-radius:12px;padding:10px;text-align:center}
+.split b{display:block;font:800 22px Outfit,sans-serif}
+.missed{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.missed li{background:var(--panel);border-radius:12px;padding:12px 14px}
+.empty{background:var(--panel);border-radius:14px;padding:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body data-base="../" data-here="shuffler">
+<header class="band top slim">
+<div class="wrap">
+<nav class="site" id="site"></nav>
+<h1>Problem Shuffler</h1>
+</div>
+</header>
+
+<main class="app">
+<!-- 1. pick what to practice -->
+<section id="setup" aria-label="Pick what to practice">
+<p class="hint" style="margin:0">Mix any sections, even across subjects. Ask for one step at a time, and if you miss, every step shows.</p>
+<div class="step">Subjects</div>
+<div class="pills" id="subjects" role="group" aria-label="Subjects"></div>
+<div class="step">Sections</div>
+<div id="chapters"></div>
+<div class="step">Difficulty</div>
+<div class="pills" id="levels" role="group" aria-label="Difficulty">
+<button class="pill" data-l="easy" aria-pressed="true">Easy</button><button class="pill" data-l="medium" aria-pressed="true">Medium</button><button class="pill" data-l="hard" aria-pressed="true">Hard</button>
+</div>
+<div class="step">How many</div>
+<div class="pills" id="counts" role="group" aria-label="How many problems">
+<button class="pill" data-n="10" aria-pressed="true">10</button><button class="pill" data-n="20" aria-pressed="false">20</button><button class="pill" data-n="0" aria-pressed="false">All</button>
+</div>
+<p class="hint" id="life" style="margin-top:22px"></p>
+</section>
+
+<!-- 2. one problem at a time -->
+<section id="play" hidden aria-live="off">
+<div class="meter"><button class="linkish" id="quit">Stop</button><div class="bar" aria-hidden="true"><i id="prog" style="width:0"></i></div><span class="n" id="count"></span></div>
+<article class="card">
+<div class="tags" id="tags"></div>
+<p class="prompt" id="prompt"></p>
+<form class="ans" id="form" autocomplete="off">
+<label for="answer" hidden>Your answer</label>
+<input id="answer" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Your answer">
+<button class="go" id="checkBtn" type="submit">Check</button>
+</form>
+<div class="keys" id="keys" aria-label="Insert a symbol"></div>
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+<div id="reveal"></div>
+<ol class="how" id="steps"></ol>
+<button class="linkish" id="overrule" hidden>My answer was right, count it</button>
+</article>
+</section>
+
+<!-- 3. how it went -->
+<section id="done" hidden>
+<div class="step">Done</div>
+<div class="score" id="score"></div>
+<p id="scoreText"></p>
+<div class="split" id="split"></div>
+<div id="missedBox"></div>
+</section>
+</main>
+
+<div class="dock"><div class="in" id="dock"></div></div>
+
+<script src="../data/journey.js?v=20261207c"></script>
+<script src="../assets/site.js?v=20261207c"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="engine.js?v=20261207c"></script>
+<script>
+{
+const {esc, store} = MJ, E = window.Shuffler;
+const math = s => E.html(s, window.katex);
+const $ = id => document.getElementById(id);
+const LEVELS = ["easy", "medium", "hard"];
+const V = "20261207c";
+
+/* remembered choices and results (this browser only) */
+const prefs = Object.assign({subjects: ["algebra-trig"], sections: [], levels: LEVELS.slice(), n: 10}, store.get("shuf:prefs", {}));
+const stats = store.get("shuf:stats", {});   /* problem id -> {r: right, w: missed, t: last date} */
+const savePrefs = () => store.set("shuf:prefs", prefs);
+
+let CAT = null;
+const files = {};   /* "subject/section" -> problems */
+const key = (s, sec) => s + "/" + sec;
+
+async function load(){
+  CAT = await (await fetch("problems/catalog.json?v=" + V)).json();
+  if(!prefs.sections.length){ /* first visit: start on everything done so far */
+    CAT.subjects[0].chapters.forEach(c => c.sections.forEach(s => prefs.sections.push(key(CAT.subjects[0].id, s.id))));
+  }
+  drawSetup();
+}
+function sectionFiles(){
+  const out = [];
+  CAT.subjects.forEach(s => prefs.subjects.includes(s.id) && s.chapters.forEach(c => c.sections.forEach(sec => { if(prefs.sections.includes(key(s.id, sec.id))) out.push({s, c, sec}) })));
+  return out;
+}
+const accOf = ids => { let r = 0, w = 0; ids.forEach(id => { const x = stats[id]; if(x){ r += x.r; w += x.w } }); return r + w ? Math.round(100 * r / (r + w)) + "% right" : "" };
+
+/* ---------- setup screen ---------- */
+function drawSetup(){
+  $("subjects").innerHTML = CAT.subjects.map(s => `<button class="pill" data-s="${esc(s.id)}" aria-pressed="${prefs.subjects.includes(s.id)}"${s.soon ? " disabled" : ""}>${esc(s.title)}${s.soon ? "<small>coming</small>" : ""}</button>`).join("");
+  $("chapters").innerHTML = CAT.subjects.filter(s => prefs.subjects.includes(s.id) && !s.soon).map(s => s.chapters.map(c => {
+    const keys = c.sections.map(x => key(s.id, x.id)), all = keys.every(k => prefs.sections.includes(k));
+    return `<div class="chap"><header><h3>${CAT.subjects.filter(x => !x.soon).length > 1 ? esc(s.title) + " · " : ""}Ch ${c.n}: ${esc(c.title)}</h3><button class="pill all" data-ch="${esc(s.id)}|${c.n}" aria-pressed="${all}">${all ? "None" : "All"}</button></header>
+    <div class="secs">${c.sections.map(x => { const k = key(s.id, x.id); return `<button class="sec" data-k="${esc(k)}" aria-pressed="${prefs.sections.includes(k)}"><b>${esc(x.id)}</b><span>${esc(x.title)}</span><i class="acc" data-acc="${esc(k)}"></i><i class="tick" aria-hidden="true"></i></button>` }).join("")}</div></div>`;
+  }).join("")).join("") || '<p class="empty hint">Pick a subject above.</p>';
+  document.querySelectorAll("#levels .pill").forEach(b => b.setAttribute("aria-pressed", prefs.levels.includes(b.dataset.l)));
+  document.querySelectorAll("#counts .pill").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === prefs.n));
+  const done = Object.values(stats).reduce((a, x) => a + x.r + x.w, 0), right = Object.values(stats).reduce((a, x) => a + x.r, 0);
+  $("life").textContent = done ? `So far on this device: ${done} answered, ${Math.round(100 * right / done)}% right.` : "";
+  dockSetup();
+  /* fill in accuracy per section once its file is loaded */
+  sectionFiles().forEach(({s, sec}) => getFile(s, sec).then(ps => { const el = document.querySelector(`[data-acc="${CSS.escape(key(s.id, sec.id))}"]`); if(el) el.textContent = accOf(ps.map(p => p.id)) }));
+}
+async function getFile(s, sec){
+  const k = key(s.id, sec.id);
+  if(!files[k]) files[k] = fetch("problems/" + sec.file + "?v=" + V).then(r => r.json()).then(f => f.problems.map(p => ({...p, _s: s, _sec: sec})));
+  return files[k];
+}
+async function pool(){
+  const all = (await Promise.all(sectionFiles().map(({s, sec}) => getFile(s, sec)))).flat();
+  return all.filter(p => prefs.levels.includes(p.level));
+}
+async function dockSetup(){
+  const n = sectionFiles().length && prefs.levels.length ? (await pool()).length : 0;
+  const take = prefs.n ? Math.min(prefs.n, n) : n;
+  $("dock").innerHTML = `<button class="go grow" id="start"${take ? "" : " disabled"}>${take ? `Shuffle ${take} problem${take === 1 ? "" : "s"}` : "Pick at least one section"}</button>`;
+  $("start").onclick = start;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b || b.disabled) return;
+  if(b.dataset.s){ const i = prefs.subjects.indexOf(b.dataset.s); i < 0 ? prefs.subjects.push(b.dataset.s) : prefs.subjects.splice(i, 1) }
+  else if(b.dataset.k){ const i = prefs.sections.indexOf(b.dataset.k); i < 0 ? prefs.sections.push(b.dataset.k) : prefs.sections.splice(i, 1) }
+  else if(b.dataset.ch){
+    const [sid, n] = b.dataset.ch.split("|"), c = CAT.subjects.find(s => s.id === sid).chapters.find(c => c.n === +n);
+    const keys = c.sections.map(x => key(sid, x.id)), all = keys.every(k => prefs.sections.includes(k));
+    prefs.sections = prefs.sections.filter(k => !keys.includes(k)); if(!all) prefs.sections.push(...keys);
+  }
+  else if(b.dataset.l){ const i = prefs.levels.indexOf(b.dataset.l); i < 0 ? prefs.levels.push(b.dataset.l) : prefs.levels.splice(i, 1) }
+  else if(b.dataset.n !== undefined && b.closest("#counts")) prefs.n = +b.dataset.n;
+  else return;
+  savePrefs(); drawSetup();
+});
+
+/* ---------- playing ---------- */
+let deck = [], at = 0, cur = null, results = [];
+function shuffle(a){ for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
+async function start(list){
+  if(Array.isArray(list)) deck = shuffle(list.slice());
+  else { /* deal evenly from each difficulty so a short shuffle still gets a fair mix */
+    const all = await pool(), want = prefs.n || all.length;
+    const piles = LEVELS.map(l => shuffle(all.filter(p => p.level === l)));
+    deck = [];
+    while(deck.length < want && piles.some(p => p.length)) piles.forEach(p => { if(p.length && deck.length < want) deck.push(p.pop()) });
+    shuffle(deck);
+  }
+  if(!deck.length) return;
+  at = 0; results = [];
+  show("play"); next();
+}
+function show(v){ ["setup", "play", "done"].forEach(x => $(x).hidden = x !== v); document.querySelector(".top h1").hidden = v === "play"; window.scrollTo(0, 0) }
+const KEYS = ["x", "^", "(", ")", "/", "√", "−", ",", "π", "y"];
+$("keys").innerHTML = KEYS.map(k => `<button type="button" data-key="${k}">${k}</button>`).join("");
+$("keys").addEventListener("click", e => {
+  const b = e.target.closest("button[data-key]"); if(!b) return;
+  const i = $("answer"), ins = {"√": "sqrt(", "−": "-", "π": "pi"}[b.dataset.key] || b.dataset.key;
+  const s = i.selectionStart ?? i.value.length, t = i.selectionEnd ?? s;
+  i.value = i.value.slice(0, s) + ins + i.value.slice(t);
+  i.focus(); i.setSelectionRange(s + ins.length, s + ins.length);
+});
+function next(){
+  cur = {p: deck[at], shown: 0, state: "open"};
+  const p = cur.p;
+  $("count").textContent = `${at + 1} of ${deck.length}`;
+  $("prog").style.width = (100 * at / deck.length) + "%";
+  $("tags").innerHTML = `<span class="lev ${p.level}">${p.level[0].toUpperCase() + p.level.slice(1)}</span><span>${esc(p._s.title)} · ${esc(p._sec.id)} ${esc(p._sec.title)}</span>`;
+  $("prompt").innerHTML = math(p.prompt);
+  $("answer").value = ""; $("answer").disabled = false; $("checkBtn").disabled = false;
+  $("fb").className = "fb"; $("fb").innerHTML = ""; $("reveal").innerHTML = ""; $("steps").innerHTML = ""; $("overrule").hidden = true;
+  dockPlay();
+  if(matchMedia("(hover:hover)").matches) $("answer").focus();
+}
+function dockPlay(){
+  const p = cur.p, n = p.steps.length;
+  if(cur.state === "open"){
+    $("dock").innerHTML = `<button id="hintBtn">${cur.shown ? `Next step (${cur.shown + 1} of ${n})` : "Show a step"}</button><button id="giveBtn">I'm stuck</button>`;
+    $("hintBtn").onclick = stepOne; $("giveBtn").onclick = () => finish("missed", true);
+    if(cur.shown >= n) $("hintBtn").disabled = true;
+  } else {
+    $("dock").innerHTML = `${cur.state === "right" && cur.shown < n ? '<button id="seeBtn">Steps</button>' : ""}<button class="go grow" id="nextBtn">${at + 1 < deck.length ? "Next problem" : "See how I did"}</button>`;
+    if($("seeBtn")) $("seeBtn").onclick = () => { revealAll(); dockPlay() };
+    $("nextBtn").onclick = () => { at++; at < deck.length ? next() : end() };
+    $("nextBtn").focus({preventScroll: true});
+  }
+}
+function addStep(i){ const li = document.createElement("li"); li.innerHTML = math(cur.p.steps[i]); $("steps").appendChild(li) }
+function stepOne(){ if(cur.shown < cur.p.steps.length) addStep(cur.shown++); dockPlay(); $("steps").lastElementChild?.scrollIntoView({block: "nearest", behavior: "smooth"}) }
+function revealAll(){
+  while(cur.shown < cur.p.steps.length) addStep(cur.shown++);
+  $("reveal").innerHTML = `<div class="key-ans"><span class="hint">Answer:</span> ${math(cur.p.answer)}</div>`;
+}
+function finish(state, gaveUp){
+  cur.state = state === "missed" ? "missed" : "right";
+  const p = cur.p, helped = cur.shown > 0;
+  results[at] = {p, ok: cur.state === "right", helped, answer: $("answer").value};
+  const s = stats[p.id] || (stats[p.id] = {r: 0, w: 0});
+  cur.state === "right" ? s.r++ : s.w++; s.t = MJ.today(); store.set("shuf:stats", stats);
+  $("answer").disabled = true; $("checkBtn").disabled = true;
+  if(cur.state === "right"){
+    $("fb").className = "fb good"; $("fb").innerHTML = helped ? "Right, with a step or two of help." : "Right!";
+    $("reveal").innerHTML = `<div class="key-ans"><span class="hint">Answer:</span> ${math(p.answer)}</div>`;
+  } else {
+    $("fb").className = "fb bad"; $("fb").innerHTML = gaveUp ? "Here's the whole way through." : `Not quite. Here's every step.`;
+    revealAll();
+    if(!gaveUp) $("overrule").hidden = false;
+  }
+  $("prog").style.width = (100 * (at + 1) / deck.length) + "%";
+  dockPlay();
+}
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if(cur.state !== "open") return;
+  const r = E.check($("answer").value, cur.p);
+  if(r.empty || (!r.ok && r.why)){ $("fb").className = "fb bad"; $("fb").innerHTML = `<span class="hint">${esc(r.why)}</span>`; return }
+  finish(r.ok ? "right" : "missed");
+});
+$("overrule").onclick = () => {
+  const s = stats[cur.p.id]; s.w--; s.r++; store.set("shuf:stats", stats);
+  results[at].ok = true; cur.state = "right";
+  $("fb").className = "fb good"; $("fb").textContent = "Counted as right."; $("overrule").hidden = true;
+};
+$("quit").onclick = () => { results.filter(Boolean).length ? end() : (show("setup"), drawSetup()) };
+
+/* ---------- results ---------- */
+function end(){
+  const done = results.filter(Boolean), right = done.filter(r => r.ok);
+  show("done");
+  $("score").textContent = `${right.length} / ${done.length}`;
+  const clean = right.filter(r => !r.helped).length;
+  $("scoreText").textContent = !done.length ? "" : right.length === done.length ? (clean === done.length ? "Every one, with no help. That's it locked in." : `All right, ${done.length - clean} with a step of help.`) : `${done.length - right.length} to look at again.`;
+  $("split").innerHTML = LEVELS.map(l => { const d = done.filter(r => r.p.level === l); return `<div><span class="lev ${l}">${l}</span><b>${d.filter(r => r.ok).length} / ${d.length}</b></div>` }).join("");
+  const missed = done.filter(r => !r.ok);
+  $("missedBox").innerHTML = missed.length ? `<div class="step">Missed</div><ul class="missed">${missed.map(r => `<li><div class="tags"><span class="lev ${r.p.level}">${r.p.level}</span><span>${esc(r.p._sec.id)}</span></div>${math(r.p.prompt)}<div class="hint" style="margin-top:6px">Answer: ${math(r.p.answer)}</div></li>`).join("")}</ul>` : "";
+  $("dock").innerHTML = `${missed.length ? '<button class="go grow" id="again">Redo missed</button>' : ""}<button${missed.length ? "" : ' class="go grow"'} id="newBtn">New shuffle</button>`;
+  if(missed.length) $("again").onclick = () => start(missed.map(r => r.p));
+  $("newBtn").onclick = () => { show("setup"); drawSetup() };
+}
+
+load().catch(e => { $("chapters").innerHTML = `<p class="empty">Couldn't load the problems (${esc(e.message)}). Check your connection and reload.</p>` });
+}
+</script>
+</body>
+</html>
