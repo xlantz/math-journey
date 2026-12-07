@@ -90,6 +90,7 @@ function renderWork(w){
 <div><h3>Distances</h3><p class="hint">In grid units, at the scale of the picture</p><table class="tight"><tbody>${w.distances.map(d => `<tr><td>${esc(d[0])} &amp; ${esc(d[1])}</td><td class="num">${esc(d[2])}${miles(d[2])}</td></tr>`).join("")}</tbody></table></div>
 <div><h3>Midpoints</h3><p class="hint">In grid units, at the scale of the picture</p><table class="tight"><tbody>${w.midpoints.map(m => `<tr><td>${esc(m[0])} &amp; ${esc(m[1])}</td><td class="num">${esc(m[2])}</td></tr>`).join("")}</tbody></table></div>
 </div>
+${w.correction ? `<p class="hint" style="margin-top:14px"><b>Corrected:</b> ${esc(w.correction)}</p>` : ""}
 <h3 style="margin-top:18px">Conclusions</h3>
 <ul>${w.conclusions.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
 ${w.explain ? `<h3>Explain why</h3><blockquote class="said">${esc(w.explain)}</blockquote>` : ""}

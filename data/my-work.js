@@ -10,17 +10,17 @@ window.MY_WORK = [
   image: "work/ch2-2-1-manassas-map.jpg",
   imageAlt: "Map of Manassas with a coordinate grid, City Hall at the origin, and pins for Jim, Sam, Tony, a pizza place and a cafe",
   scale: "Each dark grid line is about 0.25 mi from the next. The lighter lines are half marks. City Hall is the origin.",
-  unit: 0.25, unitName: "mi",
+  correction: "After a recheck against the map, Jim's point was corrected from (1.5, 0.75) to (1.5, −0.75). His distances and midpoints are updated, and the closest and furthest comparisons still hold.",
   points: [
-    ["Jim", 1.5, 0.75, "person"],
+    ["Jim", 1.5, -0.75, "person"],
     ["Sam", -3, 4, "person"],
     ["Tony", -1.5, -0.5, "person"],
     ["Pizza place", 1, 1, "place"],
     ["Cafe", -3, 2, "place"],
     ["City Hall", 0, 0, "place"]
   ],
-  distances: [["Jim", "Sam", "5.55"], ["Jim", "Tony", "3.25"], ["Sam", "Tony", "4.74"]],
-  midpoints: [["Jim", "Sam", "(−0.75, 2.38)"], ["Jim", "Tony", "(0, 0.125)"], ["Sam", "Tony", "(−2.25, 1.75)"]],
+  distances: [["Jim", "Sam", "6.54"], ["Jim", "Tony", "3.01"], ["Sam", "Tony", "4.74"]],
+  midpoints: [["Jim", "Sam", "(−0.75, 1.63)"], ["Jim", "Tony", "(0, −0.63)"], ["Sam", "Tony", "(−2.25, 1.75)"]],
   explain: "We're basically using the length of the hypotenuse of a right triangle to find the distance between two points. That's how the Pythagorean theorem connects to the distance formula (the distance formula is a Cartesian two-point form of the theorem).",
   conclusions: [
     "Jim and Tony are the closest to each other.",
