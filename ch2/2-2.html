@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Equations and Lines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: clear, hands-on, a little playful
+   IDEA a balance scale and a sheet of graph paper: equations stay level, lines are drawn through points
+   PICTURE a live balance that holds both sides of an equation as you step through the solution
+   COLOUR white paper / night board, cyan grid, ink navy, red pencil, blue and green guide lines, amber steps
+   TYPE Outfit for headings, Atkinson Hyperlegible for text and numbers
+   LAYOUT laptop: picture left, worked math right; phone: title, picture, math stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1822);--panel:light-dark(#f2f8fb,#152331);--ink:light-dark(#14213d,#e8f1f7);--mut:light-dark(#4a5a75,#9fb4c6);--grid:light-dark(#cfe8f2,#1f3647);--grid2:light-dark(#9fd0e3,#2c4c63);--ax:light-dark(#14213d,#cfe0ec);--a:light-dark(#d62839,#ff5a67);--b:light-dark(#1d4ed8,#6c9bff);--m:light-dark(#d98a00,#ffc23d);--ok:light-dark(#127a3e,#4fd28a);--band:light-dark(#14213d,#09121a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--b)}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#eef5fa;padding-bottom:20px}
+.top p{color:#c7d7e4}
+.top a{color:#9cc2ff}
+.src{font-size:14px;color:#a9bccc;margin-bottom:6px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;width:100%;max-width:620px;aspect-ratio:1/1;margin-inline:auto;background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--grid2)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#p1{touch-action:none;cursor:grab}
+#p4{cursor:crosshair}
+svg text{font:600 13px "Atkinson Hyperlegible",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{font:700 15px Outfit,sans-serif;fill:var(--ink)}
+svg .q{font:800 30px Outfit,sans-serif;fill:var(--grid2);stroke:none}
+.gl{stroke:var(--grid);stroke-width:1}
+.gl5{stroke:var(--grid2);stroke-width:1}
+.ax{stroke:var(--ax);stroke-width:2}
+.pa{fill:var(--a)}.pb{fill:var(--b)}.pm{fill:var(--m)}
+.leg{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.hyp{stroke:var(--ink);stroke-width:3;fill:none}
+.curve{stroke:var(--a);stroke-width:3;fill:none}
+.ring{fill:var(--bg);stroke:var(--m);stroke-width:3}
+.dot{fill:var(--b)}
+.panel{background:var(--panel);border-radius:14px;padding:20px 22px}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+.chip{display:inline-block;font:700 15px Outfit,sans-serif;padding:2px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.ca{background:var(--a)}.cb{background:var(--b)}.cm{background:var(--m);color:#1a1200}
+.math{font-variant-numeric:tabular-nums;line-height:1.9}
+.math b{white-space:nowrap}
+.big{font:800 clamp(26px,3vw,34px) Outfit,sans-serif;white-space:nowrap}
+.hint{font-size:14.5px;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--grid2);margin:14px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:700 15px Outfit,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--grid2);text-align:right;white-space:nowrap}
+th{font:700 14px Outfit,sans-serif;color:var(--mut)}
+tr.done td{background:color-mix(in srgb,var(--a) 10%,transparent)}
+label{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
+input[type=range]{width:100%;height:44px;accent-color:var(--a)}
+.fb{min-height:3.2em;font-weight:700}
+.good{color:var(--ok)}.bad{color:var(--a)}
+.score{font:800 22px Outfit,sans-serif}
+details{background:var(--panel);border-radius:12px;padding:4px 18px;margin-bottom:12px}
+summary{cursor:pointer;font:700 17px Outfit,sans-serif;padding:12px 0;min-height:44px}
+details ol{padding-left:1.3em;margin-top:0}
+details li{margin-bottom:6px}
+.ex{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--panel)}
+.alt .panel{background:var(--bg)}
+.alt details{background:var(--bg)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:10px}
+.key div{background:var(--panel);border-radius:12px;padding:14px 16px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.4);opacity:0}}}
+@media(max-width:600px){th,td{padding:6px 5px;font-size:14px}.panel{padding:16px}}
+.site{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font:700 15px Outfit,sans-serif;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #2c4c63}
+.site a{color:#eef5fa;text-decoration:none;padding:6px 0}
+.site a:hover{text-decoration:underline}
+.site a[aria-current]{color:#ffc23d}
+.site .home{margin-right:auto;display:flex;align-items:center;gap:8px}
+.site .home svg{width:22px;height:22px}
+.fig.wide{aspect-ratio:4/3;max-width:640px}
+#p2{touch-action:none;cursor:grab}
+.beam{transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-origin:300px 150px;transform-box:view-box}
+@media(prefers-reduced-motion:reduce){.beam{transition:none}}
+.post{fill:var(--grid2)}
+.bar{fill:var(--ink)}
+.str{stroke:var(--mut);stroke-width:2}
+.pan{fill:var(--panel);stroke:var(--ink);stroke-width:3}
+svg .ptxt{font:800 30px Outfit,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:5px}
+svg .op{font:800 26px Outfit,sans-serif;fill:var(--m);stroke:var(--bg);stroke-width:5px}
+svg .eqbig{font:800 34px Outfit,sans-serif;fill:var(--ink)}
+.steps{list-style:none;padding:0;margin:8px 0 0}
+.steps li{padding:6px 10px;border-radius:8px;display:none}
+.steps li.seen{display:block}
+.steps li.cur{background:color-mix(in srgb,var(--m) 22%,transparent)}
+.steps .why{display:block;font-size:14.5px;color:var(--mut)}
+.inrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.inrow label{display:block;margin:0;font-size:14px}
+input[type=number],input[type=text]{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px;border:2px solid var(--grid2);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.l1{stroke:var(--a);stroke-width:3;fill:none}
+.lp{stroke:var(--b);stroke-width:3;fill:none;stroke-dasharray:10 7}
+.lq{stroke:var(--ok);stroke-width:3;fill:none;stroke-dasharray:3 6;stroke-linecap:round}
+.pq{fill:var(--ok)}
+.kind{display:inline-block;font:700 15px Outfit,sans-serif;padding:3px 12px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;margin:8px 0;justify-content:flex-start;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--b)}
+.form{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.form b{white-space:normal}
+</style>
+</head>
+<body data-base="../" data-here="ch2">
+<header class="band top">
+<div class="wrap">
+<nav class="site" id="site"></nav>
+<p class="src">Section 2.2 of OpenStax Algebra and Trigonometry 2e</p>
+<h1>Linear equations and lines, one balanced step at a time</h1>
+<p>An equation is a balance: whatever you do to one side, you must do to the other, or it tips. Step through any equation below, then see how two points turn into a line with a slope and three different-looking equations that all say the same thing.</p>
+<nav class="nav" aria-label="Sections">
+<a href="#balance">Solve by balancing</a><a href="#rational">Equations with x in the denominator</a><a href="#lines">Slope and the forms of a line</a><a href="#practice">Practice</a><a href="#examples">Worked examples</a>
+</nav>
+</div>
+</header>
+
+<section class="band" id="balance">
+<div class="wrap hero">
+<div>
+<div class="fig wide"><svg id="bal" viewBox="0 0 600 450" role="img" aria-label="A balance scale holding the two sides of the equation"></svg></div>
+<div class="btns" style="justify-content:center"><button id="tip">What if I change only the left side?</button></div>
+</div>
+<div class="panel math">
+<h3 style="margin-bottom:2px">Solve ax + b = cx + d</h3>
+<div class="btns" id="pre"></div>
+<div class="inrow">
+<label for="ia">a<input id="ia" type="number" value="5" step="1"></label>
+<label for="ib">b<input id="ib" type="number" value="-4" step="1"></label>
+<label for="ic">c<input id="ic" type="number" value="2" step="1"></label>
+<label for="id">d<input id="id" type="number" value="11" step="1"></label>
+</div>
+<ol class="steps" id="steps"></ol>
+<div class="btns"><button id="back">Back</button><button id="fwd">Next step</button><button id="allst">Show all</button></div>
+<div id="kind"></div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>The ideas in 2.2</h2>
+<div class="key">
+<div><h3>Keep it balanced</h3>Add, subtract, multiply or divide both sides by the same thing (never by zero). The goal is x alone on one side.</div>
+<div><h3>Three kinds of equation</h3><b>Conditional:</b> true for one x. <b>Identity:</b> true for every x. <b>Inconsistent:</b> true for none.</div>
+<div><h3>x in a denominator</h3>Multiply by the LCD to clear fractions, but first list the values that make a denominator zero. Those can never be answers.</div>
+<div><h3>Slope</h3>m = rise / run = (y₂ − y₁) / (x₂ − x₁). Positive climbs, negative falls, zero is flat, and vertical lines have no slope.</div>
+<div><h3>Three forms, one line</h3>Point-slope y − y₁ = m(x − x₁), slope-intercept y = mx + b, and standard Ax + By = C.</div>
+<div><h3>Parallel and perpendicular</h3>Parallel lines share a slope. Perpendicular slopes are negative reciprocals: m and −1/m.</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="rational">
+<div class="wrap two">
+<div>
+<h2>Equations with x in the denominator</h2>
+<p>These are rational equations. The plan is always the same: find the values x can't be, multiply every term by the LCD, solve the linear equation that's left, then throw out any answer from the forbidden list.</p>
+<div class="btns" id="rpre"></div>
+<div class="btns"><button id="rnext">Next step</button><button id="rall">Show all</button><button id="rclr">Start over</button></div>
+</div>
+<div class="panel math"><div class="big" id="req"></div><ol class="steps" id="rsteps"></ol></div>
+</div>
+</section>
+
+<section class="band alt" id="lines">
+<div class="wrap hero">
+<div>
+<div class="fig"><svg id="p2" role="img" aria-label="Line through two draggable points, with optional parallel and perpendicular lines through a third point"></svg></div>
+<p class="hint" style="text-align:center;margin-top:8px">Drag A, B or Q (or tap to move the closest one). Points snap to whole numbers.</p>
+</div>
+<div class="panel math" id="lread"></div>
+</div>
+</section>
+
+<section class="band" id="practice">
+<div class="wrap two">
+<div>
+<h2>Practice until it's automatic</h2>
+<div class="btns"><button id="mSolve" class="on">Solve for x</button><button id="mSlope">Find the slope</button></div>
+<div class="panel">
+<div class="big" id="ptask" style="white-space:normal"></div>
+<form id="pform" class="btns" autocomplete="off"><input id="pans" type="text" inputmode="text" aria-label="Your answer" placeholder="Answer, like 3 or -2/5" style="flex:1 1 12em"><button type="submit">Check</button><button type="button" id="pskip">New one</button></form>
+<div id="pfb" class="fb" aria-live="polite"></div>
+<div class="row"><span class="score" id="pscore">0 / 0</span><span class="hint">correct so far</span><button id="preset" style="margin-left:auto">Reset score</button></div>
+</div>
+</div>
+<div>
+<h3>Habits that prevent mistakes</h3>
+<ol>
+<li>Distribute and clear fractions first, so every term is a plain number or a number times x.</li>
+<li>Move the x terms to the side where the x coefficient stays positive. Fewer negatives, fewer slips.</li>
+<li>When you divide by a negative, the sign of the answer flips. Say it out loud.</li>
+<li>Always substitute your answer back into the <i>original</i> equation. If the two sides match, you're done.</li>
+<li>For slope, subtract in the same order on top and bottom: (y₂ − y₁) over (x₂ − x₁), never mixed.</li>
+</ol>
+<p class="hint">Fractions are fine as answers. Type them like 7/3 or −2/5.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="examples">
+<div class="wrap">
+<h2>Worked examples</h2>
+<p>Try each on paper first, then open it to check every step.</p>
+<div class="ex">
+<details><summary>1. Solve 2(x + 3) − 5 = 3x − 4</summary><ol>
+<li>Distribute: 2x + 6 − 5 = 3x − 4, so 2x + 1 = 3x − 4.</li>
+<li>Subtract 2x from both sides: 1 = x − 4.</li>
+<li>Add 4 to both sides: x = 5.</li>
+<li>Check: 2(8) − 5 = 11 and 3(5) − 4 = 11. Both sides match.</li></ol></details>
+<details><summary>2. Solve x/3 + 1/2 = 5/6</summary><ol>
+<li>The LCD of 3, 2 and 6 is 6. Multiply every term by 6: 2x + 3 = 5.</li>
+<li>Subtract 3: 2x = 2. Divide by 2: x = 1.</li>
+<li>Check: 1/3 + 1/2 = 2/6 + 3/6 = 5/6.</li></ol></details>
+<details><summary>3. Identity or inconsistent?</summary><ol>
+<li>3(x − 2) = 3x − 6 becomes 3x − 6 = 3x − 6. Subtracting 3x leaves −6 = −6, always true: an <b>identity</b>, every real number works.</li>
+<li>3x + 1 = 3x − 4: subtracting 3x leaves 1 = −4, never true: <b>inconsistent</b>, no solution.</li></ol></details>
+<details><summary>4. Line through (−2, 3) and (4, −1)</summary><ol>
+<li>Slope: m = (−1 − 3) / (4 − (−2)) = −4/6 = −2/3.</li>
+<li>Point-slope with (−2, 3): y − 3 = −2/3 (x + 2).</li>
+<li>Slope-intercept: y = −2/3 x − 4/3 + 3 = −2/3 x + 5/3.</li>
+<li>Standard: multiply by 3 to get 3y = −2x + 5, so 2x + 3y = 5. Check (4, −1): 8 − 3 = 5.</li></ol></details>
+<details><summary>5. Parallel and perpendicular to y = 2x − 1 through (3, 4)</summary><ol>
+<li>Parallel keeps m = 2: y − 4 = 2(x − 3), so y = 2x − 2.</li>
+<li>Perpendicular uses m = −1/2: y − 4 = −1/2 (x − 3), so y = −1/2 x + 11/2.</li>
+<li>Check: 2 × (−1/2) = −1, the test for perpendicular slopes.</li></ol></details>
+<details><summary>6. When do two phone plans cost the same?</summary><ol>
+<li>Plan A: $20 plus $0.10 a minute. Plan B: $35 plus $0.05 a minute.</li>
+<li>Set equal: 20 + 0.10m = 35 + 0.05m. Subtract 0.05m and 20: 0.05m = 15.</li>
+<li>Divide: m = 300 minutes. Under 300, Plan A is cheaper; over 300, Plan B.</li></ol></details>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<h2>Next: use it for a real person</h2>
+<p>Do the 2.2 project, <a href="../projects/index.html#ch2-2-2">Which plan actually saves money?</a>, and help someone choose between two plans with a break-even equation. Check your lines in the free <a href="https://www.desmos.com/calculator">Desmos calculator</a>. Textbook: <a href="https://openstax.org/details/books/algebra-and-trigonometry-2e">OpenStax Algebra and Trigonometry 2e</a>.</p>
+</div>
+</footer>
+
+<script src="../data/journey.js?v=20261207b"></script>
+<script src="../data/projects.js?v=20261207b"></script>
+<script src="../data/my-ideas.js?v=20261207b"></script>
+<script src="../data/my-work.js?v=20261207b"></script>
+<script src="../assets/site.js?v=20261207b"></script>
+<script>
+{
+const R=10;
+const MI='−';
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const F=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return {n:n/g,d:d/g}};
+const fs=f=>(f.d===1?String(f.n):`${f.n}/${f.d}`).replace('-',MI);
+const fpr=f=>f.n<0?`(${fs(f)})`:fs(f);
+const num=n=>String(n).replace('-',MI);
+const pr=n=>n<0?`(${num(n)})`:num(n);
+/* k x + m as text, k and m integers */
+const lin=(k,m)=>{let s='';if(k!==0)s=(k===1?'':k===-1?MI:num(k))+'x';if(m!==0||k===0)s+=s?(m<0?` ${MI} ${-m}`:` + ${m}`):num(m);return s};
+const term=(k)=>(k===1?'':k===-1?MI:num(k))+'x';
+
+/* ---------- 1. balance solver ---------- */
+const bal=document.getElementById('bal'),stepsEl=document.getElementById('steps'),kindEl=document.getElementById('kind');
+const ins=['ia','ib','ic','id'].map(i=>document.getElementById(i));
+const PRE=[[5,-4,2,11,'5x − 4 = 2x + 11'],[3,7,0,-8,'3x + 7 = −8'],[-2,9,4,-15,'−2x + 9 = 4x − 15'],[4,1,4,1,'Identity'],[2,3,2,-5,'No solution'],[6,1,2,4,'Fraction answer']];
+document.getElementById('pre').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p[4]}</button>`).join('');
+let S=[],at=0,tipT=null;
+function build(){
+  const [a,b,c,d]=ins.map(e=>Math.round(+e.value||0));
+  const st=[{L:lin(a,b),R:lin(c,d),t:`Start: ${lin(a,b)} = ${lin(c,d)}`,w:'Two sides, perfectly balanced.'}];
+  let k=a,m=b,rk=c,rm=d;
+  if(rk!==0){const op=rk>0?`${MI}${term(rk)}`:`+${term(-rk)}`;k-=rk;st.push({L:lin(k,m),R:lin(0,rm),op,t:`${rk>0?'Subtract':'Add'} ${term(Math.abs(rk))} ${rk>0?'from':'to'} both sides: ${lin(k,m)} = ${num(rm)}`,w:'Gather every x term on the left.'});rk=0}
+  if(k===0){
+    st.push({L:num(m),R:num(rm),t:`The x terms cancel, leaving ${num(m)} = ${num(rm)}.`,w:m===rm?'That is always true.':'That is never true.',end:m===rm?'id':'inc'});
+    return {st,kind:m===rm?'id':'inc'};
+  }
+  if(m!==0){const op=m>0?`${MI}${m}`:`+${-m}`;rm-=m;st.push({L:term(k),R:num(rm),op,t:`${m>0?'Subtract':'Add'} ${Math.abs(m)} ${m>0?'from':'to'} both sides: ${term(k)} = ${num(rm)}`,w:'Now only the x term is left on the left.'});m=0}
+  const x=F(rm,k);
+  if(k!==1){st.push({L:'x',R:fs(x),op:`÷${pr(k)}`,t:`Divide both sides by ${num(k)}: x = ${num(rm)}/${pr(k)} = ${fs(x)}`,w:k<0?'Dividing by a negative flips the sign of the answer.':'x is alone.'})}
+  const ev=(p,q)=>F(p*x.n+q*x.d,x.d);
+  st.push({L:'x',R:fs(x),t:`Check in the original: left ${num(a)}·${fpr(x)} + ${pr(b)} = ${fs(ev(a,b))}, right ${num(c)}·${fpr(x)} + ${pr(d)} = ${fs(ev(c,d))}.`,w:'Both sides match, so the solution is right.',chk:1});
+  return {st,kind:'cond',x};
+}
+function drawBal(tilt){
+  const s=S.st[at],ang=tilt||0;
+  const pan=(cx,txt,op)=>`<line class="str" x1="${cx}" y1="150" x2="${cx-95}" y2="262"/><line class="str" x1="${cx}" y1="150" x2="${cx+95}" y2="262"/>
+<path class="pan" d="M${cx-115} 262 Q${cx} 320 ${cx+115} 262 Z"/>
+<text class="ptxt" x="${cx}" y="250" text-anchor="middle">${txt}</text>${op?`<text class="op" x="${cx}" y="112" text-anchor="middle">${op}</text>`:''}`;
+  bal.innerHTML=`<rect class="post" x="290" y="150" width="20" height="230"/><path class="post" d="M220 400 L380 400 L350 380 L250 380 Z"/>
+<g class="beam" style="transform:rotate(${ang}deg)"><rect class="bar" x="60" y="143" width="480" height="14" rx="7"/><circle class="bar" cx="300" cy="150" r="13"/>${pan(130,s.L,s.op)}${pan(470,s.R,s.op)}</g>
+<text class="eqbig" x="300" y="440" text-anchor="middle">${s.L} = ${s.R}</text>`;
+}
+function show(){
+  stepsEl.innerHTML=S.st.map((s,i)=>`<li class="${i<=at?'seen':''}${i===at?' cur':''}">${s.t}<span class="why">${s.w}</span></li>`).join('');
+  const last=at===S.st.length-1;
+  kindEl.innerHTML=last?(S.kind==='cond'?`<span class="kind">Conditional</span> one solution: <b>x = ${fs(S.x)}</b>`:S.kind==='id'?`<span class="kind">Identity</span> every real number is a solution`:`<span class="kind">Inconsistent</span> no solution`):'';
+  document.getElementById('fwd').disabled=last;document.getElementById('back').disabled=at===0;
+  drawBal(0);
+}
+function reset(){S=build();at=0;show()}
+ins.forEach(e=>e.addEventListener('input',reset));
+document.getElementById('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;PRE[+b.dataset.i].slice(0,4).forEach((v,i)=>ins[i].value=v);reset()});
+document.getElementById('fwd').onclick=()=>{if(at<S.st.length-1)at++;show()};
+document.getElementById('back').onclick=()=>{if(at>0)at--;show()};
+document.getElementById('allst').onclick=()=>{at=S.st.length-1;show()};
+document.getElementById('tip').onclick=()=>{
+  clearTimeout(tipT);const s=S.st[at];
+  drawBal(0);bal.querySelector('.beam').getBoundingClientRect();
+  bal.querySelector('.beam').style.transform='rotate(-9deg)';
+  const t=bal.querySelectorAll('.ptxt')[0];t.textContent=s.L+' + 5';
+  tipT=setTimeout(()=>drawBal(0),1800);
+};
+reset();
+
+/* ---------- 2. rational equations ---------- */
+const RP=[
+ {n:'3/x + 1/2 = 2/x',eq:'3/x + 1/2 = 2/x',st:[
+  ['Forbidden values','x = 0 would divide by zero, so x ≠ 0.'],
+  ['Find the LCD','The denominators are x, 2 and x, so the LCD is 2x.'],
+  ['Multiply every term by 2x','2x·(3/x) + 2x·(1/2) = 2x·(2/x) gives 6 + x = 4.'],
+  ['Solve the linear equation','Subtract 6: x = −2.'],
+  ['Check against the list','−2 is not forbidden. 3/(−2) + 1/2 = −1 and 2/(−2) = −1. Solution: x = −2.']]},
+ {n:'4/(x − 2) = 2/(x + 1)',eq:'4/(x − 2) = 2/(x + 1)',st:[
+  ['Forbidden values','x − 2 = 0 at x = 2 and x + 1 = 0 at x = −1, so x ≠ 2 and x ≠ −1.'],
+  ['Find the LCD','(x − 2)(x + 1). With one fraction on each side you can cross-multiply, which is the same thing.'],
+  ['Clear the fractions','4(x + 1) = 2(x − 2), so 4x + 4 = 2x − 4.'],
+  ['Solve the linear equation','Subtract 2x and 4: 2x = −8, so x = −4.'],
+  ['Check against the list','−4 is allowed. 4/(−6) = −2/3 and 2/(−3) = −2/3. Solution: x = −4.']]},
+ {n:'x/(x − 3) = 3/(x − 3) + 2',eq:'x/(x − 3) = 3/(x − 3) + 2',st:[
+  ['Forbidden values','x − 3 = 0 at x = 3, so x ≠ 3.'],
+  ['Find the LCD','Both fractions have x − 3, so the LCD is x − 3.'],
+  ['Multiply every term by (x − 3)','x = 3 + 2(x − 3), so x = 2x − 3.'],
+  ['Solve the linear equation','Subtract 2x: −x = −3, so x = 3.'],
+  ['Check against the list','x = 3 is forbidden: it makes the denominators zero. There is <b>no solution</b>. This is why you write the list first.']]}
+];
+let rc=0,rat=0;const rpre=document.getElementById('rpre'),rst=document.getElementById('rsteps'),req=document.getElementById('req');
+rpre.innerHTML=RP.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+function rshow(){const p=RP[rc];[...rpre.children].forEach((b,i)=>b.classList.toggle('on',i===rc));req.textContent=p.eq;req.style.whiteSpace='normal';
+  rst.innerHTML=p.st.map((s,i)=>`<li class="${i<rat?'seen':''}${i===rat-1?' cur':''}"><b>${i+1}. ${s[0]}</b><span class="why" style="color:inherit;font-size:16px">${s[1]}</span></li>`).join('')+(rat===0?'<li class="seen hint">Press Next step to begin.</li>':'');}
+rpre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rc=+b.dataset.i;rat=0;rshow()});
+document.getElementById('rnext').onclick=()=>{if(rat<RP[rc].st.length)rat++;rshow()};
+document.getElementById('rall').onclick=()=>{rat=RP[rc].st.length;rshow()};
+document.getElementById('rclr').onclick=()=>{rat=0;rshow()};
+rshow();
+
+/* ---------- 3. slope and lines ---------- */
+const obs=[];
+function plane(svg,extra){
+  const draw=()=>{
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+    const Sz=Math.min(W,H),pad=Sz<420?14:24,u=(Sz-2*pad)/(2*R),ox=W/2,oy=H/2;
+    const X=x=>ox+x*u,Y=y=>oy-y*u,step=Sz<420?5:2;
+    let g='';
+    for(let i=-R;i<=R;i++){if(i===0)continue;const c=i%5===0?'gl5':'gl';g+=`<line class="${c}" x1="${X(i)}" y1="${Y(R)}" x2="${X(i)}" y2="${Y(-R)}"/><line class="${c}" x1="${X(-R)}" y1="${Y(i)}" x2="${X(R)}" y2="${Y(i)}"/>`}
+    g+=`<line class="ax" x1="${X(-R)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="${Y(-R)}" x2="${X(0)}" y2="${Y(R)}"/>`;
+    for(let i=-R;i<=R;i+=step){if(i===0)continue;g+=`<text x="${X(i)}" y="${Y(0)+17}" text-anchor="middle">${num(i)}</text><text x="${X(0)-7}" y="${Y(i)+4}" text-anchor="end">${num(i)}</text>`}
+    const id=svg.id+'c';
+    g+=`<defs><clipPath id="${id}"><rect x="${X(-R)}" y="${Y(R)}" width="${2*R*u}" height="${2*R*u}"/></clipPath></defs>`;
+    svg._m={X,Y,u,ox,oy};
+    svg.innerHTML=g+`<g clip-path="url(#${id})">${extra({X,Y,u})}</g>`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(svg);obs.push(ro);return draw;
+}
+function at2(svg,e){const r=svg.getBoundingClientRect(),m=svg._m;const c=v=>Math.max(-R+1,Math.min(R-1,Math.round(v)));return [c((e.clientX-r.left-m.ox)/m.u),c(-(e.clientY-r.top-m.oy)/m.u)]}
+const s2=document.getElementById('p2'),lread=document.getElementById('lread');
+const PT={A:[-4,-3],B:[4,1],Q:[-2,5]};let dragP=null,showPar=true,showPerp=true;
+/* a line: {v:true,x} vertical, or slope fraction m and point */
+const lineThrough=(p,m)=>m===null?{v:true,x:p[0]}:{m,p};
+const yAt=(L,x)=>L.p[1]+(L.m.n/L.m.d)*(x-L.p[0]);
+const seg=(L,X,Y)=>L.v?`M${X(L.x)} ${Y(-R)}V${Y(R)}`:`M${X(-R)} ${Y(yAt(L,-R))}L${X(R)} ${Y(yAt(L,R))}`;
+const fmul=(f,k)=>F(f.n*k,f.d);
+const fadd=(f,g)=>F(f.n*g.d+g.n*f.d,f.d*g.d);
+function siForm(L){
+  if(L.v)return `x = ${num(L.x)}`;
+  const m=L.m,b=fadd(F(L.p[1]),fmul(F(-m.n,m.d),L.p[0]));
+  const mt=m.n===0?'':(m.d===1?(m.n===1?'':m.n===-1?MI:fs(m)):fs(m)+' ')+'x';
+  if(!mt)return `y = ${fs(b)}`;
+  return `y = ${mt}${b.n===0?'':b.n<0?` ${MI} ${fs(F(-b.n,b.d))}`:` + ${fs(b)}`}`;
+}
+function slopeOf(P1,P2){const dx=P2[0]-P1[0],dy=P2[1]-P1[1];return dx===0?null:F(dy,dx)}
+const draw2=plane(s2,({X,Y})=>{
+  const m=slopeOf(PT.A,PT.B),L=lineThrough(PT.A,m);let g='';
+  if(PT.A[0]!==PT.B[0]||PT.A[1]!==PT.B[1]){
+    g+=`<path class="l1" d="${seg(L,X,Y)}"/>`;
+    if(m!==null&&m.n!==0)g+=`<path class="leg" d="M${X(PT.A[0])} ${Y(PT.A[1])}H${X(PT.B[0])}V${Y(PT.B[1])}"/><text x="${X((PT.A[0]+PT.B[0])/2)}" y="${Y(PT.A[1])+(PT.B[1]>PT.A[1]?20:-10)}" text-anchor="middle">run ${num(PT.B[0]-PT.A[0])}</text><text x="${X(PT.B[0])+(PT.B[0]>PT.A[0]?8:-8)}" y="${Y((PT.A[1]+PT.B[1])/2)+4}" text-anchor="${PT.B[0]>PT.A[0]?'start':'end'}">rise ${num(PT.B[1]-PT.A[1])}</text>`;
+    if(showPar)g+=`<path class="lp" d="${seg(lineThrough(PT.Q,m),X,Y)}"/>`;
+    if(showPerp){const pm=m===null?F(0):m.n===0?null:F(-m.d,m.n);g+=`<path class="lq" d="${seg(lineThrough(PT.Q,pm),X,Y)}"/>`}
+  }
+  const dot=(p,n,c)=>{const r=p[0]<=6;return `<circle class="${c}" cx="${X(p[0])}" cy="${Y(p[1])}" r="10"/><text class="lab" x="${X(p[0])+(r?14:-14)}" y="${Y(p[1])-12}" text-anchor="${r?'start':'end'}">${n}(${num(p[0])}, ${num(p[1])})</text>`};
+  return g+dot(PT.A,'A','pa')+dot(PT.B,'B','pa')+dot(PT.Q,'Q','pq');
+});
+function upd2(){
+  const [x1,y1]=PT.A,[x2,y2]=PT.B,dx=x2-x1,dy=y2-y1;
+  if(dx===0&&dy===0){lread.innerHTML='<p>A and B are the same point. Move one so they define a line.</p>';draw2();return}
+  const m=slopeOf(PT.A,PT.B),L=lineThrough(PT.A,m);
+  let A_=dy,B_=-dx,C_=dy*x1-dx*y1;const g=gcd(gcd(A_,B_),C_);A_/=g;B_/=g;C_/=g;if(A_<0||(A_===0&&B_<0)){A_=-A_;B_=-B_;C_=-C_}
+  const std=`${A_===0?'':(A_===1?'':num(A_))+'x'}${B_===0?'':(A_===0?(B_===1?'':B_===-1?MI:num(B_)):B_<0?` ${MI} ${B_===-1?'':-B_}`:` + ${B_===1?'':B_}`)+'y'} = ${num(C_)}`;
+  let h=`<h3>Slope from A to B</h3><div><b>m = (y₂ − y₁) / (x₂ − x₁) = (${num(y2)} − ${pr(y1)}) / (${num(x2)} − ${pr(x1)}) = ${num(dy)}/${num(dx)}</b></div>`;
+  h+=m===null?`<div class="big">undefined (vertical)</div><p class="hint">The run is 0, and dividing by zero is impossible. Vertical lines have no slope.</p>`:`<div class="big">m = ${fs(m)}</div><p class="hint">${m.n===0?'Zero rise: a flat, horizontal line.':m.n>0?'Positive: the line climbs left to right.':'Negative: the line falls left to right.'}</p>`;
+  h+='<hr><h3>The same line, three ways</h3>';
+  if(m===null)h+=`<div class="form"><span>Vertical</span><b>x = ${num(x1)}</b><span>Standard</span><b>${std}</b></div><p class="hint">Point-slope and slope-intercept need a slope, so a vertical line only has these forms.</p>`;
+  else{const pt=`y ${y1<0?'+ '+(-y1):MI+' '+y1} = ${fs(m)}(x ${x1<0?'+ '+(-x1):MI+' '+x1})`;
+    h+=`<div class="form"><span>Point-slope</span><b>${y1===0?'y':pt.split(' = ')[0]} = ${fs(m)}${x1===0?'x':'(x '+(x1<0?'+ '+(-x1):MI+' '+x1)+')'}</b><span>Slope-intercept</span><b>${siForm(L)}</b><span>Standard</span><b>${std}</b></div>`}
+  h+='<hr><h3>Through Q</h3>';
+  h+=`<label class="tog"><input type="checkbox" id="cPar"${showPar?' checked':''}> <span><span style="color:var(--b)">Parallel</span>: same slope</span></label>`;
+  if(showPar)h+=`<div><b>${siForm(lineThrough(PT.Q,m))}</b></div>`;
+  const pm=m===null?F(0):m.n===0?null:F(-m.d,m.n);
+  h+=`<label class="tog"><input type="checkbox" id="cPerp"${showPerp?' checked':''}> <span><span style="color:var(--ok)">Perpendicular</span>: negative reciprocal</span></label>`;
+  if(showPerp)h+=`<div><b>${siForm(lineThrough(PT.Q,pm))}</b> <span class="hint">${m===null?'(a vertical line turns into a horizontal one)':m.n===0?'(a flat line turns into a vertical one)':`slope ${fs(pm)}, and ${fs(m)} × ${fpr(pm)} = ${MI}1`}</span></div>`;
+  lread.innerHTML=h;draw2();
+}
+lread.addEventListener('change',e=>{if(e.target.id==='cPar')showPar=e.target.checked;if(e.target.id==='cPerp')showPerp=e.target.checked;upd2()});
+s2.addEventListener('pointerdown',e=>{const [x,y]=at2(s2,e);let best='A',bd=1e9;for(const k of ['A','B','Q']){const d=(x-PT[k][0])**2+(y-PT[k][1])**2;if(d<bd){bd=d;best=k}}dragP=best;PT[best]=[x,y];s2.setPointerCapture(e.pointerId);upd2()});
+s2.addEventListener('pointermove',e=>{if(!dragP)return;const p=at2(s2,e);if(p[0]!==PT[dragP][0]||p[1]!==PT[dragP][1]){PT[dragP]=p;upd2()}});
+const stop2=()=>{dragP=null};s2.addEventListener('pointerup',stop2);s2.addEventListener('pointercancel',stop2);
+upd2();
+
+/* ---------- 4. practice ---------- */
+const ptask=document.getElementById('ptask'),pans=document.getElementById('pans'),pfb=document.getElementById('pfb'),psc=document.getElementById('pscore');
+let pm='solve',T=null,ok=0,tot=0,done=false;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function newP(){
+  done=false;pans.value='';pfb.textContent='';pfb.className='fb';
+  if(pm==='solve'){let a,c;do{a=ri(-6,7);c=ri(-6,7)}while(a===c||a===0);const x=ri(-9,9),b=ri(-12,12),d=a*x+b-c*x;T={ans:F(x),a,b,c,d};ptask.textContent=`${lin(a,b)} = ${lin(c,d)}`}
+  else{let p,q;do{p=[ri(-8,8),ri(-8,8)];q=[ri(-8,8),ri(-8,8)]}while(p[0]===q[0]);T={ans:F(q[1]-p[1],q[0]-p[0]),p,q};ptask.textContent=`Slope through (${num(p[0])}, ${num(p[1])}) and (${num(q[0])}, ${num(q[1])})`}
+  if(started)pans.focus({preventScroll:true});
+}
+function parse(s){s=s.replace(/[−–]/g,'-').replace(/\s/g,'').replace(/^x=/i,'');if(!s)return null;if(s.includes('/')){const [n,d]=s.split('/').map(Number);return d?n/d:NaN}return Number(s)}
+document.getElementById('pform').addEventListener('submit',e=>{
+  e.preventDefault();if(done){newP();return}
+  const v=parse(pans.value);if(v===null||isNaN(v)){pfb.textContent='Type a number or a fraction like -2/5.';return}
+  done=true;tot++;const good=Math.abs(v-T.ans.n/T.ans.d)<1e-6;if(good)ok++;psc.textContent=`${ok} / ${tot}`;
+  if(good){pfb.className='fb good';pfb.textContent=`Correct: ${pm==='solve'?'x = ':'m = '}${fs(T.ans)}. Press Check or Enter for the next one.`}
+  else if(pm==='solve'){const k=T.a-T.c,r=T.d-T.b;pfb.className='fb bad';pfb.textContent=`Not quite. Move x terms left: ${term(k)} = ${num(T.d)} ${T.b<0?'+ '+(-T.b):MI+' '+T.b} = ${num(r)}, so x = ${num(r)}/${pr(k)} = ${fs(T.ans)}.`}
+  else{pfb.className='fb bad';const dy=T.q[1]-T.p[1],dx=T.q[0]-T.p[0];pfb.textContent=`Not quite. Rise ${num(T.q[1])} − ${pr(T.p[1])} = ${num(dy)}, run ${num(T.q[0])} − ${pr(T.p[0])} = ${num(dx)}, so m = ${num(dy)}/${num(dx)} = ${fs(T.ans)}.`}
+});
+document.getElementById('pskip').onclick=newP;
+const setM=m=>{pm=m;document.getElementById('mSolve').classList.toggle('on',m==='solve');document.getElementById('mSlope').classList.toggle('on',m==='slope');newP()};
+document.getElementById('mSolve').onclick=()=>setM('solve');
+document.getElementById('mSlope').onclick=()=>setM('slope');
+document.getElementById('preset').onclick=()=>{ok=0;tot=0;psc.textContent='0 / 0'};
+let started=false;newP();started=true;
+}
+</script>
+</body>
+</html>
