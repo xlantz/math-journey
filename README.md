@@ -42,3 +42,7 @@ Add a line inside the brackets in `data/my-ideas.js`:
 
 The Projects page's "Add your idea" form saves ideas in the browser right away and has a
 "Copy as code" button that produces exactly this line.
+
+## Caching
+
+GitHub Pages caches files for about 10 minutes. When you change a file in `assets/` or `data/`, bump the `?v=` number on its `<script>`/`<link>` tags in every page so browsers fetch the new copy.

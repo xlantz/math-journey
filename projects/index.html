@@ -6,7 +6,7 @@
 <title>Math projects</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=20261207">
 </head>
 <body data-base="../" data-here="projects">
 <header class="band top">
@@ -67,11 +67,11 @@
 <div class="wrap"><p class="hint">Do the math by hand first, then check with <a href="https://www.desmos.com/calculator">Desmos</a>. Keep a project notebook: it becomes your portfolio on the way to proof-based math.</p></div>
 </footer>
 
-<script src="../data/journey.js"></script>
-<script src="../data/projects.js"></script>
-<script src="../data/my-ideas.js"></script>
-<script src="../data/my-work.js"></script>
-<script src="../assets/site.js"></script>
+<script src="../data/journey.js?v=20261207"></script>
+<script src="../data/projects.js?v=20261207"></script>
+<script src="../data/my-ideas.js?v=20261207"></script>
+<script src="../data/my-work.js?v=20261207"></script>
+<script src="../assets/site.js?v=20261207"></script>
 <script>
 {
 const {J, P, W, renderWork, mountWork, esc, store, renderProject, localIdeas, allIdeas, ideaCode, today, openHash} = MJ;
@@ -88,7 +88,7 @@ function render(){
   const ideas = allIdeas().filter(i => !ch || +i.chapter === ch);
   const projs = P.filter(p => !ch || p.chapter === ch);
   const showMine = who !== "claude", showClaude = who !== "mine";
-  const work = W.filter(w => { const p = P.find(x => x.id === w.project); return !ch || (p && p.chapter === ch) });
+  const work = (W || []).filter(w => { const p = P.find(x => x.id === w.project); return !ch || (p && p.chapter === ch) });
   document.getElementById("workBox").innerHTML = showMine && work.length ? `<h2 style="margin-top:10px">My finished work</h2>` + work.map(renderWork).join("") : "";
   mountWork(document.getElementById("workBox"));
   document.getElementById("mineBox").innerHTML = showMine ? `<h2 style="margin-top:10px">My ideas</h2>` + (ideas.length ? `<div class="key" style="margin-bottom:28px">${ideas.map((i, k) => `<div class="card">
