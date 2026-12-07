@@ -10,7 +10,7 @@ window.MY_WORK = [
   image: "work/ch2-2-1-manassas-map.jpg",
   imageAlt: "Map of Manassas with a coordinate grid, City Hall at the origin, and pins for Jim, Sam, Tony, a pizza place and a cafe",
   scale: "Each dark grid line is about 0.25 mi from the next. The lighter lines are half marks. City Hall is the origin.",
-  correction: "After a recheck against the map, Jim's point was corrected from (1.5, 0.75) to (1.5, −0.75). His distances and midpoints are updated, and the closest and furthest comparisons still hold.",
+  correction: "After a recheck against the map, Jim's point was corrected from (1.5, 0.75) to (1.5, −0.75). His distances and midpoints are updated, and every conclusion still holds (the Jim and Sam halfway point is still around Sumner Lake).",
   points: [
     ["Jim", 1.5, -0.75, "person"],
     ["Sam", -3, 4, "person"],
