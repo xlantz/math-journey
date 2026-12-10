@@ -84,6 +84,10 @@ summary{cursor:pointer;font:700 17px Outfit,sans-serif;padding:12px 0;min-height
 :root[data-theme=dark] .cdone{color:#06140c}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cdone{color:#06140c}}
 .work{margin-bottom:22px}
+details.work{padding:4px 22px}
+details.work[open]{padding-bottom:20px}
+details.work>summary{font-size:19px;line-height:1.5}
+.wtitle{margin-left:4px}
 .alt .work{background:var(--bg)}
 .work .key>div{background:var(--panel)}
 .alt .work .key>div{background:var(--panel)}

@@ -85,16 +85,20 @@ function plansSvg(w){
   const be = w.breakEven; g += `<circle cx="${X(be)}" cy="${Y(c(A,be))}" r="9" style="fill:var(--bg);stroke:var(--m);stroke-width:3"/><text class="lab" x="${X(be)-12}" y="${Y(c(A,be))-14}" text-anchor="end">break-even (${be}, $${c(A,be)})</text>`;
   return `<div class="fig" style="aspect-ratio:600/380"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Both plans' monthly cost as lines, crossing at the break-even">${g}</svg></div>`;
 }
+/* each finished project is a collapsible card: the summary shows its title, a click opens the full work */
+function workHead(w, p, sec){
+  return `<details class="work panel" id="work-${esc(w.project)}">
+<summary><span class="chip cdone">Finished ${esc(w.finished)}</span>${sec ? ` <span class="chip cb">${sec}</span>` : ""} <span class="wtitle">${esc(w.title)}</span></summary>
+${p ? `<p class="hint" style="margin-top:0">Project: <a href="#${p.id}">${esc(p.title)}</a></p>` : ""}`;
+}
 function renderParts(w, p, sec){
-  return `<article class="work panel" id="work-${esc(w.project)}">
-<div class="row"><span class="chip cdone">Finished ${esc(w.finished)}</span>${sec ? `<span class="chip cb">${sec}</span>` : ""}${p ? `<a href="#${p.id}">${esc(p.title)}</a>` : ""}</div>
-<h3 class="big" style="margin:.2em 0 .6em;white-space:normal">${esc(w.title)}</h3>
+  return `${workHead(w, p, sec)}
 ${w.intro ? `<p>${esc(w.intro)}</p>` : ""}
 ${w.plans ? plansSvg(w) : ""}
 ${w.parts.map(pt => `<h3 style="margin-top:18px">${esc(pt.h)}</h3>${pt.given ? `<p class="hint">${esc(pt.given)}</p>` : ""}${pt.said ? `<blockquote class="said">${esc(pt.said)}</blockquote>` : ""}${pt.math ? `<div class="formula" style="white-space:pre-wrap">${esc(pt.math.join("\n"))}</div>` : ""}${pt.correction ? `<p class="hint"><b>Corrected:</b> ${esc(pt.correction)}</p>` : ""}${pt.help ? `<p class="hint"><b>Worked out with Claude:</b> ${esc(pt.help)}</p>` : ""}`).join("")}
 ${w.conclusions ? `<h3 style="margin-top:18px">Conclusions</h3><ul>${w.conclusions.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
 ${w.explain ? `<h3>Explain why</h3><blockquote class="said">${esc(w.explain)}</blockquote>` : ""}
-</article>`;
+</details>`;
 }
 function renderWork(w){
   const p = P.find(x => x.id === w.project);
@@ -104,9 +108,7 @@ function renderWork(w){
   const pairs = w.distances.map(d => d.slice(0, 2));
   const mid = (a, b) => (w.midpoints.find(m => m[0] === a && m[1] === b) || [])[2] || "";
   const miles = d => w.unit ? ` <span class="hint">≈ ${(+d * w.unit).toFixed(2)} ${esc(w.unitName)}</span>` : "";
-  return `<article class="work panel" id="work-${esc(w.project)}">
-<div class="row"><span class="chip cdone">Finished ${esc(w.finished)}</span>${sec ? `<span class="chip cb">${sec}</span>` : ""}${p ? `<a href="#${p.id}">${esc(p.title)}</a>` : ""}</div>
-<h3 class="big" style="margin:.2em 0 .6em">${esc(w.title)}</h3>
+  return `${workHead(w, p, sec)}
 <div class="two">
 <div><div class="fig"><svg class="wplot" data-w="${esc(w.project)}" role="img" aria-label="Alex's points plotted on a coordinate plane"></svg></div>
 <div class="btns" role="group" aria-label="Show a pair">${pairs.map((pr, i) => `<button data-wp="${esc(w.project)}" data-i="${i}"${i === 0 ? ' class="on"' : ""}>${esc(pr[0])} &amp; ${esc(pr[1])}</button>`).join("")}<button data-wp="${esc(w.project)}" data-i="-1">All</button></div>
@@ -123,7 +125,7 @@ ${w.correction ? `<p class="hint" style="margin-top:14px"><b>Corrected:</b> ${es
 <h3 style="margin-top:18px">Conclusions</h3>
 <ul>${w.conclusions.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
 ${w.explain ? `<h3>Explain why</h3><blockquote class="said">${esc(w.explain)}</blockquote>` : ""}
-</article>`;
+</details>`;
 }
 /* live plot for each finished-work card */
 const wsel = {};
@@ -175,6 +177,11 @@ function openHash(){
   else if(d) d.scrollIntoView({block: "start"});
 }
 window.addEventListener("hashchange", openHash);
+/* clicking a link to the hash already in the address bar fires no hashchange, so open its card anyway */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href*="#"]'); if(!a || a.pathname !== location.pathname) return;
+  if(a.hash && a.hash === location.hash) setTimeout(openHash);
+});
 
 /* local ideas (this browser only) plus the permanent list in data/my-ideas.js */
 function localIdeas(){ return store.get("ideas", []) }
