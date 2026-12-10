@@ -22,15 +22,15 @@ window.MY_WORK = [
   ],
   distances: [["Jim", "Sam", "6.54"], ["Jim", "Tony", "3.01"], ["Sam", "Tony", "4.74"]],
   midpoints: [["Jim", "Sam", "(−0.75, 1.63)"], ["Jim", "Tony", "(0, −0.63)"], ["Sam", "Tony", "(−2.25, 1.75)"]],
-  explain: "We're basically using the length of the hypotenuse of a right triangle to find the distance between two points. That's how the Pythagorean theorem connects to the distance formula (the distance formula is a Cartesian two-point form of the theorem).",
+  explain: "We're using the length of the hypotenuse of a right triangle to find the distance between two points. That's how the Pythagorean theorem connects to the distance formula: the distance formula is the theorem written for two points on a coordinate plane.",
   conclusions: [
     "Jim and Tony are the closest to each other.",
-    "Jim and Sam are the furthest from each other.",
-    "Jim is the closest to the pizza place.",
-    "Sam is the closest to the cafe.",
-    "If Jim and Sam wanted to meet up halfway, they would need to go to Sumner Lake.",
-    "If Jim and Tony wanted to meet up halfway, they would need to meet up around City Hall.",
-    "If Sam and Tony wanted to meet up halfway, they would need to meet up around the Dunkin' Donuts on Sudley Rd."
+    "Jim and Sam are the farthest from each other.",
+    "Jim is closest to the pizza place.",
+    "Sam is closest to the cafe.",
+    "If Jim and Sam wanted to meet halfway, they would go to Sumner Lake.",
+    "If Jim and Tony wanted to meet halfway, they would meet around City Hall.",
+    "If Sam and Tony wanted to meet halfway, they would meet around the Dunkin' Donuts on Sudley Rd."
   ]
 },
 {
@@ -42,18 +42,18 @@ window.MY_WORK = [
   plans: [["FlexFit", 15, 6], ["IronWorks", 50, 2.5]],
   parts: [
     { h: "1. Which gym saves Maria money?",
-      said: "total cost per month = monthly cost (# of months) + (cost per visit)(# of visits), FlexFit = $93 per month and IronWorks = $82.5",
+      said: "Total cost = (monthly fee)(# of months) + (cost per visit)(# of visits). For one month at 13 visits, FlexFit costs $93 and IronWorks costs $82.50.",
       math: ["FlexFit at 13 visits: 15 + 6(13) = $93", "IronWorks at 13 visits: 50 + 2.5(13) = $82.50", "Break-even: 15 + 6x = 50 + 2.5x  →  3.5x = 35  →  x = 10 visits", "Under 10 visits FlexFit is cheaper; over 10, IronWorks. At 13 visits IronWorks saves $10.50 a month, about $126 a year."] },
     { h: "2. Fractions in real life",
       given: "A coworker paid 1/3 of the bill plus $12 toward the tip, $47 in all. A roommate paid 2/5 of the groceries plus $6 for snacks, $38 in all.",
-      said: "The whole bill without tip was $105. I subtracted the 12(coworker's tip) from 47(coworker's portion) = $35(coworker's paid portion) I then multiplied 35 by 3 since the coworker paid 1/3 of the bill which then came out to 105. The second one came out to $80 for the whole bill. i basically did the same thing except with these numbers.",
+      said: "The whole bill without the tip was $105. I subtracted the $12 (the coworker's tip) from $47 (the coworker's total) to get $35 (the coworker's share of the bill). Then I multiplied 35 by 3, since the coworker paid 1/3 of the bill, which came out to $105. The second one came out to $80 for the whole bill. I did the same thing, just with those numbers.",
       math: ["(1/3)x + 12 = 47  →  (1/3)x = 35  →  x = 105", "(2/5)x + 6 = 38  →  (2/5)x = 32  →  x = 80"] },
     { h: "3. Is the library ramp legal?",
       given: "The ramp rises 30 inches over a run of 330 inches.",
-      said: "wouldn't the 30 rise over a 330 run mean that the slope would be 1/11, so it's steeper than the 1/12 rule?",
+      said: "The 30 rise over a 330 run means the slope is 1/11, so it's steeper than the 1/12 rule.",
       math: ["m = 30/330 = 1/11 ≈ 0.091, steeper than 1/12 ≈ 0.083, so it fails", "To pass, a 30 in rise needs a run of at least 30 × 12 = 360 in (30 ft)"] },
     { h: "Handrail and perpendicular, for a rebuilt 1:12 ramp",
-      said: "a parallel handrail would have the same slope (1/12), a perpendicular line would have the inverse slope (-12) and 36 higher means that the y-intercept would be 36 up/more positive",
+      said: "A parallel handrail would have the same slope (1/12), and a perpendicular line would have the negative reciprocal slope (−12). Being 36 higher means the handrail's y-intercept is 36 more.",
       math: ["Ramp: y = (1/12)x", "Handrail (parallel): y = (1/12)x + 36", "Perpendicular through the bottom: y = −12x"] }
   ],
   conclusions: [
@@ -62,6 +62,6 @@ window.MY_WORK = [
     "The library ramp (1/11) is steeper than the 1/12 rule, so it isn't legal. It would need a 360 in run.",
     "A handrail parallel to a 1:12 ramp has slope 1/12 and sits 36 higher; a perpendicular line has slope −12."
   ],
-  explain: "Also, what slope means for someone's wallet is it's at what rate you're paying something, which means paying more or less depending on how often you do something. The gym scenario puts that in perspective that the person is paying $6 per visit."
+  explain: "For someone's wallet, slope means the rate at which you're paying for something, so you pay more or less depending on how often you do it. The gym scenario puts that in perspective: at FlexFit, the person pays $6 per visit."
 }
 ];
