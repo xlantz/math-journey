@@ -200,7 +200,7 @@ pre.out{white-space:pre-wrap;font:14.5px/1.5 "Atkinson Hyperlegible",sans-serif;
 </div>
 </div>
 <hr>
-<p class="hint" style="margin:0">No real numbers yet? <button id="demo" type="button" style="min-height:36px;padding:4px 12px">Fill in a practice example</button> then swap in the real ones after your interview. A one-time sign-up fee can be spread over 12 months and added to the monthly fee.</p>
+<p class="hint" style="margin:0">No real numbers yet? <button id="demo" type="button" style="min-height:36px;padding:4px 12px">Fill in the practice scenario</button> then swap in the real ones after your interview. A one-time sign-up fee can be spread over 12 months and added to the monthly fee.</p>
 </div>
 </div>
 </section>
@@ -460,7 +460,7 @@ $('recUse').onclick = () => { $('recT').value = ($('who').value.trim() ? `Hi ${$
 async function copy(text, btn, label){ try{ await navigator.clipboard.writeText(text); btn.textContent = 'Copied' }catch(e){ btn.textContent = 'Copy blocked: select the text instead' } setTimeout(() => btn.textContent = label, 1800) }
 $('recCopy').onclick = () => copy($('recT').value || $('rec').textContent, $('recCopy'), 'Copy message');
 $('demo').onclick = () => {
-  Object.entries({what: 'a gym', unit: 'visits', usage: 10, an: 'Pay-per-visit', af: 10, ar: 4, bn: 'Unlimited', bf: 40, br: 1.5}).forEach(([k, v]) => { $(k).value = v });
+  Object.entries({who: 'Aunt Maria', what: 'a gym', unit: 'visits', usage: 13, an: 'FlexFit', af: 15, ar: 6, bn: 'IronWorks', bf: 50, br: 2.5, rw: 'the public library', rr: 30, ru: 330}).forEach(([k, v]) => { $(k).value = v });
   save(); renderAll();
 };
 
