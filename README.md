@@ -10,6 +10,7 @@ Hosted on GitHub Pages from the `main` branch root.
 index.html            Home: the journey roadmap, current section, chapters, projects teaser
 ch2/index.html        Chapter page (sections, capstone, Alex's ideas for the chapter)
 ch2/2-1.html          Section explainer (interactive, self-contained styles)
+ch2/2-2-project.html  Interactive project page (set `workbench` on the project in projects.js to link it)
 projects/index.html   All project ideas: Claude's and Alex's, with tickable checklists
 data/journey.js       Chapters, sections, which pages exist, and the current section
 data/projects.js      Claude's project write-ups (mini-projects and capstones)

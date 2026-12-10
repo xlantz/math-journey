@@ -41,6 +41,7 @@ function renderProject(p, open){
   return `<details class="proj" id="${p.id}"${open?" open":""}>
 <summary><span class="chip ${p.section==="capstone"?"ca":"cb"}">${sec}</span> ${esc(p.title)} ${workFor(p.id) ? `<a class="chip cdone" href="${B}projects/index.html#work-${p.id}">Done: see my work</a> ` : ""}<span class="hint" data-prog="${p.id}">${pr.done} / ${pr.total} ticked</span></summary>
 ${p.problem ? `<h3>The problem</h3><p>${esc(p.problem)}</p>` : ""}
+${p.workbench ? `<p><a class="chip cb" style="font-size:17px;padding:6px 14px;text-decoration:none" href="${B}${esc(p.workbench)}">Open the interactive project page &rarr;</a></p>` : ""}
 <div class="meta"><span><b>Time:</b> ${esc(p.time)}</span><span><b>Materials:</b> ${esc(p.materials)}</span></div>
 ${p.who ? `<p><b>Who it helps:</b> ${esc(p.who)}</p>` : ""}
 ${p.deliverable ? `<p><b>What you hand them:</b> ${esc(p.deliverable)}</p>` : ""}

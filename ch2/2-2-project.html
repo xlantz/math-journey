@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2 project: Which plan actually saves money?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: clear, hands-on, a little playful
+   IDEA a balance scale and a sheet of graph paper: equations stay level, lines are drawn through points
+   PICTURE a live balance that holds both sides of an equation as you step through the solution
+   COLOUR white paper / night board, cyan grid, ink navy, red pencil, blue and green guide lines, amber steps
+   TYPE Outfit for headings, Atkinson Hyperlegible for text and numbers
+   LAYOUT laptop: picture left, worked math right; phone: title, picture, math stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1822);--panel:light-dark(#f2f8fb,#152331);--ink:light-dark(#14213d,#e8f1f7);--mut:light-dark(#4a5a75,#9fb4c6);--grid:light-dark(#cfe8f2,#1f3647);--grid2:light-dark(#9fd0e3,#2c4c63);--ax:light-dark(#14213d,#cfe0ec);--a:light-dark(#d62839,#ff5a67);--b:light-dark(#1d4ed8,#6c9bff);--m:light-dark(#d98a00,#ffc23d);--ok:light-dark(#127a3e,#4fd28a);--band:light-dark(#14213d,#09121a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--b)}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#eef5fa;padding-bottom:20px}
+.top p{color:#c7d7e4}
+.top a{color:#9cc2ff}
+.src{font-size:14px;color:#a9bccc;margin-bottom:6px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;width:100%;max-width:620px;aspect-ratio:1/1;margin-inline:auto;background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--grid2)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#p1{touch-action:none;cursor:grab}
+#p4{cursor:crosshair}
+svg text{font:600 13px "Atkinson Hyperlegible",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{font:700 15px Outfit,sans-serif;fill:var(--ink)}
+svg .q{font:800 30px Outfit,sans-serif;fill:var(--grid2);stroke:none}
+.gl{stroke:var(--grid);stroke-width:1}
+.gl5{stroke:var(--grid2);stroke-width:1}
+.ax{stroke:var(--ax);stroke-width:2}
+.pa{fill:var(--a)}.pb{fill:var(--b)}.pm{fill:var(--m)}
+.leg{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.hyp{stroke:var(--ink);stroke-width:3;fill:none}
+.curve{stroke:var(--a);stroke-width:3;fill:none}
+.ring{fill:var(--bg);stroke:var(--m);stroke-width:3}
+.dot{fill:var(--b)}
+.panel{background:var(--panel);border-radius:14px;padding:20px 22px}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+.chip{display:inline-block;font:700 15px Outfit,sans-serif;padding:2px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.ca{background:var(--a)}.cb{background:var(--b)}.cm{background:var(--m);color:#1a1200}
+.math{font-variant-numeric:tabular-nums;line-height:1.9}
+.math b{white-space:nowrap}
+.big{font:800 clamp(26px,3vw,34px) Outfit,sans-serif;white-space:nowrap}
+.hint{font-size:14.5px;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--grid2);margin:14px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:700 15px Outfit,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--grid2);text-align:right;white-space:nowrap}
+th{font:700 14px Outfit,sans-serif;color:var(--mut)}
+tr.done td{background:color-mix(in srgb,var(--a) 10%,transparent)}
+label{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
+input[type=range]{width:100%;height:44px;accent-color:var(--a)}
+.fb{min-height:3.2em;font-weight:700}
+.good{color:var(--ok)}.bad{color:var(--a)}
+.score{font:800 22px Outfit,sans-serif}
+details{background:var(--panel);border-radius:12px;padding:4px 18px;margin-bottom:12px}
+summary{cursor:pointer;font:700 17px Outfit,sans-serif;padding:12px 0;min-height:44px}
+details ol{padding-left:1.3em;margin-top:0}
+details li{margin-bottom:6px}
+.ex{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--panel)}
+.alt .panel{background:var(--bg)}
+.alt details{background:var(--bg)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:10px}
+.key div{background:var(--panel);border-radius:12px;padding:14px 16px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.4);opacity:0}}}
+@media(max-width:600px){th,td{padding:6px 5px;font-size:14px}.panel{padding:16px}}
+.site{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font:700 15px Outfit,sans-serif;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #2c4c63}
+.site a{color:#eef5fa;text-decoration:none;padding:6px 0}
+.site a:hover{text-decoration:underline}
+.site a[aria-current]{color:#ffc23d}
+.site .home{margin-right:auto;display:flex;align-items:center;gap:8px}
+.site .home svg{width:22px;height:22px}
+.fig.wide{aspect-ratio:4/3;max-width:640px}
+#p2{touch-action:none;cursor:grab}
+.beam{transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-origin:300px 150px;transform-box:view-box}
+@media(prefers-reduced-motion:reduce){.beam{transition:none}}
+.post{fill:var(--grid2)}
+.bar{fill:var(--ink)}
+.str{stroke:var(--mut);stroke-width:2}
+.pan{fill:var(--panel);stroke:var(--ink);stroke-width:3}
+svg .ptxt{font:800 30px Outfit,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:5px}
+svg .op{font:800 26px Outfit,sans-serif;fill:var(--m);stroke:var(--bg);stroke-width:5px}
+svg .eqbig{font:800 34px Outfit,sans-serif;fill:var(--ink)}
+.steps{list-style:none;padding:0;margin:8px 0 0}
+.steps li{padding:6px 10px;border-radius:8px;display:none}
+.steps li.seen{display:block}
+.steps li.cur{background:color-mix(in srgb,var(--m) 22%,transparent)}
+.steps .why{display:block;font-size:14.5px;color:var(--mut)}
+.inrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.inrow label{display:block;margin:0;font-size:14px}
+input[type=number],input[type=text]{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px;border:2px solid var(--grid2);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.l1{stroke:var(--a);stroke-width:3;fill:none}
+.lp{stroke:var(--b);stroke-width:3;fill:none;stroke-dasharray:10 7}
+.lq{stroke:var(--ok);stroke-width:3;fill:none;stroke-dasharray:3 6;stroke-linecap:round}
+.pq{fill:var(--ok)}
+.kind{display:inline-block;font:700 15px Outfit,sans-serif;padding:3px 12px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;margin:8px 0;justify-content:flex-start;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--b)}
+.form{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.form b{white-space:normal}
+.pop{transform-box:fill-box;transform-origin:center}
+.pgraph{aspect-ratio:16/11;max-width:680px}
+.rampfig{aspect-ratio:2/1;max-width:680px}
+.la{stroke:var(--a);stroke-width:3.5;fill:none}
+.lb{stroke:var(--b);stroke-width:3.5;fill:none}
+.use{stroke:var(--m);stroke-width:2.5;stroke-dasharray:7 6}
+.zone{font:700 14px Outfit,sans-serif;stroke:none}
+.ground{stroke:var(--ink);stroke-width:3}
+.rampbody{fill:color-mix(in srgb,var(--b) 18%,transparent);stroke:var(--b);stroke-width:3}
+.maxl{stroke:var(--ok);stroke-width:2.5;stroke-dasharray:8 6}
+.rail{stroke:var(--mut);stroke-width:3;stroke-dasharray:2 6;stroke-linecap:round}
+.perp{stroke:var(--a);stroke-width:3}
+.step{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:99px;background:var(--m);color:#1a1200;font:800 18px Outfit,sans-serif;margin-right:8px;vertical-align:middle}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+.g2 label,.g3 label{display:block;margin:0;font-size:14px}
+@media(max-width:520px){.g3{grid-template-columns:minmax(0,1fr)}}
+.planA{border-left:6px solid var(--a);padding-left:12px}
+.planB{border-left:6px solid var(--b);padding-left:12px}
+textarea{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px;border:2px solid var(--grid2);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:96px;resize:vertical}
+.rec{font:700 19px Outfit,sans-serif;line-height:1.35;background:color-mix(in srgb,var(--m) 18%,transparent);border-radius:12px;padding:14px 16px;margin:10px 0}
+.check{list-style:none;padding:0}
+.check label{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:0;padding:8px 0;cursor:pointer;justify-content:flex-start}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.check input:checked+span{color:var(--mut);text-decoration:line-through}
+.pbar{height:10px;border-radius:99px;background:var(--grid);overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+pre.out{white-space:pre-wrap;font:14.5px/1.5 "Atkinson Hyperlegible",sans-serif;background:var(--bg);border-radius:10px;padding:12px 14px;max-height:320px;overflow:auto}
+</style>
+</head>
+<body data-base="../" data-here="ch2">
+<header class="band top">
+<div class="wrap">
+<nav class="site" id="site"></nav>
+<p class="src">Section 2.2 project · goes with <a href="2-2.html">the 2.2 explainer</a></p>
+<h1>Which plan actually saves money?</h1>
+<p><b>The problem.</b> A friend is stuck between two plans: one has a low monthly fee but charges for every use, the other costs more up front with smaller (or no) extra charges. The salesperson says both are "a great deal." Which one is really cheaper for how your friend lives, and at what point does the other one win? Each plan is a straight line, and the answer is where the two lines cross.</p>
+<p><b>Who it helps:</b> a friend or family member choosing between two phone plans, gyms, streaming bundles or ride options. <b>What you hand them:</b> one graph and one sentence: "Plan A is cheaper until you use more than ___; after that, Plan B."</p>
+<nav class="nav" aria-label="Steps">
+<a href="#s1">1. Interview</a><a href="#s2">2. Break-even</a><a href="#s3">3. Recommend</a><a href="#s4">4. Fractions in real life</a><a href="#s5">5. Is this ramp legal?</a><a href="#s6">6. Explain and finish</a>
+</nav>
+</div>
+</header>
+
+<section class="band" id="s1">
+<div class="wrap two">
+<div>
+<h2><span class="step">1</span>Interview your person (10 min)</h2>
+<p>Ask someone you know which two plans they're stuck between, and get the real prices from the company websites. Then ask how much they actually use it each month. That number is your <b>x</b>.</p>
+<p class="hint">Everything you type here is saved in this browser, so you can come back later. Nothing is sent anywhere.</p>
+<div class="panel">
+<div class="g2">
+<label for="who">Who you're helping<input id="who" type="text" maxlength="40" placeholder="e.g. my cousin Dee"></label>
+<label for="what">What they're choosing<input id="what" type="text" maxlength="40" placeholder="e.g. a gym"></label>
+<label for="unit">What x counts (per month)<input id="unit" type="text" maxlength="24" placeholder="visits"></label>
+<label for="usage">Their usage per month (x)<input id="usage" type="number" min="0" step="any"></label>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="planA">
+<h3 style="color:var(--a)">Plan A</h3>
+<div class="g3">
+<label for="an">Name<input id="an" type="text" maxlength="30"></label>
+<label for="af">Fixed fee ($/month)<input id="af" type="number" min="0" step="any"></label>
+<label for="ar">Cost per use ($)<input id="ar" type="number" min="0" step="any"></label>
+</div>
+</div>
+<hr>
+<div class="planB">
+<h3 style="color:var(--b)">Plan B</h3>
+<div class="g3">
+<label for="bn">Name<input id="bn" type="text" maxlength="30"></label>
+<label for="bf">Fixed fee ($/month)<input id="bf" type="number" min="0" step="any"></label>
+<label for="br">Cost per use ($)<input id="br" type="number" min="0" step="any"></label>
+</div>
+</div>
+<hr>
+<p class="hint" style="margin:0">No real numbers yet? <button id="demo" type="button" style="min-height:36px;padding:4px 12px">Fill in a practice example</button> then swap in the real ones after your interview. A one-time sign-up fee can be spread over 12 months and added to the monthly fee.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="s2">
+<div class="wrap hero">
+<div>
+<h2><span class="step">2</span>Find the break-even point (30 min)</h2>
+<div class="fig pgraph"><svg id="g" viewBox="0 0 680 468" role="img" aria-label="Monthly cost of both plans as lines, with the break-even point marked"></svg></div>
+<p class="hint" style="text-align:center;margin-top:8px">Red is Plan A, blue is Plan B. The amber dashed line is your person's usage.</p>
+</div>
+<div class="panel math">
+<h3>Each plan as an equation</h3>
+<div id="eqs"></div>
+<hr>
+<h3>Your turn: solve it by hand first</h3>
+<p>Set the two costs equal and solve for x on paper. Then type your answer.</p>
+<form id="beF" class="btns" autocomplete="off"><input id="beA" type="text" aria-label="Your break-even x" placeholder="x = ?" style="flex:1 1 9em"><button type="submit">Check</button><button type="button" id="beShow">Show the steps</button></form>
+<div id="beFb" class="fb" aria-live="polite"></div>
+<ol class="steps" id="beSteps"></ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="s3">
+<div class="wrap two">
+<div>
+<h2><span class="step">3</span>Give your recommendation</h2>
+<p>Here is the sentence your graph supports. Read it out loud to your person and point at the crossing on the graph. Change the wording if you like, then send it with a screenshot of the graph.</p>
+<div class="rec" id="rec">Fill in both plans above to see your recommendation.</div>
+<label for="recT">Your message to them</label>
+<textarea id="recT" placeholder="Write it in your own words"></textarea>
+<div class="btns"><button id="recUse" type="button">Start from the sentence above</button><button id="recCopy" type="button">Copy message</button></div>
+</div>
+<div class="panel">
+<h3>At their usage</h3>
+<div id="atUse" class="math"></div>
+<hr>
+<h3>Think about it</h3>
+<ul>
+<li>What would have to change about their life for the other plan to win?</li>
+<li>How much do they save in a <b>year</b> with the better plan?</li>
+<li>Is their usage close to the break-even? If so, small changes flip the answer. Say that.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="s4">
+<div class="wrap two">
+<div>
+<h2><span class="step">4</span>Fractions in real life (15 min)</h2>
+<p>A coworker splits a bill: they pay <b><span id="fq">⅓</span> of it</b> plus a <b>$<span id="ft">12</span></b> share of the tip, and that came to <b>$<span id="fT">47</span></b>. How big was the whole bill?</p>
+<div class="big" id="fEq" style="white-space:normal"></div>
+<form id="frF" class="btns" autocomplete="off"><input id="frA" type="text" aria-label="The full bill" placeholder="x = ?" style="flex:1 1 9em"><button type="submit">Check</button><button type="button" id="frShow">Show the steps</button></form>
+<div id="frFb" class="fb" aria-live="polite"></div>
+<ol class="steps" id="frSteps"></ol>
+</div>
+<div class="panel">
+<h3>Now make one from your own life</h3>
+<p>Something you actually split, shared or paid a part of. Change the numbers, solve it on paper, then check.</p>
+<div class="inrow">
+<label for="fn">Top of fraction<input id="fn" type="number" min="1" step="1" value="1"></label>
+<label for="fd">Bottom<input id="fd" type="number" min="1" step="1" value="3"></label>
+<label for="fe">Plus ($)<input id="fe" type="number" step="any" value="12"></label>
+<label for="fs">Total ($)<input id="fs" type="number" step="any" value="47"></label>
+</div>
+<label for="fstory" style="margin-top:14px">What happened</label>
+<textarea id="fstory" placeholder="e.g. My roommate and I split groceries: I paid 2/5 of the total plus $6 for my snacks, and paid $38."></textarea>
+<button id="fReset" type="button" style="margin-top:10px">Back to the coworker example</button>
+</div>
+</div>
+</section>
+
+<section class="band" id="s5">
+<div class="wrap hero">
+<div>
+<h2><span class="step">5</span>Is this ramp legal? (25 min)</h2>
+<p>US accessibility rules say a wheelchair ramp can rise at most <b>1 inch for every 12 inches</b> of run: a slope no steeper than 1/12. Find a real ramp at a store, library or school and measure how high it climbs (rise) and how long it is along the ground (run).</p>
+<div class="fig rampfig"><svg id="rp" viewBox="0 0 680 340" role="img" aria-label="Side view of the measured ramp next to the steepest legal ramp"></svg></div>
+<p class="hint" style="text-align:center;margin-top:8px">Blue is your ramp, green dashed is the steepest legal slope, grey dotted is a handrail 36 in higher, red is a perpendicular line through the bottom.</p>
+</div>
+<div class="panel math">
+<div class="g3">
+<label for="rw">Where<input id="rw" type="text" maxlength="40" placeholder="e.g. town library"></label>
+<label for="rr">Rise (inches)<input id="rr" type="number" min="0.1" step="any" value="6"></label>
+<label for="ru">Run (inches)<input id="ru" type="number" min="1" step="any" value="84"></label>
+</div>
+<hr>
+<h3>Your turn: the slope</h3>
+<form id="slF" class="btns" autocomplete="off"><input id="slA" type="text" aria-label="Slope of your ramp" placeholder="m = ? (fraction or decimal)" style="flex:1 1 9em"><button type="submit">Check</button><button type="button" id="slShow">Show the answers</button></form>
+<div id="slFb" class="fb" aria-live="polite"></div>
+<div id="rampOut"></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="s6">
+<div class="wrap two">
+<div>
+<h2><span class="step">6</span>Explain why, then finish</h2>
+<label for="ex1">Explain to your person, without the word "slope," what the steeper line on your graph means for their wallet.</label>
+<textarea id="ex1"></textarea>
+<label for="ex2">Why do perpendicular slopes multiply to −1? Rotate your ramp's rise-and-run triangle 90° and say what happens to the rise and the run.</label>
+<textarea id="ex2"></textarea>
+<h3 style="margin-top:20px">Proof of mastery</h3>
+<div class="pbar" aria-hidden="true"><i id="mbar"></i></div>
+<ul class="check" id="mlist"></ul>
+<p class="hint">These ticks are the same ones on the <a href="../projects/index.html#ch2-2-2">Projects page</a>.</p>
+</div>
+<div class="panel">
+<h3>Send your work to Claude</h3>
+<p>When you're done, press <b>Copy my results</b> and paste it into the project chat with a photo of your paper work and the ramp. Claude will check it and add it to <a href="../projects/index.html#workBox">My finished work</a>, like your 2.1 map.</p>
+<div class="btns"><button id="outCopy" class="on" type="button">Copy my results</button><button id="clearAll" type="button">Clear everything</button></div>
+<p class="toast hint" id="outMsg" aria-live="polite"></p>
+<pre class="out" id="out"></pre>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap"><p class="hint">Do the math by hand first, then check here or in <a href="https://www.desmos.com/calculator">Desmos</a>. Stuck on a step? Review <a href="2-2.html#balance">solving by balancing</a> or <a href="2-2.html#lines">slope and the forms of a line</a>.</p></div>
+</footer>
+
+<script src="../data/journey.js?v=20261210"></script>
+<script src="../data/projects.js?v=20261210"></script>
+<script src="../data/my-ideas.js?v=20261210"></script>
+<script src="../data/my-work.js?v=20261210"></script>
+<script src="../assets/site.js?v=20261210"></script>
+<script>
+{
+const {store, P, esc} = MJ;
+const PID = 'ch2-2-2', KEY = 'work:' + PID;
+const MI = '−';
+const $ = id => document.getElementById(id);
+const FIELDS = ['who','what','unit','usage','an','af','ar','bn','bf','br','recT','fn','fd','fe','fs','fstory','rw','rr','ru','ex1','ex2'];
+const saved = store.get(KEY, {});
+FIELDS.forEach(f => { if(saved[f] !== undefined) $(f).value = saved[f] });
+const save = () => { const o = {}; FIELDS.forEach(f => o[f] = $(f).value); store.set(KEY, o) };
+
+/* number helpers */
+const clean = v => Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : +v.toFixed(4);
+const n = v => String(clean(v)).replace('-', MI);
+const money = v => (v < 0 ? MI : '') + '$' + Math.abs(v).toFixed(2);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : null };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while(b){ [a, b] = [b, a % b] } return a || 1 };
+function parseAns(s){ s = String(s).replace(/[−–]/g, '-').replace(/[\s$,]/g, '').replace(/^[a-z]=/i, ''); if(!s) return null; if(s.includes('/')){ const [a, b] = s.split('/').map(Number); return b ? a / b : NaN } return Number(s) }
+const close = (v, t) => Math.abs(v - t) <= Math.max(0.011, Math.abs(t) * 0.002);
+const fb = (el, ok, msg) => { el.className = 'fb ' + (ok ? 'good' : 'bad'); el.innerHTML = msg };
+
+/* ---------- plans ---------- */
+function plans(){
+  const A = { name: $('an').value.trim() || 'Plan A', f: num('af'), r: num('ar') };
+  const B = { name: $('bn').value.trim() || 'Plan B', f: num('bf'), r: num('br') };
+  const ok = [A.f, A.r, B.f, B.r].every(v => v !== null);
+  return { A, B, ok, x: num('usage'), unit: $('unit').value.trim() || 'uses' };
+}
+/* break-even: fA + rA x = fB + rB x */
+function breakEven(A, B){
+  const dr = A.r - B.r, df = B.f - A.f;
+  if(Math.abs(dr) < 1e-12) return { kind: Math.abs(df) < 1e-12 ? 'same' : 'parallel' };
+  return { kind: 'cross', x: df / dr };
+}
+const cost = (p, x) => p.f + p.r * x;
+const lin = (p) => `${money(p.f)} + ${money(p.r)}x`;
+
+function cheaperText(S, x){
+  const a = cost(S.A, x), b = cost(S.B, x);
+  if(Math.abs(a - b) < 0.005) return 'both cost the same';
+  return a < b ? `${S.A.name} is cheaper` : `${S.B.name} is cheaper`;
+}
+
+function drawGraph(S, be){
+  const g = $('g'), W = 680, H = 468, L = 70, R = 24, T = 22, Bm = 52;
+  if(!S.ok){ g.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" class="lab">Fill in both plans to see the graph</text>`; return }
+  let xmax = 10;
+  if(be.kind === 'cross' && be.x > 0) xmax = Math.max(xmax, be.x * 2);
+  if(S.x !== null && S.x > 0) xmax = Math.max(xmax, S.x * 1.4);
+  const nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p };
+  const xs = nice(xmax / 6); xmax = Math.ceil(xmax / xs) * xs;
+  let ymax = Math.max(cost(S.A, xmax), cost(S.B, xmax), cost(S.A, 0), cost(S.B, 0), 1);
+  const ys = nice(ymax / 6); ymax = Math.ceil(ymax / ys) * ys;
+  const X = x => L + x / xmax * (W - L - R), Y = y => H - Bm - y / ymax * (H - T - Bm);
+  let s = '';
+  for(let x = 0; x <= xmax + 1e-9; x += xs) s += `<line class="${x ? 'gl' : 'ax'}" x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(ymax)}"/><text x="${X(x)}" y="${Y(0) + 20}" text-anchor="middle">${n(x)}</text>`;
+  for(let y = 0; y <= ymax + 1e-9; y += ys) s += `<line class="${y ? 'gl' : 'ax'}" x1="${X(0)}" y1="${Y(y)}" x2="${X(xmax)}" y2="${Y(y)}"/><text x="${X(0) - 8}" y="${Y(y) + 4}" text-anchor="end">$${n(y)}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 10}" text-anchor="middle">${esc(S.unit)} per month (x)</text>`;
+  s += `<text x="16" y="${(T + H - Bm) / 2}" text-anchor="middle" transform="rotate(-90 16 ${(T + H - Bm) / 2})">monthly cost</text>`;
+  s += `<defs><clipPath id="gc"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - Bm}"/></clipPath></defs><g clip-path="url(#gc)">`;
+  s += `<line class="la" x1="${X(0)}" y1="${Y(cost(S.A, 0))}" x2="${X(xmax)}" y2="${Y(cost(S.A, xmax))}"/>`;
+  s += `<line class="lb" x1="${X(0)}" y1="${Y(cost(S.B, 0))}" x2="${X(xmax)}" y2="${Y(cost(S.B, xmax))}"${be.kind === 'same' ? ' stroke-dasharray="10 8"' : ''}/>`;
+  if(S.x !== null && S.x >= 0) s += `<line class="use" x1="${X(S.x)}" y1="${Y(0)}" x2="${X(S.x)}" y2="${Y(ymax)}"/>`;
+  s += '</g>';
+  const lab = (p, cls, dy) => { const yy = Y(cost(p, xmax)); return `<text class="lab" x="${X(xmax) - 6}" y="${Math.max(T + 14, Math.min(H - Bm - 6, yy + dy))}" text-anchor="end" style="fill:var(--${cls})">${esc(p.name)}</text>` };
+  const up = cost(S.A, xmax) >= cost(S.B, xmax);
+  s += lab(S.A, 'a', up ? -12 : 22) + lab(S.B, 'b', up ? 22 : -12);
+  if(S.x !== null && S.x >= 0 && S.x <= xmax){
+    s += `<circle class="pa" cx="${X(S.x)}" cy="${Y(cost(S.A, S.x))}" r="6"/><circle class="pb" cx="${X(S.x)}" cy="${Y(cost(S.B, S.x))}" r="6"/>`;
+    s += `<text x="${X(S.x) + 8}" y="${T + 16}" style="fill:var(--m)">your person: ${n(S.x)}</text>`;
+  }
+  if(be.kind === 'cross' && be.x >= 0 && be.x <= xmax){
+    const bx = X(be.x), by = Y(cost(S.A, be.x)), right = be.x < xmax * 0.6;
+    s += `<circle class="ring pop" cx="${bx}" cy="${by}" r="10"/>`;
+    s += `<text class="lab" x="${bx + (right ? 16 : -16)}" y="${by + 26}" text-anchor="${right ? 'start' : 'end'}">break-even (${n(be.x)}, ${money(cost(S.A, be.x))})</text>`;
+  }
+  g.innerHTML = s;
+}
+
+let beOpen = false, slOpen = false, frOpen = false;
+function beSteps(S, be){
+  const {A, B} = S, dr = A.r - B.r, df = B.f - A.f;
+  const st = [[`${money(A.f)} + ${n(A.r)}x = ${money(B.f)} + ${n(B.r)}x`, 'Set the two monthly costs equal: where are they the same?']];
+  st.push([`${money(A.f)} + ${n(dr)}x = ${money(B.f)}`, `Subtract ${n(B.r)}x from both sides to gather the x terms on the left.`]);
+  st.push([`${n(dr)}x = ${n(df)}`, `Subtract ${money(A.f)} from both sides.`]);
+  if(be.kind === 'cross'){
+    st.push([`x = ${n(df)} / ${n(dr)} = ${n(be.x)}`, `Divide both sides by ${n(dr)}.${dr < 0 ? ' Dividing by a negative flips the sign.' : ''}`]);
+    st.push([`${A.name}: ${money(cost(A, be.x))} and ${B.name}: ${money(cost(B, be.x))}`, 'Check: at the break-even both plans cost the same.']);
+    if(be.x < 0) st.push(['A negative break-even', `You can't use something a negative number of times, so the lines never cross for real usage: one plan is cheaper at every x ≥ 0.`]);
+  } else st.push([be.kind === 'same' ? 'Every x works' : 'No x works', be.kind === 'same' ? 'The plans are identical: an identity, like in 2.2.' : 'The per-use costs match, so the lines are parallel and never cross: an inconsistent equation. The plan with the lower fixed fee is always cheaper.']);
+  return st;
+}
+function renderPlans(){
+  const S = plans(), be = S.ok ? breakEven(S.A, S.B) : null;
+  drawGraph(S, be || {});
+  $('eqs').innerHTML = S.ok
+    ? `<div class="planA"><b>${esc(S.A.name)}:</b> cost = ${lin(S.A)}</div><div class="planB" style="margin-top:6px"><b>${esc(S.B.name)}:</b> cost = ${lin(S.B)}</div><p class="hint" style="margin-top:8px">x is the number of ${esc(S.unit)} in a month. The fixed fee is where each line starts; the cost per use is how steeply it climbs.</p>`
+    : '<p class="hint">Fill in the fixed fee and cost per use for both plans in step 1.</p>';
+  $('beSteps').innerHTML = S.ok && beOpen ? beSteps(S, be).map(s => `<li class="seen">${esc(s[0])}<span class="why">${esc(s[1])}</span></li>`).join('') : '';
+  /* recommendation */
+  let rec = 'Fill in both plans above to see your recommendation.';
+  if(S.ok){
+    const lowF = S.A.f <= S.B.f ? S.A : S.B, hiF = lowF === S.A ? S.B : S.A;
+    if(be.kind === 'same') rec = `${S.A.name} and ${S.B.name} cost exactly the same at every usage, so pick on something other than price.`;
+    else if(be.kind === 'parallel') rec = `${lowF.name} is always cheaper, by ${money(Math.abs(S.A.f - S.B.f))} a month, no matter how many ${S.unit} you use.`;
+    else if(be.x <= 0){ const w = cost(S.A, 1) < cost(S.B, 1) ? S.A : S.B; rec = `${w.name} is cheaper at every usage, so it wins no matter how many ${S.unit} you use.` }
+    else { const first = cost(S.A, be.x / 2) < cost(S.B, be.x / 2) ? S.A : S.B, second = first === S.A ? S.B : S.A;
+      rec = `${first.name} is cheaper until you use more than ${n(be.x)} ${S.unit} a month; after that, ${second.name} is cheaper.`;
+      if(S.x !== null){ const a = cost(S.A, S.x), b = cost(S.B, S.x), w = a < b ? S.A : S.B; rec += Math.abs(a - b) < 0.005 ? ` At your ${n(S.x)} ${S.unit}, they cost the same.` : ` At your ${n(S.x)} ${S.unit}, go with ${w.name}: it saves ${money(Math.abs(a - b))} a month, about ${money(Math.abs(a - b) * 12)} a year.` } }
+  }
+  $('rec').textContent = rec;
+  $('atUse').innerHTML = S.ok && S.x !== null
+    ? `<div class="form"><span style="color:var(--a)">${esc(S.A.name)}</span><b>${money(S.A.f)} + ${money(S.A.r)} × ${n(S.x)} = ${money(cost(S.A, S.x))}</b><span style="color:var(--b)">${esc(S.B.name)}</span><b>${money(S.B.f)} + ${money(S.B.r)} × ${n(S.x)} = ${money(cost(S.B, S.x))}</b></div><p style="margin-top:8px"><b>${cheaperText(S, S.x)}</b> at ${n(S.x)} ${esc(S.unit)}.</p>`
+    : '<p class="hint">Add both plans and their usage in step 1.</p>';
+  return {S, be};
+}
+$('beF').addEventListener('submit', e => {
+  e.preventDefault();
+  const {S, be} = renderPlans(), v = parseAns($('beA').value), el = $('beFb');
+  if(!S.ok){ fb(el, false, 'Fill in both plans first.'); return }
+  if(be.kind !== 'cross'){ fb(el, false, be.kind === 'same' ? 'These plans are identical, so there is no single break-even. Press Show the steps.' : 'The per-use costs are equal, so the lines are parallel and never cross. Press Show the steps.'); return }
+  if(v === null || isNaN(v)){ fb(el, false, 'Type a number, like 40 or 37.5.'); return }
+  if(close(v, be.x)) fb(el, true, `Correct: x = ${n(be.x)}. Both plans cost ${money(cost(S.A, be.x))} there. Find the circle on the graph.`);
+  else fb(el, false, `Not yet. Plug your ${n(v)} into both plans: ${money(cost(S.A, v))} vs ${money(cost(S.B, v))}. At the break-even they match. Try again, or press Show the steps.`);
+});
+$('beShow').onclick = () => { beOpen = !beOpen; $('beShow').textContent = beOpen ? 'Hide the steps' : 'Show the steps'; renderPlans() };
+$('recUse').onclick = () => { $('recT').value = ($('who').value.trim() ? `Hi ${$('who').value.trim()}, ` : '') + $('rec').textContent + ' The graph shows where the two lines cross.'; save() };
+async function copy(text, btn, label){ try{ await navigator.clipboard.writeText(text); btn.textContent = 'Copied' }catch(e){ btn.textContent = 'Copy blocked: select the text instead' } setTimeout(() => btn.textContent = label, 1800) }
+$('recCopy').onclick = () => copy($('recT').value || $('rec').textContent, $('recCopy'), 'Copy message');
+$('demo').onclick = () => {
+  Object.entries({what: 'a gym', unit: 'visits', usage: 10, an: 'Pay-per-visit', af: 10, ar: 4, bn: 'Unlimited', bf: 40, br: 1.5}).forEach(([k, v]) => { $(k).value = v });
+  save(); renderAll();
+};
+
+/* ---------- fractions ---------- */
+const VUL = {'1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾', '1/5': '⅕', '2/5': '⅖', '3/5': '⅗', '4/5': '⅘'};
+function frac(){ const a = Math.max(1, Math.round(num('fn') || 1)), b = Math.max(1, Math.round(num('fd') || 1)), e = num('fe') ?? 0, t = num('fs') ?? 0; return {a, b, e, t, x: (t - e) * b / a} }
+function renderFrac(){
+  const F = frac(), q = `${F.a}/${F.b}`;
+  $('fq').textContent = VUL[q] || q; $('ft').textContent = n(F.e); $('fT').textContent = n(F.t);
+  $('fEq').textContent = `(${F.a}/${F.b})x + ${n(F.e)} = ${n(F.t)}`;
+  $('frSteps').innerHTML = frOpen ? [
+    [`${F.a}x + ${n(F.b * F.e)} = ${n(F.b * F.t)}`, `Clear the fraction: multiply every term by the denominator, ${F.b}.`],
+    [`${F.a}x = ${n(F.b * (F.t - F.e))}`, `Subtract ${n(F.b * F.e)} from both sides.`],
+    [`x = ${n(F.x)}`, F.a === 1 ? 'x is alone: that is the full bill.' : `Divide both sides by ${F.a}.`],
+    [`Check: (${F.a}/${F.b}) × ${n(F.x)} + ${n(F.e)} = ${n(F.a * F.x / F.b + F.e)}`, `It matches the $${n(F.t)} they paid.`]
+  ].map(s => `<li class="seen">${esc(s[0])}<span class="why">${esc(s[1])}</span></li>`).join('') : '';
+}
+$('frF').addEventListener('submit', e => {
+  e.preventDefault(); const F = frac(), v = parseAns($('frA').value), el = $('frFb');
+  if(v === null || isNaN(v)){ fb(el, false, 'Type a number, like 105.'); return }
+  if(close(v, F.x)) fb(el, true, `Correct: the full bill was $${n(F.x)}. (${F.a}/${F.b}) of it is $${n(F.a * F.x / F.b)}, plus $${n(F.e)} makes $${n(F.t)}.`);
+  else fb(el, false, `Not yet: (${F.a}/${F.b}) × ${n(v)} + ${n(F.e)} = ${n(F.a * v / F.b + F.e)}, not ${n(F.t)}. Clear the fraction first by multiplying every term by ${F.b}.`);
+});
+$('frShow').onclick = () => { frOpen = !frOpen; $('frShow').textContent = frOpen ? 'Hide the steps' : 'Show the steps'; renderFrac() };
+$('fReset').onclick = () => { $('fn').value = 1; $('fd').value = 3; $('fe').value = 12; $('fs').value = 47; $('frA').value = ''; $('frFb').textContent = ''; save(); renderFrac() };
+
+/* ---------- ramp ---------- */
+function ramp(){ const r = num('rr'), u = num('ru'); return {r, u, ok: r > 0 && u > 0, m: r / u} }
+function fracStr(r, u){
+  if(Number.isInteger(r) && Number.isInteger(u)){ const g = gcd(r, u); return u / g === 1 ? `${r / g}` : `${r / g}/${u / g}` }
+  return n(r / u);
+}
+function renderRamp(){
+  const R = ramp(), svg = $('rp'), W = 680, H = 340;
+  if(!R.ok){ svg.innerHTML = `<text class="lab" x="${W/2}" y="${H/2}" text-anchor="middle">Type the rise and run</text>`; $('rampOut').innerHTML = ''; return }
+  const rail = 36, x0 = 70, base = H - 46;
+  const sc = Math.min((W - x0 - 40) / R.u, (base - 30) / (Math.max(R.r, R.u / 12) + rail));
+  const X = x => x0 + x * sc, Y = y => base - y * sc;
+  const pass = R.r * 12 <= R.u + 1e-9;
+  let s = `<line class="ground" x1="20" y1="${base}" x2="${W - 20}" y2="${base}"/>`;
+  s += `<line class="maxl" x1="${X(0)}" y1="${Y(0)}" x2="${X(R.u)}" y2="${Y(R.u / 12)}"/>`;
+  s += `<path class="rampbody" d="M${X(0)} ${Y(0)} L${X(R.u)} ${Y(R.r)} L${X(R.u)} ${Y(0)} Z"/>`;
+  s += `<line class="rail" x1="${X(0)}" y1="${Y(rail)}" x2="${X(R.u)}" y2="${Y(R.r + rail)}"/>`;
+  /* perpendicular through the bottom: direction (-r, u) */
+  const len = 70, d = Math.hypot(R.r, R.u), px = -R.r / d * len, py = R.u / d * len;
+  s += `<line class="perp" x1="${X(0)}" y1="${Y(0)}" x2="${X(0) + px}" y2="${Y(0) - py}"/>`;
+  const k = 12, ux = R.u / d, uy = R.r / d, vx = -uy, vy = ux;
+  s += `<path d="M${X(0) + ux * k} ${Y(0) - uy * k} L${X(0) + (ux + vx) * k} ${Y(0) - (uy + vy) * k} L${X(0) + vx * k} ${Y(0) - vy * k}" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`;
+  s += `<text x="${X(R.u / 2)}" y="${base + 22}" text-anchor="middle">run ${n(R.u)} in</text>`;
+  s += `<text x="${X(R.u) + 8}" y="${Y(R.r / 2) + 4}">rise ${n(R.r)} in</text>`;
+  s += `<text class="lab" x="${W - 24}" y="26" text-anchor="end" style="fill:var(--${pass ? 'ok' : 'a'})">${pass ? 'Passes 1:12' : 'Too steep for 1:12'}</text>`;
+  svg.innerHTML = s;
+  if(!slOpen){ $('rampOut').innerHTML = `<p class="hint">Work out the slope, decide if it passes, and write the line three ways on paper (put the bottom of the ramp at (0, 0) and measure in inches). Then press Show the answers to compare.</p>`; return }
+  const mS = fracStr(R.r, R.u), perpS = Number.isInteger(R.r) && Number.isInteger(R.u) ? `${MI}${fracStr(R.u, R.r)}` : n(-R.u / R.r);
+  let A = R.r, B = -R.u; if(Number.isInteger(A) && Number.isInteger(B)){ const g = gcd(A, B); A /= g; B /= g }
+  const ratio = R.u / R.r;
+  const cx = c => c.includes('/') ? `(${c})x` : (c === '1' ? 'x' : c + 'x');
+  const coef = (c, v) => c === 1 ? v : c === -1 ? MI + v : n(c) + v;
+  $('rampOut').innerHTML = `<hr><h3>The answers</h3>
+<div class="form"><span>Slope</span><b>m = ${n(R.r)}/${n(R.u)} = ${mS} ≈ ${(R.m).toFixed(4)}</b>
+<span>Ratio</span><b>1 : ${n(+ratio.toFixed(2))} ${pass ? '(at least 1 : 12, so it passes)' : '(steeper than 1 : 12, so it fails)'}</b>
+<span>Point-slope</span><b>y ${MI} ${n(R.r)} = ${mS.includes('/') ? '(' + mS + ')' : mS}(x ${MI} ${n(R.u)})</b>
+<span>Slope-intercept</span><b>y = ${cx(mS)}</b>
+<span>Standard</span><b>${coef(A, 'x')} ${MI} ${coef(-B, 'y')} = 0</b>
+<span>Handrail (parallel)</span><b>y = ${cx(mS)} + 36</b>
+<span>Perpendicular</span><b>y = ${perpS.startsWith(MI) && perpS.includes('/') ? MI + '(' + perpS.slice(1) + ')x' : perpS + 'x'}</b></div>
+<p class="hint">Point-slope uses the top of the ramp, (${n(R.u)}, ${n(R.r)}). The bottom is at (0, 0), so the y-intercept is 0. ${pass ? '' : `To pass, a ${n(R.r)} in rise needs a run of at least ${n(R.r * 12)} in.`}</p>`;
+}
+$('slF').addEventListener('submit', e => {
+  e.preventDefault(); const R = ramp(), v = parseAns($('slA').value), el = $('slFb');
+  if(!R.ok){ fb(el, false, 'Type the rise and run first.'); return }
+  if(v === null || isNaN(v)){ fb(el, false, 'Type a fraction like 1/14 or a decimal like 0.0714.'); return }
+  const pass = R.r * 12 <= R.u + 1e-9;
+  if(Math.abs(v - R.m) <= Math.max(0.0006, R.m * 0.01)) fb(el, true, `Correct: m = ${fracStr(R.r, R.u)}. Compare with 1/12 ≈ 0.0833: ${pass ? 'yours is gentler, so the ramp passes.' : 'yours is steeper, so the ramp fails.'}`);
+  else if(Math.abs(v - R.u / R.r) < 0.01 * R.u / R.r) fb(el, false, 'That is run over rise. Slope is rise over run: the small number goes on top.');
+  else fb(el, false, `Not yet. Slope = rise / run = ${n(R.r)} / ${n(R.u)}.`);
+});
+$('slShow').onclick = () => { slOpen = !slOpen; $('slShow').textContent = slOpen ? 'Hide the answers' : 'Show the answers'; renderRamp() };
+
+/* ---------- mastery (same ticks as the Projects page) ---------- */
+const proj = P.find(p => p.id === PID);
+function renderMastery(){
+  const t = store.get('tick:' + PID, []);
+  $('mlist').innerHTML = proj.mastery.map((m, i) => `<li><label><input type="checkbox" data-p="${PID}" data-i="${i}"${t[i] ? ' checked' : ''}><span>${m}</span></label></li>`).join('');
+  $('mbar').style.width = (100 * proj.mastery.filter((_, i) => t[i]).length / proj.mastery.length) + '%';
+}
+document.addEventListener('change', e => { if(e.target.closest('input[data-p]')) setTimeout(() => { $('mbar').style.width = (100 * proj.mastery.filter((_, i) => store.get('tick:' + PID, [])[i]).length / proj.mastery.length) + '%'; renderOut() }, 0) });
+
+/* ---------- results summary ---------- */
+function renderOut(){
+  const S = plans(), be = S.ok ? breakEven(S.A, S.B) : null, F = frac(), R = ramp(), t = store.get('tick:' + PID, []);
+  const L = ['2.2 project: Which plan actually saves money?', ''];
+  L.push(`Helping: ${$('who').value || '?'}, choosing ${$('what').value || '?'}. Usage: ${S.x ?? '?'} ${S.unit}/month.`);
+  if(S.ok){
+    L.push(`${S.A.name}: cost = ${S.A.f} + ${S.A.r}x`, `${S.B.name}: cost = ${S.B.f} + ${S.B.r}x`);
+    L.push(`My break-even answer: ${$('beA').value || '(not entered)'}${be.kind === 'cross' ? ` (checker: ${n(be.x)})` : ''}`);
+  }
+  L.push(`Message to them: ${$('recT').value || '(not written yet)'}`, '');
+  L.push(`Fraction equation: (${F.a}/${F.b})x + ${n(F.e)} = ${n(F.t)}. My answer: ${$('frA').value || '(not entered)'}`);
+  if($('fstory').value) L.push(`Story: ${$('fstory').value}`);
+  L.push('');
+  L.push(`Ramp at ${$('rw').value || '?'}: rise ${R.r ?? '?'} in, run ${R.u ?? '?'} in. My slope: ${$('slA').value || '(not entered)'}`);
+  L.push('', `Explain 1: ${$('ex1').value || '(not written yet)'}`, `Explain 2: ${$('ex2').value || '(not written yet)'}`, '');
+  L.push(`Mastery ticked: ${proj.mastery.filter((_, i) => t[i]).length} / ${proj.mastery.length}`);
+  $('out').textContent = L.join('\n');
+}
+$('outCopy').onclick = () => copy($('out').textContent, $('outCopy'), 'Copy my results');
+let armed = false;
+$('clearAll').onclick = () => {
+  if(!armed){ armed = true; $('clearAll').textContent = 'Press again to clear'; setTimeout(() => { armed = false; $('clearAll').textContent = 'Clear everything' }, 3000); return }
+  FIELDS.forEach(f => $(f).value = ''); $('fn').value = 1; $('fd').value = 3; $('fe').value = 12; $('fs').value = 47; $('rr').value = 6; $('ru').value = 84;
+  store.set(KEY, {}); armed = false; $('clearAll').textContent = 'Clear everything'; renderAll();
+};
+
+function renderAll(){ renderPlans(); renderFrac(); renderRamp(); renderOut() }
+document.addEventListener('input', e => { if(FIELDS.includes(e.target.id)) save(); renderAll() });
+renderMastery(); renderAll();
+}
+</script>
+</body>
+</html>

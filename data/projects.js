@@ -5,7 +5,7 @@
    question, shown first), who (the real person or group it
    helps), deliverable (what you hand them), time, materials, skills,
    parts: [{h, steps: [...]}], formula (optional), explain, mastery: [...], stretch (optional),
-   submit (capstone), rubric (capstone). */
+   submit (capstone), rubric (capstone), workbench (optional: path to an interactive project page). */
 window.PROJECTS = [
 {
   id: "ch2-2-1", chapter: 2, section: "2.1",
@@ -44,7 +44,7 @@ window.PROJECTS = [
   stretch: "Use real latitude and longitude for 3 places (rounded to 2 decimals) as coordinates. Why does the distance formula give an answer in degrees, and why is it only roughly right?"
 },
 {
-  id: "ch2-2-2", chapter: 2, section: "2.2",
+  id: "ch2-2-2", chapter: 2, section: "2.2", workbench: "ch2/2-2-project.html",
   title: "Which plan actually saves money?",
   problem: "A friend is stuck choosing between two plans: one has a low monthly fee but charges for every use, the other costs more up front but has no extra charges. The salesperson says either one is \"a great deal.\" Which plan is actually cheaper for how your friend really lives, and at what point does the other one win? Each plan is a straight line, and the answer is where the two lines cross.",
   who: "A friend or family member deciding between two phone plans, gyms, streaming bundles, or ride options.",
