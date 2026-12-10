@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.3 project: Plan a group outing that adds up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: clear, hands-on, a little playful
+   IDEA a balance scale and a sheet of graph paper: equations stay level, lines are drawn through points
+   PICTURE a live balance that holds both sides of an equation as you step through the solution
+   COLOUR white paper / night board, cyan grid, ink navy, red pencil, blue and green guide lines, amber steps
+   TYPE Outfit for headings, Atkinson Hyperlegible for text and numbers
+   LAYOUT laptop: picture left, worked math right; phone: title, picture, math stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1822);--panel:light-dark(#f2f8fb,#152331);--ink:light-dark(#14213d,#e8f1f7);--mut:light-dark(#4a5a75,#9fb4c6);--grid:light-dark(#cfe8f2,#1f3647);--grid2:light-dark(#9fd0e3,#2c4c63);--ax:light-dark(#14213d,#cfe0ec);--a:light-dark(#d62839,#ff5a67);--b:light-dark(#1d4ed8,#6c9bff);--m:light-dark(#d98a00,#ffc23d);--ok:light-dark(#127a3e,#4fd28a);--band:light-dark(#14213d,#09121a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--b)}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#eef5fa;padding-bottom:20px}
+.top p{color:#c7d7e4}
+.top a{color:#9cc2ff}
+.src{font-size:14px;color:#a9bccc;margin-bottom:6px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;width:100%;max-width:620px;aspect-ratio:1/1;margin-inline:auto;background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--grid2)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#p1{touch-action:none;cursor:grab}
+#p4{cursor:crosshair}
+svg text{font:600 13px "Atkinson Hyperlegible",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{font:700 15px Outfit,sans-serif;fill:var(--ink)}
+svg .q{font:800 30px Outfit,sans-serif;fill:var(--grid2);stroke:none}
+.gl{stroke:var(--grid);stroke-width:1}
+.gl5{stroke:var(--grid2);stroke-width:1}
+.ax{stroke:var(--ax);stroke-width:2}
+.pa{fill:var(--a)}.pb{fill:var(--b)}.pm{fill:var(--m)}
+.leg{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.hyp{stroke:var(--ink);stroke-width:3;fill:none}
+.curve{stroke:var(--a);stroke-width:3;fill:none}
+.ring{fill:var(--bg);stroke:var(--m);stroke-width:3}
+.dot{fill:var(--b)}
+.panel{background:var(--panel);border-radius:14px;padding:20px 22px}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+.chip{display:inline-block;font:700 15px Outfit,sans-serif;padding:2px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.ca{background:var(--a)}.cb{background:var(--b)}.cm{background:var(--m);color:#1a1200}
+.math{font-variant-numeric:tabular-nums;line-height:1.9}
+.math b{white-space:nowrap}
+.big{font:800 clamp(26px,3vw,34px) Outfit,sans-serif;white-space:nowrap}
+.hint{font-size:14.5px;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--grid2);margin:14px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:700 15px Outfit,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--grid2);text-align:right;white-space:nowrap}
+th{font:700 14px Outfit,sans-serif;color:var(--mut)}
+tr.done td{background:color-mix(in srgb,var(--a) 10%,transparent)}
+label{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
+input[type=range]{width:100%;height:44px;accent-color:var(--a)}
+.fb{min-height:3.2em;font-weight:700}
+.good{color:var(--ok)}.bad{color:var(--a)}
+.score{font:800 22px Outfit,sans-serif}
+details{background:var(--panel);border-radius:12px;padding:4px 18px;margin-bottom:12px}
+summary{cursor:pointer;font:700 17px Outfit,sans-serif;padding:12px 0;min-height:44px}
+details ol{padding-left:1.3em;margin-top:0}
+details li{margin-bottom:6px}
+.ex{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--panel)}
+.alt .panel{background:var(--bg)}
+.alt details{background:var(--bg)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:10px}
+.key div{background:var(--panel);border-radius:12px;padding:14px 16px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.4);opacity:0}}}
+@media(max-width:600px){th,td{padding:6px 5px;font-size:14px}.panel{padding:16px}}
+.site{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font:700 15px Outfit,sans-serif;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #2c4c63}
+.site a{color:#eef5fa;text-decoration:none;padding:6px 0}
+.site a:hover{text-decoration:underline}
+.site a[aria-current]{color:#ffc23d}
+.site .home{margin-right:auto;display:flex;align-items:center;gap:8px}
+.site .home svg{width:22px;height:22px}
+.fig.wide{aspect-ratio:4/3;max-width:640px}
+#p2{touch-action:none;cursor:grab}
+.beam{transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-origin:300px 150px;transform-box:view-box}
+@media(prefers-reduced-motion:reduce){.beam{transition:none}}
+.post{fill:var(--grid2)}
+.bar{fill:var(--ink)}
+.str{stroke:var(--mut);stroke-width:2}
+.pan{fill:var(--panel);stroke:var(--ink);stroke-width:3}
+svg .ptxt{font:800 30px Outfit,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:5px}
+svg .op{font:800 26px Outfit,sans-serif;fill:var(--m);stroke:var(--bg);stroke-width:5px}
+svg .eqbig{font:800 34px Outfit,sans-serif;fill:var(--ink)}
+.steps{list-style:none;padding:0;margin:8px 0 0}
+.steps li{padding:6px 10px;border-radius:8px;display:none}
+.steps li.seen{display:block}
+.steps li.cur{background:color-mix(in srgb,var(--m) 22%,transparent)}
+.steps .why{display:block;font-size:14.5px;color:var(--mut)}
+.inrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.inrow label{display:block;margin:0;font-size:14px}
+input[type=number],input[type=text]{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px;border:2px solid var(--grid2);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.l1{stroke:var(--a);stroke-width:3;fill:none}
+.lp{stroke:var(--b);stroke-width:3;fill:none;stroke-dasharray:10 7}
+.lq{stroke:var(--ok);stroke-width:3;fill:none;stroke-dasharray:3 6;stroke-linecap:round}
+.pq{fill:var(--ok)}
+.kind{display:inline-block;font:700 15px Outfit,sans-serif;padding:3px 12px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;margin:8px 0;justify-content:flex-start;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--b)}
+.form{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.form b{white-space:normal}
+.pop{transform-box:fill-box;transform-origin:center}
+.pgraph{aspect-ratio:16/11;max-width:680px}
+.rampfig{aspect-ratio:2/1;max-width:680px}
+.la{stroke:var(--a);stroke-width:3.5;fill:none}
+.lb{stroke:var(--b);stroke-width:3.5;fill:none}
+.use{stroke:var(--m);stroke-width:2.5;stroke-dasharray:7 6}
+.zone{font:700 14px Outfit,sans-serif;stroke:none}
+.ground{stroke:var(--ink);stroke-width:3}
+.rampbody{fill:color-mix(in srgb,var(--b) 18%,transparent);stroke:var(--b);stroke-width:3}
+.maxl{stroke:var(--ok);stroke-width:2.5;stroke-dasharray:8 6}
+.rail{stroke:var(--mut);stroke-width:3;stroke-dasharray:2 6;stroke-linecap:round}
+.perp{stroke:var(--a);stroke-width:3}
+.step{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:99px;background:var(--m);color:#1a1200;font:800 18px Outfit,sans-serif;margin-right:8px;vertical-align:middle}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+.g2 label,.g3 label{display:block;margin:0;font-size:14px}
+@media(max-width:520px){.g3{grid-template-columns:minmax(0,1fr)}}
+.planA{border-left:6px solid var(--a);padding-left:12px}
+.planB{border-left:6px solid var(--b);padding-left:12px}
+textarea{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px;border:2px solid var(--grid2);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:96px;resize:vertical}
+.rec{font:700 19px Outfit,sans-serif;line-height:1.35;background:color-mix(in srgb,var(--m) 18%,transparent);border-radius:12px;padding:14px 16px;margin:10px 0}
+.check{list-style:none;padding:0}
+.check label{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:0;padding:8px 0;cursor:pointer;justify-content:flex-start}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.check input:checked+span{color:var(--mut);text-decoration:line-through}
+.pbar{height:10px;border-radius:99px;background:var(--grid);overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+pre.out{white-space:pre-wrap;font:14.5px/1.5 "Atkinson Hyperlegible",sans-serif;background:var(--bg);border-radius:10px;padding:12px 14px;max-height:320px;overflow:auto}
+.scen{background:color-mix(in srgb,var(--m) 16%,transparent);border-radius:14px;padding:18px 20px;margin-top:18px;color:#eef5fa;border:1px solid #6b5a2a}
+.scen h3{color:#ffc23d}
+.scen ul{margin:6px 0 10px;padding-left:1.2em}
+.scen li{margin-bottom:4px}
+.scen button{background:#ffc23d;color:#1a1200;border-color:#ffc23d}
+.chart{aspect-ratio:16/10;max-width:680px}
+.tlfig{aspect-ratio:680/250;max-width:680px}
+.stack{aspect-ratio:680/170;max-width:680px}
+.penfig{aspect-ratio:4/3;max-width:560px}
+.q{margin-top:14px}
+.q>p{margin-bottom:4px;font-weight:700}
+input[type=time]{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px;border:2px solid var(--grid2);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+svg .barv{font:700 12px Outfit,sans-serif;fill:var(--ink);stroke:none}
+</style>
+</head>
+<body data-base="../" data-here="ch2">
+<header class="band top">
+<div class="wrap">
+<nav class="site" id="site"></nav>
+<p class="src">Section 2.3 project · goes with <a href="2-3.html">the 2.3 explainer</a></p>
+<h1>Plan a group outing that adds up</h1>
+<p><b>The problem.</b> A group wants to rent a cabin for a weekend and split the cost. Some people might drop out, two cars are leaving from different places, and nobody wants to be the one who shows up an hour early or gets stuck with a bigger share of the dinner bill. How many people need to come to keep everyone under budget, when should each car leave, and who owes what? Turning the plan into equations gives clear answers instead of guesses.</p>
+<p><b>Who it helps:</b> a group of friends, coworkers or family splitting a trip, a dinner or a party. <b>What you hand them:</b> a one-page plan with the cost per person, departure times and the dinner split, with the math underneath.</p>
+<div class="scen">
+<h3>The scenario: Jordan's 30th birthday weekend at a lake cabin</h3>
+<ul>
+<li><b>The cabin</b> costs $640 for the weekend plus an $80 cleaning fee. Food and kayak rental come to <b>$35 per person</b>. The group agreed nobody pays more than <b>$95</b>. So far 9 people have said yes.</li>
+<li><b>Sam</b> drives from the city: <b>186 miles</b> at an average of <b>62 mph</b>, with one <b>20-minute</b> stop for gas and snacks. <b>Priya</b> drives from her college town: <b>99 miles</b> at <b>55 mph</b>, no stops. Everyone should arrive at <b>4:00 PM</b>. Priya's last class ends late, so she can't leave before <b>2:30 PM</b>. The highway limit is <b>65 mph</b>.</li>
+<li><b>Saturday dinner</b> for 12 came to <b>$162.24</b>, including 8% tax and a 20% tip on the pre-tax food price.</li>
+<li><b>Ana's dog Biscuit</b> needs a pen. Ana brings <b>60 feet</b> of portable fence and wants the pen <b>6 feet longer than it is wide</b>.</li>
+</ul>
+<button id="demo" type="button">Fill in the scenario numbers</button> <span style="font-size:14.5px;color:#c7d7e4">Planning a real outing? Swap in your own numbers after.</span>
+</div>
+<nav class="nav" aria-label="Steps">
+<a href="#s1">1. Split the cost</a><a href="#s2">2. Leave on time</a><a href="#s3">3. Undo the receipt</a><a href="#s4">4. Biscuit's pen</a><a href="#s5">5. Your own problem</a><a href="#s6">6. The plan, explain and finish</a>
+</nav>
+</div>
+</header>
+
+<section class="band" id="s1">
+<div class="wrap hero">
+<div>
+<h2><span class="step">1</span>Split the cost (25 min)</h2>
+<p>The cabin costs the same no matter who comes. Food is per person. So the more people come, the smaller each share. Each bar is what one person pays for that group size.</p>
+<div class="fig chart"><svg id="c1" viewBox="0 0 680 425" role="img" aria-label="Cost per person for each group size, with the budget line"></svg></div>
+<p class="hint" style="text-align:center;margin-top:8px">The red bar is how many have said yes so far. Once you answer a), the group sizes that fit the budget (amber line) turn green.</p>
+</div>
+<div class="panel math">
+<div class="g2">
+<label for="fx">Cabin + cleaning, fixed ($)<input id="fx" type="number" min="0" step="any"></label>
+<label for="pp">Food + kayaks, per person ($)<input id="pp" type="number" min="0" step="any"></label>
+<label for="cap">Most anyone pays ($)<input id="cap" type="number" min="0" step="any"></label>
+<label for="yes">Said yes so far<input id="yes" type="number" min="1" step="1"></label>
+</div>
+<div id="c1eq" style="margin-top:12px"></div>
+<div class="q"><p>a) How many people must come so each pays no more than the budget?</p>
+<form id="q1F" class="btns" autocomplete="off"><input id="q1A" type="text" aria-label="Number of people" placeholder="n = ?" style="flex:1 1 8em"><button type="submit">Check</button><button type="button" data-show="q1">Show the steps</button></form>
+<div id="q1Fb" class="fb" aria-live="polite"></div><ol class="steps" id="q1S"></ol></div>
+<div class="q"><p id="q2P">b) If only the people who said yes come, what does each pay?</p>
+<form id="q2F" class="btns" autocomplete="off"><input id="q2A" type="text" aria-label="Cost per person" placeholder="$ ?" style="flex:1 1 8em"><button type="submit">Check</button><button type="button" data-show="q2">Show the steps</button></form>
+<div id="q2Fb" class="fb" aria-live="polite"></div><ol class="steps" id="q2S"></ol></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="s2">
+<div class="wrap hero">
+<div>
+<h2><span class="step">2</span>Leave on time (25 min)</h2>
+<p>d = rt, solved for t, gives each car's driving time: t = d / r. Add any stops, then count back from the arrival time.</p>
+<div class="fig tlfig"><svg id="tl" viewBox="0 0 680 250" role="img" aria-label="Timeline of both drives ending at the arrival time"></svg></div>
+<p class="hint" style="text-align:center;margin-top:8px">Solid is driving, striped is a stop. Both bars end at the arrival time.</p>
+</div>
+<div class="panel math">
+<div class="g2">
+<label for="arr">Everyone arrives at<input id="arr" type="time"></label>
+<label for="lim">Speed limit (mph)<input id="lim" type="number" min="1" step="any"></label>
+</div>
+<hr>
+<div class="planA"><div class="g2">
+<label for="an">Driver 1<input id="an" type="text" maxlength="20"></label>
+<label for="ad">Distance (mi)<input id="ad" type="number" min="0" step="any"></label>
+<label for="ar">Average speed (mph)<input id="ar" type="number" min="1" step="any"></label>
+<label for="as">Stops (min)<input id="as" type="number" min="0" step="1"></label>
+</div></div>
+<hr>
+<div class="planB"><div class="g2">
+<label for="bn">Driver 2<input id="bn" type="text" maxlength="20"></label>
+<label for="bd">Distance (mi)<input id="bd" type="number" min="0" step="any"></label>
+<label for="br">Average speed (mph)<input id="br" type="number" min="1" step="any"></label>
+<label for="bs">Stops (min)<input id="bs" type="number" min="0" step="1"></label>
+</div></div>
+<div class="q"><p id="q3P">a) When must each driver leave?</p>
+<form id="q3F" class="btns" autocomplete="off"><input id="q3A" type="text" aria-label="Driver 1 leaves at" placeholder="Driver 1, like 1:15 PM" style="flex:1 1 9em"><input id="q3B" type="text" aria-label="Driver 2 leaves at" placeholder="Driver 2" style="flex:1 1 9em"><button type="submit">Check</button><button type="button" data-show="q3">Show the steps</button></form>
+<div id="q3Fb" class="fb" aria-live="polite"></div><ol class="steps" id="q3S"></ol></div>
+<div class="q"><p id="q4P">b) Driver 2 can't leave before this time. What average speed would they need to still arrive on time?</p>
+<label for="late" style="margin-top:0;display:block;font-size:14px">Earliest Driver 2 can leave<input id="late" type="time"></label>
+<form id="q4F" class="btns" autocomplete="off"><input id="q4A" type="text" aria-label="Speed needed" placeholder="r = ? mph" style="flex:1 1 8em"><button type="submit">Check</button><button type="button" data-show="q4">Show the steps</button></form>
+<div id="q4Fb" class="fb" aria-live="polite"></div><ol class="steps" id="q4S"></ol></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="s3">
+<div class="wrap hero">
+<div>
+<h2><span class="step">3</span>Undo the receipt (20 min)</h2>
+<p>The receipt shows only the final total. To split fairly, or to check the restaurant's math, you need the food price before tax and tip. The tip is on the pre-tax price, so both are percents of the same p.</p>
+<div class="fig stack"><svg id="st" viewBox="0 0 680 170" role="img" aria-label="The total split into food, tax and tip"></svg></div>
+</div>
+<div class="panel math">
+<div class="g2">
+<label for="tot">Receipt total ($)<input id="tot" type="number" min="0" step="any"></label>
+<label for="ppl">People splitting it<input id="ppl" type="number" min="1" step="1"></label>
+<label for="tax">Tax (%)<input id="tax" type="number" min="0" step="any"></label>
+<label for="tip">Tip on the pre-tax price (%)<input id="tip" type="number" min="0" step="any"></label>
+</div>
+<div id="rcEq" class="big" style="white-space:normal;font-size:24px;margin-top:12px"></div>
+<div class="q"><p>a) What was the food price before tax and tip?</p>
+<form id="q5F" class="btns" autocomplete="off"><input id="q5A" type="text" aria-label="Pre-tax price" placeholder="p = ?" style="flex:1 1 8em"><button type="submit">Check</button><button type="button" data-show="q5">Show the steps</button></form>
+<div id="q5Fb" class="fb" aria-live="polite"></div><ol class="steps" id="q5S"></ol></div>
+<div class="q"><p>b) Split evenly, what does each person owe?</p>
+<form id="q6F" class="btns" autocomplete="off"><input id="q6A" type="text" aria-label="Each person owes" placeholder="$ ?" style="flex:1 1 8em"><button type="submit">Check</button></form>
+<div id="q6Fb" class="fb" aria-live="polite"></div></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="s4">
+<div class="wrap hero">
+<div>
+<h2><span class="step">4</span>Biscuit's pen (15 min)</h2>
+<p>The fence goes all the way around, so its length is the perimeter: P = 2L + 2W. The story tells you how L and W are related.</p>
+<div class="fig penfig"><svg id="pen" viewBox="0 0 560 420" role="img" aria-label="The dog pen drawn to scale"></svg></div>
+</div>
+<div class="panel math">
+<div class="g2">
+<label for="fen">Fence (ft)<input id="fen" type="number" min="0" step="any"></label>
+<label for="ext">Length is this much more than width (ft)<input id="ext" type="number" step="any"></label>
+</div>
+<div class="q"><p>How wide should the pen be?</p>
+<form id="q7F" class="btns" autocomplete="off"><input id="q7A" type="text" aria-label="Width" placeholder="w = ? ft" style="flex:1 1 8em"><button type="submit">Check</button><button type="button" data-show="q7">Show the steps</button></form>
+<div id="q7Fb" class="fb" aria-live="polite"></div><ol class="steps" id="q7S"></ol></div>
+<p class="hint" style="margin-top:12px">Then work out the length and the area (A = LW) on paper. The steps show them too.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="s5">
+<div class="wrap two">
+<div>
+<h2><span class="step">5</span>Your own word problem (20 min)</h2>
+<p>Here's one from the same weekend to warm up. Then write your own: from this trip, or something that really happened to you.</p>
+<div class="panel">
+<p style="font-weight:700">Large pizzas cost $14 each, and delivery is a flat $6. The group has $90 for Friday's pizza. How many pizzas can they order?</p>
+<form id="q8F" class="btns" autocomplete="off"><input id="q8A" type="text" aria-label="Number of pizzas" placeholder="p = ?" style="flex:1 1 8em"><button type="submit">Check</button><button type="button" data-show="q8">Show the steps</button></form>
+<div id="q8Fb" class="fb" aria-live="polite"></div><ol class="steps" id="q8S"></ol>
+</div>
+</div>
+<div class="panel">
+<h3>Now yours</h3>
+<label for="own">The problem, in words</label><textarea id="own" placeholder="e.g. Sam's car gets 31 miles per gallon and gas is $3.40. Four riders split the gas for the round trip and each paid $10.20. How long is the round trip?"></textarea>
+<label for="ownv">Let x = ... (with units)</label><input id="ownv" type="text" maxlength="80">
+<label for="owne">The equation</label><input id="owne" type="text" maxlength="80">
+<label for="owna">Answer and check against the story</label><textarea id="owna" style="min-height:70px"></textarea>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="s6">
+<div class="wrap two">
+<div>
+<h2><span class="step">6</span>The plan, explain and finish</h2>
+<p>This is what you hand the group, built from your numbers above. Rewrite it in your own words, then send it.</p>
+<div class="rec" id="plan" style="white-space:pre-line">Fill in the steps above to build the plan.</div>
+<label for="planT">Your message to the group</label>
+<textarea id="planT" placeholder="Write it in your own words" style="min-height:140px"></textarea>
+<div class="btns"><button id="planUse" type="button">Start from the plan above</button><button id="planCopy" type="button">Copy message</button></div>
+<label for="ex1">Every model makes assumptions. Name 2 assumptions in the drive-time model (steady speed? no traffic?) and tell the group how each could make someone late.</label>
+<textarea id="ex1"></textarea>
+<label for="ex2">Why does the cost per person keep dropping as more people come, but never get down to the per-person cost? Explain without equations.</label>
+<textarea id="ex2"></textarea>
+</div>
+<div>
+<div class="panel">
+<h3>Proof of mastery</h3>
+<div class="pbar" aria-hidden="true"><i id="mbar"></i></div>
+<ul class="check" id="mlist"></ul>
+<p class="hint">These ticks are the same ones on the <a href="../projects/index.html#ch2-2-3">Projects page</a>.</p>
+</div>
+<div class="panel" style="margin-top:16px">
+<h3>Send your work to Claude</h3>
+<p>When you're done, press <b>Copy my results</b> and paste it into the project chat with a photo of your paper work. Claude will check it and add it to <a href="../projects/index.html#workBox">My finished work</a>.</p>
+<div class="btns"><button id="outCopy" class="on" type="button">Copy my results</button><button id="clearAll" type="button">Clear everything</button></div>
+<pre class="out" id="out"></pre>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap"><p class="hint">Do the math by hand first, then check here. Stuck? Review <a href="2-3.html#translate">words into an equation</a>, <a href="2-3.html#rate">distance = rate × time</a> or <a href="2-3.html#solvefor">solving a formula for one letter</a>.</p></div>
+</footer>
+
+<script src="../data/journey.js?v=20261210d"></script>
+<script src="../data/projects.js?v=20261210d"></script>
+<script src="../data/my-ideas.js?v=20261210d"></script>
+<script src="../data/my-work.js?v=20261210d"></script>
+<script src="../assets/site.js?v=20261210d"></script>
+<script>
+{
+const {store, P, esc} = MJ;
+const PID = 'ch2-2-3', KEY = 'work:' + PID;
+const MI = '−';
+const $ = id => document.getElementById(id);
+const SCEN = {fx: 720, pp: 35, cap: 95, yes: 9, arr: '16:00', lim: 65, an: 'Sam', ad: 186, ar: 62, as: 20, bn: 'Priya', bd: 99, br: 55, bs: 0, late: '14:30', tot: 162.24, ppl: 12, tax: 8, tip: 20, fen: 60, ext: 6};
+const FIELDS = Object.keys(SCEN).concat(['q1A','q2A','q3A','q3B','q4A','q5A','q6A','q7A','q8A','own','ownv','owne','owna','planT','ex1','ex2']);
+const saved = store.get(KEY, null);
+const fill = o => Object.entries(o).forEach(([k, v]) => { $(k).value = v });
+if(saved) FIELDS.forEach(f => { if(saved[f] !== undefined) $(f).value = saved[f] }); else fill(SCEN);
+const save = () => { const o = {}; FIELDS.forEach(f => o[f] = $(f).value); store.set(KEY, o) };
+
+const clean = v => Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : +v.toFixed(4);
+const n = v => String(clean(v)).replace('-', MI);
+const money = v => (v < 0 ? MI : '') + '$' + Math.abs(v).toFixed(2);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : null };
+function parseAns(s){ s = String(s).replace(/[−–]/g, '-').replace(/[\s$,]/g, '').replace(/^[a-z]=/i, '').replace(/(mph|ft|people|pizzas)$/i, ''); if(!s) return null; if(s.includes('/')){ const [a, b] = s.split('/').map(Number); return b ? a / b : NaN } return Number(s) }
+const close = (v, t) => Math.abs(v - t) <= Math.max(0.011, Math.abs(t) * 0.002);
+let renderAllRef = () => {};
+const fb = (el, ok, msg) => { el.className = 'fb ' + (ok ? 'good' : 'bad'); el.innerHTML = msg; if(ok){ const k = el.id.slice(0, 2); if(!done[k]){ markDone(k); renderAllRef() } } };
+const hm = h => { const tot = Math.round(h * 60), H = Math.floor(tot / 60), M = tot % 60; return H ? (M ? `${H} h ${M} min` : `${H} h`) : `${M} min` };
+const tmin = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null };
+const clock = mins => { mins = ((Math.round(mins) % 1440) + 1440) % 1440; const H = Math.floor(mins / 60), M = mins % 60; return `${(H + 11) % 12 + 1}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}` };
+function parseClock(s){
+  s = String(s).trim().toLowerCase().replace(/\./g, ''); const m = /^(\d{1,2})(?::?(\d{2}))?\s*(am|pm|a|p)?$/.exec(s); if(!m) return null;
+  let H = +m[1], M = +(m[2] || 0); if(H > 23 || M > 59) return null;
+  if(m[3]){ const pm = m[3][0] === 'p'; if(H === 12) H = pm ? 12 : 0; else if(pm) H += 12 } else if(H >= 1 && H <= 6) H += 12;
+  return H * 60 + M;
+}
+const open = {};
+const done = store.get('done:' + PID, {});
+const markDone = k => { if(!done[k]){ done[k] = true; store.set('done:' + PID, done) } };
+const steps = (id, st) => { $(id).innerHTML = open[id.slice(0, 2)] ? st.map(s => `<li class="seen">${s[0]}<span class="why">${s[1]}</span></li>`).join('') : '' };
+document.addEventListener('click', e => { const b = e.target.closest('button[data-show]'); if(!b) return; const k = b.dataset.show; open[k] = !open[k]; if(open[k]) markDone(k); b.textContent = open[k] ? 'Hide the steps' : 'Show the steps'; renderAll() });
+
+/* ---------- 1. split the cost ---------- */
+function split(){ const F = num('fx'), r = num('pp'), c = num('cap'), y = Math.max(1, Math.round(num('yes') || 1)); const ok = F !== null && r !== null && c !== null;
+  const exact = ok && c > r ? F / (c - r) : null; return {F, r, c, y, ok, exact, need: exact !== null ? Math.ceil(exact - 1e-9) : null, each: k => F / k + r} }
+function render1(){
+  const S = split(), svg = $('c1'), W = 680, H = 425, L = 64, R = 16, T = 20, B = 46;
+  if(!S.ok){ svg.innerHTML = `<text class="lab" x="${W/2}" y="${H/2}" text-anchor="middle">Fill in the costs</text>`; $('c1eq').innerHTML = ''; return S }
+  const lo = 2, hi = Math.max(16, (S.need || 0) + 4, S.y + 3), cnt = hi - lo + 1;
+  let ymax = Math.max(S.each(lo), S.c) * 1.08; const step = ymax > 400 ? 100 : ymax > 160 ? 50 : ymax > 80 ? 20 : 10; ymax = Math.ceil(ymax / step) * step;
+  const bw = (W - L - R) / cnt, X = k => L + (k - lo) * bw, Y = v => H - B - v / ymax * (H - T - B);
+  let s = '';
+  for(let v = 0; v <= ymax; v += step) s += `<line class="${v ? 'gl' : 'ax'}" x1="${L}" y1="${Y(v)}" x2="${W - R}" y2="${Y(v)}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">$${v}</text>`;
+  for(let k = lo; k <= hi; k++){ const v = S.each(k), good = v <= S.c + 1e-9, col = k === S.y ? 'a' : done.q1 && good ? 'ok' : 'grid2';
+    s += `<rect x="${X(k) + bw * 0.15}" y="${Y(v)}" width="${bw * 0.7}" height="${Y(0) - Y(v)}" rx="3" style="fill:var(--${col})"/>`;
+    s += `<text x="${X(k) + bw / 2}" y="${H - B + 18}" text-anchor="middle">${k}</text>`;
+    if((k === S.y && done.q2) || (k === S.need && done.q1)) s += `<text class="barv" x="${X(k) + bw / 2}" y="${Y(v) - 6}" text-anchor="middle">$${v.toFixed(2)}</text>`; }
+  s += `<line x1="${L}" y1="${Y(S.c)}" x2="${W - R}" y2="${Y(S.c)}" style="stroke:var(--m);stroke-width:3;stroke-dasharray:9 6"/><text class="lab" x="${W - R - 4}" y="${Y(S.c) - 8}" text-anchor="end" style="fill:var(--m)">budget $${n(S.c)}</text>`;
+  s += `<line x1="${L}" y1="${Y(S.r)}" x2="${W - R}" y2="${Y(S.r)}" style="stroke:var(--mut);stroke-width:1.5;stroke-dasharray:3 5"/><text x="${W - R - 4}" y="${Y(S.r) - 6}" text-anchor="end">never below $${n(S.r)}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle">people who come (n)</text><text x="14" y="${(T + H - B) / 2}" text-anchor="middle" transform="rotate(-90 14 ${(T + H - B) / 2})">each person pays</text>`;
+  svg.innerHTML = s;
+  $('c1eq').innerHTML = `<div class="form"><span>Total</span><b>${n(S.F)} + ${n(S.r)}n</b><span>Each pays</span><b>(${n(S.F)} + ${n(S.r)}n) / n</b></div>`;
+  $('q2P').textContent = `b) If only the ${S.y} people who said yes come, what does each pay?`;
+  const st1 = S.exact === null ? [['No group size works', `Each person already pays $${n(S.r)} for food, which is at or over the $${n(S.c)} budget.`]] : [
+    [`${n(S.c)}n = ${n(S.F)} + ${n(S.r)}n`, 'At the break-even, what everyone pays together (budget × n) covers the whole total.'],
+    [`${n(S.c - S.r)}n = ${n(S.F)}`, `Subtract ${n(S.r)}n from both sides. Each person's ${money(S.c - S.r)} above food goes toward the cabin.`],
+    [`n = ${n(S.F)} / ${n(S.c - S.r)} = ${n(+S.exact.toFixed(3))}`, `Divide by ${n(S.c - S.r)}.`],
+    [`At least ${S.need} people`, (Math.abs(S.exact - S.need) < 1e-9 ? 'A whole number, so exactly that many hits the budget.' : `People come in whole numbers, so round <b>up</b>: ${Math.floor(S.exact)} would put each share over budget.`) + ` Check: (${n(S.F)} + ${n(S.r)} × ${S.need}) / ${S.need} = ${money(S.each(S.need))}.`]];
+  steps('q1S', st1);
+  steps('q2S', [[`(${n(S.F)} + ${n(S.r)} × ${S.y}) / ${S.y}`, 'Total cost for that many people, shared by that many.'], [`${n(S.F + S.r * S.y)} / ${S.y} = ${money(S.each(S.y))}`, S.each(S.y) <= S.c + 1e-9 ? 'Under budget.' : `${money(S.each(S.y) - S.c)} over the budget. That's the case for inviting more people.`]]);
+  return S;
+}
+$('q1F').addEventListener('submit', e => { e.preventDefault(); const S = split(), v = parseAns($('q1A').value), el = $('q1Fb');
+  if(S.need === null){ fb(el, false, 'With these numbers no group size works. Press Show the steps.'); return }
+  if(v === null || isNaN(v)){ fb(el, false, 'Type a whole number of people.'); return }
+  if(v === S.need) fb(el, true, `Correct: at least ${S.need} people. With ${S.need}, each pays ${money(S.each(S.need))}.`);
+  else if(Math.abs(v - S.exact) < 0.01) fb(el, false, `Right equation! But ${n(v)} people isn't possible. Round to a whole number, and think about which way.`);
+  else if(v === S.need - 1) fb(el, false, `Close. With ${v} people each pays ${money(S.each(v))}: over the budget. Round the other way.`);
+  else fb(el, false, `Not yet. With ${n(v)} people each pays ${money(S.each(v))}. Set budget × n equal to the total and solve.`);
+});
+$('q2F').addEventListener('submit', e => { e.preventDefault(); const S = split(), v = parseAns($('q2A').value), el = $('q2Fb');
+  if(v === null || isNaN(v)){ fb(el, false, 'Type a dollar amount.'); return }
+  close(v, S.each(S.y)) ? fb(el, true, `Correct: ${money(S.each(S.y))} each${S.each(S.y) > S.c ? `, which is ${money(S.each(S.y) - S.c)} over the budget` : ''}.`) : fb(el, false, `Not yet. Add the cabin and everyone's food, then divide by ${S.y}.`);
+});
+
+/* ---------- 2. leave on time ---------- */
+function drives(){
+  const mk = p => ({ name: $(p + 'n').value.trim() || (p === 'a' ? 'Driver 1' : 'Driver 2'), d: num(p + 'd'), r: num(p + 'r'), s: num(p + 's') || 0 });
+  const A = mk('a'), B = mk('b'), arr = tmin($('arr').value), late = tmin($('late').value), lim = num('lim');
+  const ok = arr !== null && [A.d, A.r, B.d, B.r].every(v => v !== null && v > 0);
+  [A, B].forEach(c => { if(ok){ c.t = c.d / c.r; c.total = c.t * 60 + c.s; c.dep = arr - c.total } });
+  return { A, B, arr, late, lim, ok };
+}
+function render2(){
+  const D = drives(), svg = $('tl'), W = 680, H = 250, L = 90, R = 30;
+  $('q3A').placeholder = D.A.name + ', like 1:15 PM'; $('q3B').placeholder = D.B.name;
+  $('q4P').textContent = `b) ${D.B.name} can't leave before this time. What average speed would ${D.B.name} need to still arrive on time?`;
+  if(!D.ok){ svg.innerHTML = `<text class="lab" x="${W/2}" y="${H/2}" text-anchor="middle">Fill in both drives and the arrival time</text>`; return D }
+  const t0 = Math.floor((Math.min(D.A.dep, D.B.dep, D.late ?? 1e9) - 30) / 60) * 60, t1 = Math.ceil((D.arr + 30) / 60) * 60;
+  const X = m => L + (m - t0) / (t1 - t0) * (W - L - R);
+  let s = '<defs><pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" style="fill:var(--bg)"/><line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--mut);stroke-width:4"/></pattern></defs>';
+  for(let m = t0; m <= t1; m += 60) s += `<line class="gl" x1="${X(m)}" y1="30" x2="${X(m)}" y2="${H - 40}"/><text x="${X(m)}" y="${H - 18}" text-anchor="middle">${clock(m).replace(':00', '')}</text>`;
+  const row = (c, y, col) => {
+    let r = `<text class="lab" x="${L - 10}" y="${y + 24}" text-anchor="end" style="fill:var(--${col})">${esc(c.name)}</text>`;
+    const half = c.t * 30; /* the stop goes halfway through the drive */
+    r += `<rect x="${X(c.dep)}" y="${y}" width="${X(c.dep + half) - X(c.dep)}" height="36" rx="5" style="fill:var(--${col})"/>`;
+    if(c.s) r += `<rect x="${X(c.dep + half)}" y="${y}" width="${X(c.dep + half + c.s) - X(c.dep + half)}" height="36" style="fill:url(#hatch);stroke:var(--mut)"/>`;
+    r += `<rect x="${X(c.dep + half + c.s)}" y="${y}" width="${X(D.arr) - X(c.dep + half + c.s)}" height="36" rx="5" style="fill:var(--${col})"/>`;
+    r += `<text class="barv" x="${X(c.dep) + 6}" y="${y + 52}">leave ${clock(c.dep)} · ${hm(c.t)} driving${c.s ? ' + ' + c.s + ' min stop' : ''}</text>`;
+    return r;
+  };
+  if(done.q3) s += row(D.A, 40, 'a') + row(D.B, 120, 'b');
+  else s += `<text class="lab" x="${(L + X(D.arr)) / 2}" y="110" text-anchor="middle">Answer a) or open its steps to see both drives here</text>`;
+  if(D.late !== null){ s += `<line x1="${X(D.late)}" y1="112" x2="${X(D.late)}" y2="${H - 40}" style="stroke:var(--b);stroke-width:2;stroke-dasharray:4 4"/><text class="small" x="${X(D.late) + 4}" y="${H - 44}">${esc(D.B.name)} free</text>` }
+  s += `<line x1="${X(D.arr)}" y1="24" x2="${X(D.arr)}" y2="${H - 40}" style="stroke:var(--ok);stroke-width:3"/><text class="lab" x="${X(D.arr)}" y="18" text-anchor="middle" style="fill:var(--ok)">arrive ${clock(D.arr)}</text>`;
+  svg.innerHTML = s;
+  const cs = c => [[`${esc(c.name)}: t = d / r = ${n(c.d)} / ${n(c.r)} = ${n(+c.t.toFixed(4))} h = ${hm(c.t)}`, 'Solve d = rt for t, then turn the decimal hours into minutes (× 60).'],
+    [`${hm(c.t)}${c.s ? ` + ${c.s} min stop = ${hm(c.total / 60)}` : ''} before ${clock(D.arr)} is <b>${clock(c.dep)}</b>`, 'Count back from the arrival time.']];
+  steps('q3S', cs(D.A).concat(cs(D.B)));
+  if(D.late !== null){ const avail = (D.arr - D.late - D.B.s) / 60;
+    steps('q4S', avail <= 0 ? [['Not possible', 'That leaves no driving time at all.']] : [
+      [`Time available: ${clock(D.late)} to ${clock(D.arr)}${D.B.s ? ` minus ${D.B.s} min of stops` : ''} = ${hm(avail)} = ${n(+avail.toFixed(4))} h`, 'Use hours, because the speed is in miles per hour.'],
+      [`r = d / t = ${n(D.B.d)} / ${n(+avail.toFixed(4))} = ${n(+(D.B.d / avail).toFixed(2))} mph`, 'Solve d = rt for r this time.'],
+      [D.lim && D.B.d / avail > D.lim + 1e-9 ? `Faster than the ${n(D.lim)} mph limit` : 'Within the limit', D.lim && D.B.d / avail > D.lim + 1e-9 ? `So the plan doesn't work: ${esc(D.B.name)} should tell the group they'll arrive at about ${clock(D.late + D.B.total)}, or the group pushes arrival back.` : 'That works, if traffic cooperates.']]) }
+  return D;
+}
+$('q3F').addEventListener('submit', e => { e.preventDefault(); const D = drives(), el = $('q3Fb');
+  if(!D.ok){ fb(el, false, 'Fill in both drives first.'); return }
+  const a = parseClock($('q3A').value), b = parseClock($('q3B').value);
+  if(a === null || b === null){ fb(el, false, 'Type both times, like 1:15 PM and 2:05 PM.'); return }
+  const ga = Math.abs(a - D.A.dep) <= 1, gb = Math.abs(b - D.B.dep) <= 1;
+  if(ga && gb) fb(el, true, `Both correct: ${esc(D.A.name)} leaves at ${clock(D.A.dep)}, ${esc(D.B.name)} at ${clock(D.B.dep)}.`);
+  else fb(el, false, [ga ? `${esc(D.A.name)}: correct.` : `${esc(D.A.name)}: not yet${D.A.s && Math.abs(a - D.A.dep - D.A.s) <= 1 ? ' (did you forget the stop?)' : ''}.`, gb ? `${esc(D.B.name)}: correct.` : `${esc(D.B.name)}: not yet. Remember 0.8 h is 48 min, not 80.`].join(' '));
+});
+$('q4F').addEventListener('submit', e => { e.preventDefault(); const D = drives(), v = parseAns($('q4A').value), el = $('q4Fb');
+  if(!D.ok || D.late === null){ fb(el, false, 'Fill in the drives and the earliest time first.'); return }
+  const need = D.B.d / ((D.arr - D.late - D.B.s) / 60);
+  if(v === null || isNaN(v)){ fb(el, false, 'Type a speed in mph.'); return }
+  Math.abs(v - need) <= 0.06 ? fb(el, true, `Correct: ${n(+need.toFixed(2))} mph.${D.lim && need > D.lim ? ` That's over the ${n(D.lim)} mph limit, so this plan needs to change.` : ''}`) : fb(el, false, 'Not yet. How many hours does Driver 2 have? Then r = d / t.');
+});
+
+/* ---------- 3. receipt ---------- */
+function rc(){ const T = num('tot'), k = Math.max(1, Math.round(num('ppl') || 1)), tx = num('tax') ?? 0, tp = num('tip') ?? 0, m = 1 + tx / 100 + tp / 100; return {T, k, tx, tp, m, p: T !== null ? T / m : null} }
+function render3(){
+  const C = rc(), svg = $('st'), W = 680;
+  $('rcEq').textContent = C.T === null ? '' : `${n(C.T)} = p + ${n(C.tx / 100)}p + ${n(C.tp / 100)}p`;
+  if(C.T === null || C.T <= 0){ svg.innerHTML = ''; return C }
+  const L = 20, w = W - 40, seg = [[C.p, 'food p', 'ok'], [C.p * C.tx / 100, 'tax', 'm'], [C.p * C.tp / 100, 'tip', 'b']];
+  let x = L, s = '';
+  seg.forEach(([v, lab, col]) => { const ww = v / C.T * w; s += `<rect x="${x}" y="40" width="${ww}" height="60" style="fill:color-mix(in srgb,var(--${col}) 30%,transparent);stroke:var(--${col});stroke-width:3"/>`;
+    if(ww > 40) s += `<text class="seglab" x="${x + ww / 2}" y="${77}" text-anchor="middle" style="font:800 16px Outfit,sans-serif;fill:var(--ink)">${lab}</text>`; x += ww });
+  s += `<text class="lab" x="${W / 2}" y="26" text-anchor="middle">receipt total ${money(C.T)}</text><text x="${W / 2}" y="130" text-anchor="middle">tax and tip are both a percent of the same p, so p is ${n(+(100 / C.m).toFixed(2))}% of the total</text>`;
+  svg.innerHTML = s;
+  steps('q5S', [[`${n(C.T)} = p + ${n(C.tx / 100)}p + ${n(C.tp / 100)}p`, 'Total = food + tax on the food + tip on the food.'], [`${n(C.T)} = ${n(C.m)}p`, `Combine like terms: 1 + ${n(C.tx / 100)} + ${n(C.tp / 100)} = ${n(C.m)}.`], [`p = ${n(C.T)} / ${n(C.m)} = ${money(C.p)}`, `Divide by ${n(C.m)}. Check: ${money(C.p)} + ${money(C.p * C.tx / 100)} tax + ${money(C.p * C.tp / 100)} tip = ${money(C.p * C.m)}.`]]);
+  return C;
+}
+$('q5F').addEventListener('submit', e => { e.preventDefault(); const C = rc(), v = parseAns($('q5A').value), el = $('q5Fb');
+  if(C.T === null){ fb(el, false, 'Fill in the total first.'); return }
+  if(v === null || isNaN(v)){ fb(el, false, 'Type a dollar amount.'); return }
+  if(close(v, C.p)) fb(el, true, `Correct: the food was ${money(C.p)}.`);
+  else if(close(v, C.T / (1 + C.tx / 100) / (1 + C.tp / 100))) fb(el, false, 'That would be right if the tip were on the price after tax. Here both percents are of the pre-tax p, so add them first.');
+  else if(close(v, C.T * (1 - (C.tx + C.tp) / 100))) fb(el, false, `Taking ${n(C.tx + C.tp)}% off the total isn't the same: the percents are of p, not of the total. Set up total = p + ... and solve.`);
+  else fb(el, false, `Not yet. Plug yours in: ${n(v)} × ${n(C.m)} = ${money(v * C.m)}, not ${money(C.T)}.`);
+});
+$('q6F').addEventListener('submit', e => { e.preventDefault(); const C = rc(), v = parseAns($('q6A').value), el = $('q6Fb');
+  if(v === null || isNaN(v) || C.T === null){ fb(el, false, 'Type a dollar amount.'); return }
+  close(v, C.T / C.k) ? fb(el, true, `Correct: ${money(C.T / C.k)} each. Everyone pays their share of the total, tax and tip included.`) : close(v, C.p / C.k) ? fb(el, false, 'That is the food only. Each person also owes their share of the tax and tip.') : fb(el, false, `Not yet. Divide the total by ${C.k}.`);
+});
+
+/* ---------- 4. dog pen ---------- */
+function pen(){ const P = num('fen'), e = num('ext') ?? 0; if(P === null) return null; const w = (P - 2 * e) / 4; return {P, e, w, L: w + e, ok: w > 0 && w + e > 0} }
+function render4(){
+  const G = pen(), svg = $('pen');
+  if(!G || !G.ok){ svg.innerHTML = `<text class="lab" x="280" y="210" text-anchor="middle">${G ? 'No pen fits these numbers' : 'Fill in the fence length'}</text>`; $('q7S').innerHTML = ''; return G }
+  const sc = Math.min(420 / G.L, 280 / G.w), rw = G.L * sc, rh = G.w * sc, x = (560 - rw) / 2, y = (400 - rh) / 2 + 10;
+  let s = `<rect x="${x}" y="${y}" width="${rw}" height="${rh}" style="fill:color-mix(in srgb,var(--ok) 14%,transparent);stroke:var(--ink);stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round"/>`;
+  const sh = done.q7;
+  s += `<text class="lab" x="${x + rw / 2}" y="${y - 14}" text-anchor="middle">L = w + ${n(G.e)}${sh ? ' = ' + n(+G.L.toFixed(2)) + ' ft' : ''}</text>`;
+  s += `<text class="lab" x="${x - 12}" y="${y + rh / 2}" text-anchor="middle" transform="rotate(-90 ${x - 12} ${y + rh / 2})">w = ${sh ? n(+G.w.toFixed(2)) + ' ft' : '?'}</text>`;
+  s += `<text style="font-size:44px;stroke:none" x="${x + rw / 2}" y="${y + rh / 2 + 4}" text-anchor="middle">🐕</text><text class="seglab" x="${x + rw / 2}" y="${y + rh / 2 + 40}" text-anchor="middle" style="font:800 17px Outfit,sans-serif;fill:var(--ink)">${sh ? n(+(G.L * G.w).toFixed(2)) : '?'} sq ft for Biscuit</text>`;
+  svg.innerHTML = s;
+  steps('q7S', [[`Let w = width in ft, so L = w + ${n(G.e)}`, 'Give the letter to the side the other is described by.'], [`${n(G.P)} = 2(w + ${n(G.e)}) + 2w`, 'Substitute into P = 2L + 2W.'], [`${n(G.P)} = 4w + ${n(2 * G.e)}`, 'Distribute and combine like terms.'], [`${n(G.P - 2 * G.e)} = 4w, so w = ${n(+G.w.toFixed(3))} ft`, `Subtract ${n(2 * G.e)}, divide by 4.`], [`L = ${n(+G.L.toFixed(3))} ft, area = ${n(+G.L.toFixed(3))} × ${n(+G.w.toFixed(3))} = ${n(+(G.L * G.w).toFixed(2))} sq ft`, `Check: 2(${n(+G.L.toFixed(3))}) + 2(${n(+G.w.toFixed(3))}) = ${n(+(2 * G.L + 2 * G.w).toFixed(3))} ft of fence.`]]);
+  return G;
+}
+$('q7F').addEventListener('submit', e => { e.preventDefault(); const G = pen(), v = parseAns($('q7A').value), el = $('q7Fb');
+  if(!G || !G.ok){ fb(el, false, 'These numbers don\'t make a pen.'); return }
+  if(v === null || isNaN(v)){ fb(el, false, 'Type the width in feet.'); return }
+  close(v, G.w) ? fb(el, true, `Correct: ${n(+G.w.toFixed(3))} ft wide and ${n(+G.L.toFixed(3))} ft long.`) : close(v, G.L) ? fb(el, false, 'That is the length. The width is the shorter side.') : fb(el, false, `Not yet. With w = ${n(v)}, the fence would be 2(${n(v + G.e)}) + 2(${n(v)}) = ${n(4 * v + 2 * G.e)} ft.`);
+});
+
+/* ---------- 5. pizza ---------- */
+function render5(){ steps('q8S', [['Let p = number of pizzas. 14p + 6 = 90', 'Per-pizza cost times p, plus the flat fee, equals the budget.'], ['14p = 84', 'Subtract 6.'], ['p = 6 pizzas', 'Divide by 14. Check: 6 × 14 + 6 = 90.']]) }
+$('q8F').addEventListener('submit', e => { e.preventDefault(); const v = parseAns($('q8A').value), el = $('q8Fb');
+  v === 6 ? fb(el, true, 'Correct: 6 pizzas, $84 + $6 delivery = $90.') : v === 90 / 14 || (v && Math.abs(v - 90 / 14) < 0.02) ? fb(el, false, 'Did you forget the delivery fee? Take it off first.') : fb(el, false, 'Not yet. Write cost per pizza × p + delivery = 90.');
+});
+
+/* ---------- 6. the plan ---------- */
+function planText(S, D, C, G){
+  const L = [], todo = k => `(finish step ${k} to fill this in)`;
+  if(S.ok && S.need !== null) L.push(done.q1 && done.q2 ? `Cost: cabin and cleaning ${money(S.F)}, plus ${money(S.r)} each for food and kayaks. We need at least ${S.need} people for everyone to pay ${money(S.c)} or less (with ${S.need}, it's ${money(S.each(S.need))} each). Right now ${S.y} have said yes, which would be ${money(S.each(S.y))} each.` : 'Cost: ' + todo(1));
+  if(D.ok){ if(!(done.q3 && done.q4)) L.push('Driving: ' + todo(2)); else { let t = `Driving: to arrive by ${clock(D.arr)}, ${D.A.name} leaves at ${clock(D.A.dep)} and ${D.B.name} leaves at ${clock(D.B.dep)}.`;
+    if(D.late !== null && D.late > D.B.dep){ const need = D.B.d / ((D.arr - D.late - D.B.s) / 60); t += ` ${D.B.name} can't leave until ${clock(D.late)}, which would need ${n(+need.toFixed(1))} mph${D.lim && need > D.lim ? `, over the ${n(D.lim)} limit. So ${D.B.name} will arrive about ${clock(D.late + D.B.total)}` : ''}.` }
+    L.push(t) } }
+  if(C.T) L.push(done.q5 && done.q6 ? `Dinner: ${money(C.T)} total was ${money(C.p)} of food plus tax and tip. Split ${C.k} ways, that's ${money(C.T / C.k)} each.` : 'Dinner: ' + todo(3));
+  if(G && G.ok) L.push(done.q7 ? `Biscuit's pen: ${n(+G.w.toFixed(2))} ft by ${n(+G.L.toFixed(2))} ft (${n(+(G.L * G.w).toFixed(1))} sq ft) with ${n(G.P)} ft of fence.` : "Biscuit's pen: " + todo(4));
+  return L.length ? L.join('\n\n') : 'Fill in the steps above to build the plan.';
+}
+async function copy(text, btn, label){ try{ await navigator.clipboard.writeText(text); btn.textContent = 'Copied' }catch(e){ btn.textContent = 'Copy blocked: select the text instead' } setTimeout(() => btn.textContent = label, 1800) }
+$('planUse').onclick = () => { $('planT').value = 'Hi everyone, here is the plan for the weekend.\n\n' + $('plan').textContent; save(); renderOut() };
+$('planCopy').onclick = () => copy($('planT').value || $('plan').textContent, $('planCopy'), 'Copy message');
+$('demo').onclick = () => { fill(SCEN); save(); renderAll(); $('s1').scrollIntoView({behavior: 'smooth'}) };
+
+/* ---------- mastery + results ---------- */
+const proj = P.find(p => p.id === PID);
+function renderMastery(){
+  const t = store.get('tick:' + PID, []);
+  $('mlist').innerHTML = proj.mastery.map((m, i) => `<li><label><input type="checkbox" data-p="${PID}" data-i="${i}"${t[i] ? ' checked' : ''}><span>${m}</span></label></li>`).join('');
+  bar();
+}
+const bar = () => { const t = store.get('tick:' + PID, []); $('mbar').style.width = (100 * proj.mastery.filter((_, i) => t[i]).length / proj.mastery.length) + '%' };
+document.addEventListener('change', e => { if(e.target.closest('input[data-p]')) setTimeout(() => { bar(); renderOut() }, 0) });
+function renderOut(){
+  const S = split(), D = drives(), C = rc(), t = store.get('tick:' + PID, []), v = id => $(id).value.trim() || '(not entered)';
+  const L = ['2.3 project: Plan a group outing that adds up', ''];
+  L.push(`1. Cost: fixed ${S.F}, ${S.r}/person, budget ${S.c}, ${S.y} said yes. My minimum people: ${v('q1A')}. My cost each if ${S.y} come: ${v('q2A')}`);
+  L.push(`2. Drives (arrive ${D.arr !== null ? clock(D.arr) : '?'}): ${D.A.name} ${D.A.d} mi at ${D.A.r} mph + ${D.A.s} min stop; ${D.B.name} ${D.B.d} mi at ${D.B.r} mph + ${D.B.s} min. My departure times: ${v('q3A')} and ${v('q3B')}. Speed needed if ${D.B.name} leaves at ${D.late !== null ? clock(D.late) : '?'}: ${v('q4A')}`);
+  L.push(`3. Receipt ${C.T}, tax ${C.tx}%, tip ${C.tp}%, ${C.k} people. My pre-tax price: ${v('q5A')}. My share each: ${v('q6A')}`);
+  L.push(`4. Pen: ${$('fen').value} ft fence, length ${$('ext').value} ft more than width. My width: ${v('q7A')}`);
+  L.push(`5. Pizza warm-up: ${v('q8A')}. My problem: ${v('own')} | Let ${v('ownv')} | Equation: ${v('owne')} | Answer: ${v('owna')}`);
+  L.push('', `Message to the group: ${v('planT')}`, '', `Explain 1: ${v('ex1')}`, `Explain 2: ${v('ex2')}`, '', `Mastery ticked: ${proj.mastery.filter((_, i) => t[i]).length} / ${proj.mastery.length}`);
+  $('out').textContent = L.join('\n');
+}
+$('outCopy').onclick = () => copy($('out').textContent, $('outCopy'), 'Copy my results');
+let armed = false;
+$('clearAll').onclick = () => {
+  if(!armed){ armed = true; $('clearAll').textContent = 'Press again to clear'; setTimeout(() => { armed = false; $('clearAll').textContent = 'Clear everything' }, 3000); return }
+  FIELDS.forEach(f => $(f).value = ''); fill(SCEN); store.set(KEY, null); Object.keys(done).forEach(k => delete done[k]); store.set('done:' + PID, {}); armed = false; $('clearAll').textContent = 'Clear everything';
+  document.querySelectorAll('.fb').forEach(e => e.textContent = ''); renderAll();
+};
+renderAllRef = () => renderAll();
+function renderAll(){ const S = render1(), D = render2(), C = render3(), G = render4(); render5(); $('plan').textContent = planText(S, D, C, G); renderOut() }
+document.addEventListener('input', e => { if(FIELDS.includes(e.target.id)) save(); renderAll() });
+renderMastery(); renderAll();
+}
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 window.JOURNEY = {
   book: "OpenStax Algebra and Trigonometry 2e",
   bookUrl: "https://openstax.org/details/books/algebra-and-trigonometry-2e",
-  current: "2.2",
+  current: "2.3",
   chapters: [
     { n: 1, title: "Prerequisites", short: "Prerequisites", status: "done",
       note: "Passed the Chapter 1 practice test in December 2026.",
@@ -22,7 +22,7 @@ window.JOURNEY = {
       sections: [
         { id: "2.1", title: "The rectangular coordinate system and graphs", page: "ch2/2-1.html", project: "ch2-2-1" },
         { id: "2.2", title: "Linear equations in one variable", page: "ch2/2-2.html", project: "ch2-2-2" },
-        { id: "2.3", title: "Models and applications", project: "ch2-2-3" },
+        { id: "2.3", title: "Models and applications", page: "ch2/2-3.html", project: "ch2-2-3" },
         { id: "2.4", title: "Complex numbers", project: "ch2-2-4" },
         { id: "2.5", title: "Quadratic equations", project: "ch2-2-5" },
         { id: "2.6", title: "Other types of equations", project: "ch2-2-6" },

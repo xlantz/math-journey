@@ -69,28 +69,30 @@ window.PROJECTS = [
   ]
 },
 {
-  id: "ch2-2-3", chapter: 2, section: "2.3",
+  id: "ch2-2-3", chapter: 2, section: "2.3", workbench: "ch2/2-3-project.html",
   title: "Plan a group outing that adds up",
-  problem: "Your group wants to rent a cabin (or a party room) and split the cost. Some people might drop out, two cars are leaving from different places, and nobody wants to be the one who shows up an hour early. How many people need to come to keep the cost per person under budget, and when should each car leave? Turning the plan into equations gives clear answers instead of guesses.",
-  who: "A group of friends, coworkers, or family planning a dinner, road trip, or party and splitting the cost.",
-  deliverable: "A one-page plan for the group: cost per person, departure times, and the most you can spend, with the math shown underneath.",
-  time: "About 1.5 hrs",
-  materials: "Real prices for the outing (venue, gas, food), a maps app for distances and drive times, a receipt with tax and tip.",
-  skills: "Translating words into a linear equation, using formulas (distance = rate × time, perimeter, area), solving a formula for a given variable.",
+  problem: "A group wants to rent a cabin for a weekend and split the cost. Some people might drop out, two cars are leaving from different places, and nobody wants to be the one who shows up an hour early or gets stuck with a bigger share of the dinner bill. How many people need to come to keep everyone under budget, when should each car leave, and who owes what? Turning the plan into equations gives clear answers instead of guesses.",
+  who: "A group of friends, coworkers, or family splitting a trip, a dinner, or a party.",
+  deliverable: "A one-page plan for the group: cost per person, departure times, and the dinner split, with the math shown underneath.",
+  time: "About 1.5 to 2 hrs",
+  materials: "Nothing to look up: the scenario (Jordan's 30th birthday weekend at a lake cabin) gives every number, and the project page has a button that fills them in. Paper and a calculator. Swap in real numbers if you're planning a real outing.",
+  skills: "Translating words into a linear equation, using formulas (distance = rate × time, perimeter, area), solving a formula for a given variable, percent problems.",
   parts: [{ h: "Steps", steps: [
-    "<b>Split the cost (25 min).</b> The outing has a fixed cost (a rental, a cabin, a party room) plus a per-person cost (food, tickets). Write total = fixed + rate × n. Then solve for how many people must come so each person pays no more than an amount the group picks.",
-    "<b>Leave on time (25 min).</b> Two cars leave from different places toward the same destination. Use d = rt to work out when each must leave so they arrive together. Solve the formula for t first. Check your times against the maps app.",
-    "<b>Undo the receipt (20 min).</b> A receipt shows only the total after 8% tax and a 20% tip on the pre-tax amount. Write total = p + 0.08p + 0.20p, solve for p, and check it against a real receipt.",
-    "<b>Your own (20 min).</b> Write a word problem from the outing itself (sharing gas, how many pizzas, a mixing problem for punch) and solve it with variables defined and units on every number."
+    "<b>Split the cost (25 min).</b> The cabin is $640 plus an $80 cleaning fee, and food and kayaks are $35 per person. Nobody wants to pay more than $95. Write each person's share as (720 + 35n) / n and solve for how many people must come. Then find what each pays if only the 9 who said yes come.",
+    "<b>Leave on time (25 min).</b> Sam drives 186 miles at 62 mph with a 20-minute stop; Priya drives 99 miles at 55 mph. Everyone arrives at 4:00 PM. Solve d = rt for t and find when each must leave. Priya can't leave before 2:30 PM: what speed would she need, and is it under the 65 mph limit?",
+    "<b>Undo the receipt (20 min).</b> Dinner for 12 came to $162.24 after 8% tax and a 20% tip on the pre-tax price. Write 162.24 = p + 0.08p + 0.20p, solve for p, and find each person's share.",
+    "<b>Biscuit's pen (15 min).</b> Ana has 60 ft of fence for her dog and wants the pen 6 ft longer than it is wide. Use P = 2L + 2W to find the width and length, then the area.",
+    "<b>Your own (20 min).</b> Warm up with the pizza problem on the project page, then write a word problem from the outing or your own life and solve it with the variable defined and units on every number."
   ] }],
-  explain: "Every model makes assumptions. Name 2 assumptions in your drive-time model (steady speed? no stops?) and tell the group how each could make you late.",
+  explain: "Every model makes assumptions. Name 2 assumptions in the drive-time model (steady speed? no traffic?) and tell the group how each could make someone late. Then explain, without equations, why the cost per person keeps dropping as more people come but never gets down to $35.",
   mastery: [
-    "Cost-per-person equation solved for the number of people",
-    "Departure times from d = rt, checked against a maps app",
-    "Pre-tax price recovered from a real receipt",
-    "One original word problem with variables, units, and a check",
-    "Plan shared with the group",
-    "Explain-why answer about assumptions"
+    "Cost-per-person equation solved for the number of people, rounded the right way",
+    "Departure times from d = rt (including the stop), and the speed Priya would need",
+    "Pre-tax price recovered from the receipt and split fairly",
+    "Biscuit's pen sized with the perimeter formula, with its area",
+    "One original word problem with the variable defined, units, and a check",
+    "Group plan written up in your own words",
+    "Explain-why answers in plain words"
   ]
 },
 {
