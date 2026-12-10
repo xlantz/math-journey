@@ -69,9 +69,36 @@ document.addEventListener("change", e => {
 const W = window.MY_WORK || [];
 function workFor(id){ return W.find(w => w.project === id) }
 const fmt = n => String(Math.abs(n - Math.round(n)) < 1e-9 ? Math.round(n) : +n.toFixed(3)).replace("-", "−");
+/* a finished project written as parts (no map): plans graph optional */
+function plansSvg(w){
+  const [A, Bp] = w.plans, x1 = w.xmax, c = (p, x) => p[1] + p[2]*x;
+  const ymax = Math.ceil(Math.max(c(A, x1), c(Bp, x1)) / 20) * 20, Wd = 600, H = 380, L = 62, R = 20, T = 18, Bm = 46;
+  const X = x => L + x / x1 * (Wd - L - R), Y = y => H - Bm - y / ymax * (H - T - Bm);
+  let g = "";
+  for(let x = 0; x <= x1; x += w.xstep) g += `<line class="${x ? "gl" : "ax"}" x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(ymax)}"/><text x="${X(x)}" y="${Y(0)+20}" text-anchor="middle">${x}</text>`;
+  for(let y = 0; y <= ymax; y += 20) g += `<line class="${y ? "gl" : "ax"}" x1="${X(0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/><text x="${X(0)-8}" y="${Y(y)+4}" text-anchor="end">$${y}</text>`;
+  g += `<text x="${(L+Wd-R)/2}" y="${H-8}" text-anchor="middle">${esc(w.unit)} per month</text>`;
+  const ln = (p, col) => `<line x1="${X(0)}" y1="${Y(c(p,0))}" x2="${X(x1)}" y2="${Y(c(p,x1))}" style="stroke:var(--${col});stroke-width:3.5"/><text class="lab" x="${X(x1)-6}" y="${Y(c(p,x1)) + (c(p,x1) >= c(p===A?Bp:A,x1) ? -10 : 22)}" text-anchor="end" style="fill:var(--${col})">${esc(p[0])}</text>`;
+  g += ln(A, "a") + ln(Bp, "b");
+  g += `<line x1="${X(w.usage)}" y1="${Y(0)}" x2="${X(w.usage)}" y2="${Y(ymax)}" style="stroke:var(--m);stroke-width:2.5;stroke-dasharray:7 6"/><text x="${X(w.usage)+6}" y="${T+14}" style="fill:var(--m)">${esc(w.who)}: ${w.usage}</text>`;
+  g += `<circle cx="${X(w.usage)}" cy="${Y(c(A,w.usage))}" r="6" style="fill:var(--a)"/><circle cx="${X(w.usage)}" cy="${Y(c(Bp,w.usage))}" r="6" style="fill:var(--b)"/>`;
+  const be = w.breakEven; g += `<circle cx="${X(be)}" cy="${Y(c(A,be))}" r="9" style="fill:var(--bg);stroke:var(--m);stroke-width:3"/><text class="lab" x="${X(be)-12}" y="${Y(c(A,be))-14}" text-anchor="end">break-even (${be}, $${c(A,be)})</text>`;
+  return `<div class="fig" style="aspect-ratio:600/380"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Both plans' monthly cost as lines, crossing at the break-even">${g}</svg></div>`;
+}
+function renderParts(w, p, sec){
+  return `<article class="work panel" id="work-${esc(w.project)}">
+<div class="row"><span class="chip cdone">Finished ${esc(w.finished)}</span>${sec ? `<span class="chip cb">${sec}</span>` : ""}${p ? `<a href="#${p.id}">${esc(p.title)}</a>` : ""}</div>
+<h3 class="big" style="margin:.2em 0 .6em;white-space:normal">${esc(w.title)}</h3>
+${w.intro ? `<p>${esc(w.intro)}</p>` : ""}
+${w.plans ? plansSvg(w) : ""}
+${w.parts.map(pt => `<h3 style="margin-top:18px">${esc(pt.h)}</h3>${pt.given ? `<p class="hint">${esc(pt.given)}</p>` : ""}${pt.said ? `<blockquote class="said">${esc(pt.said)}</blockquote>` : ""}${pt.math ? `<div class="formula" style="white-space:pre-wrap">${esc(pt.math.join("\n"))}</div>` : ""}${pt.correction ? `<p class="hint"><b>Corrected:</b> ${esc(pt.correction)}</p>` : ""}${pt.help ? `<p class="hint"><b>Worked out with Claude:</b> ${esc(pt.help)}</p>` : ""}`).join("")}
+${w.conclusions ? `<h3 style="margin-top:18px">Conclusions</h3><ul>${w.conclusions.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+</article>`;
+}
 function renderWork(w){
   const p = P.find(x => x.id === w.project);
   const sec = p ? (p.section === "capstone" ? `Chapter ${p.chapter} capstone` : `Section ${p.section}`) : "";
+  if(w.parts) return renderParts(w, p, sec);
   const people = w.points.filter(q => q[3] === "person");
   const pairs = w.distances.map(d => d.slice(0, 2));
   const mid = (a, b) => (w.midpoints.find(m => m[0] === a && m[1] === b) || [])[2] || "";
