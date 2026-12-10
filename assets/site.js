@@ -3,7 +3,8 @@
    data-here   which nav link is current: home, chN, projects  */
 window.SITE = {
   repo: "xlantz/math-journey",          // GitHub repo, used for the "edit my ideas" link
-  branch: "main"
+  branch: "main",
+  home: "https://xlantz.github.io/"     // Alex's personal site, linked at the end of the top bar
 };
 (function(){
 const B = document.body.dataset.base || "";
@@ -17,15 +18,53 @@ const chapterOf = n => J.chapters.find(c => c.n === n);
 const sectionOf = id => { for(const c of J.chapters) for(const s of (c.sections||[])) if(s.id === id) return {c, s}; return null };
 const logo = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3M3 21h18" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M5 18C9 17 12 12 20 5" stroke="#ff5a67" stroke-width="2.4" fill="none"/><circle cx="20" cy="5" r="2.6" fill="#ffc23d"/></svg>`;
 
-/* top navigation, built from the journey so new chapters appear by themselves */
+/* top navigation, built from the journey so new chapters appear by themselves.
+   Its styles live here too, so every page (including section pages with inline CSS) gets the same bar. */
 const nav = document.getElementById("site");
 if(nav){
   const here = document.body.dataset.here;
   const live = J.chapters.filter(c => c.folder);
+  const cur = (p) => here === p ? ' aria-current="page"' : '';
+  const st = document.createElement("style");
+  st.textContent = `
+.site{display:flex;align-items:center;gap:4px 22px;font:700 15px Outfit,system-ui,sans-serif;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid #2c4c63}
+.site a,.site summary{color:#eef5fa;text-decoration:none;padding:10px 0;white-space:nowrap;cursor:pointer}
+.site a:hover,.site summary:hover{color:#ffc23d}
+.site a:focus-visible,.site summary:focus-visible{outline:2px solid #ffc23d;outline-offset:3px;border-radius:4px}
+.site a[aria-current],.site .menu.on>summary{color:#ffc23d}
+.site .home{margin-right:auto;display:flex;align-items:center;gap:8px}
+.site .home svg{width:22px;height:22px;flex:none}
+.site .ext{display:flex;align-items:center;gap:5px;padding-left:22px;border-left:1px solid #2c4c63}
+.site .ext svg{width:12px;height:12px;flex:none;opacity:.75}
+.site .menu{position:relative;background:none;padding:0;margin:0;border-radius:0}
+.site .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.site .menu summary{list-style:none;font:inherit;min-height:0;display:flex;align-items:center;gap:5px}
+.site .menu summary::-webkit-details-marker{display:none}
+.site .menu summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.site .menu[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.site .menu div{position:absolute;right:0;top:100%;z-index:20;min-width:200px;display:grid;padding:6px;background:#0e1822;border:1px solid #2c4c63;border-radius:10px;box-shadow:0 10px 30px #0008}
+.site .menu div a{padding:9px 12px;border-radius:6px}
+.site .menu div a:hover{background:#152331}
+@media(max-width:520px){.site{gap:4px 16px;font-size:14.5px}.site .ext{padding-left:16px}.site .home .full{display:none}}
+@media(max-width:360px){.site .ext .lbl{display:none}}`;
+  document.head.appendChild(st);
+  const chLink = c => `<a href="${B}${c.folder}/index.html"${cur("ch"+c.n)}>Chapter ${c.n}</a>`;
+  /* one live chapter: a plain link. Two or more: a small "Chapters" menu so the bar never grows */
+  const chapters = live.length <= 1 ? live.map(chLink).join("") :
+    `<details class="menu${live.some(c => here === "ch"+c.n) ? " on" : ""}"><summary>Chapters</summary><div>${
+      live.map(c => `<a href="${B}${c.folder}/index.html"${cur("ch"+c.n)}>Chapter ${c.n}: ${esc(c.short || c.title)}</a>`).join("")}</div></details>`;
+  const arrow = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>`;
   nav.setAttribute("aria-label", "Site");
-  nav.innerHTML = `<a class="home" href="${B}index.html"${here==="home"?' aria-current="page"':''}>${logo}Math journey</a>` +
-    live.map(c => `<a href="${B}${c.folder}/index.html"${here==="ch"+c.n?' aria-current="page"':''}>Chapter ${c.n}</a>`).join("") +
-    `<a href="${B}projects/index.html"${here==="projects"?' aria-current="page"':''}>Projects</a>`;
+  nav.innerHTML = `<a class="home" href="${B}index.html"${cur("home")}>${logo}<span>Math<span class="full"> journey</span></span></a>` +
+    chapters +
+    `<a href="${B}projects/index.html"${cur("projects")}>Projects</a>` +
+    `<a class="ext" href="${SITE.home}" title="Alex's personal site"><span class="lbl">My site</span>${arrow}<span class="sr">(Alex's personal site)</span></a>`;
+  /* close the chapters menu when tapping elsewhere or pressing Escape */
+  const menu = nav.querySelector(".menu");
+  if(menu){
+    document.addEventListener("click", e => { if(!menu.contains(e.target)) menu.open = false });
+    document.addEventListener("keydown", e => { if(e.key === "Escape") menu.open = false });
+  }
 }
 
 /* proof-of-mastery ticks are remembered in this browser */
