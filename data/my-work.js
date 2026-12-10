@@ -66,6 +66,7 @@ window.MY_WORK = [
     "The coworker's whole bill was $105 and the grocery bill was $80.",
     "The library ramp (1/11) is steeper than the 1/12 rule, so it isn't legal. It would need a 360 in run.",
     "A handrail parallel to a 1:12 ramp has slope 1/12 and sits 36 higher; a perpendicular line has slope −12."
-  ]
+  ],
+  explain: "Also, what slope means for someone's wallet is it's at what rate you're paying something, which means paying more or less depending on how often you do something. The gym scenario puts that in perspective that the person is paying $6 per visit."
 }
 ];

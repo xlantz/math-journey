@@ -93,6 +93,7 @@ ${w.intro ? `<p>${esc(w.intro)}</p>` : ""}
 ${w.plans ? plansSvg(w) : ""}
 ${w.parts.map(pt => `<h3 style="margin-top:18px">${esc(pt.h)}</h3>${pt.given ? `<p class="hint">${esc(pt.given)}</p>` : ""}${pt.said ? `<blockquote class="said">${esc(pt.said)}</blockquote>` : ""}${pt.math ? `<div class="formula" style="white-space:pre-wrap">${esc(pt.math.join("\n"))}</div>` : ""}${pt.correction ? `<p class="hint"><b>Corrected:</b> ${esc(pt.correction)}</p>` : ""}${pt.help ? `<p class="hint"><b>Worked out with Claude:</b> ${esc(pt.help)}</p>` : ""}`).join("")}
 ${w.conclusions ? `<h3 style="margin-top:18px">Conclusions</h3><ul>${w.conclusions.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+${w.explain ? `<h3>Explain why</h3><blockquote class="said">${esc(w.explain)}</blockquote>` : ""}
 </article>`;
 }
 function renderWork(w){
