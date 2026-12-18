@@ -6,41 +6,36 @@
 <title>Statistics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=20261218stat1">
-<style>
-.key a.card{display:block;text-decoration:none;color:inherit}
-.key .ready{border-left:6px solid var(--m)}
-.key .soon{opacity:.75}
-.key .n{font:800 14px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-</style>
+<link rel="stylesheet" href="../assets/site.css?v=20261218stat2">
 </head>
 <body data-base="../" data-here="stats">
 <header class="band top">
 <div class="wrap">
 <nav class="site" id="site"></nav>
 <p class="src">A side track alongside Algebra and Trigonometry</p>
-<h1>Statistics: what data can and can't tell you</h1>
-<p>Explainers for OpenStax <i>Introductory Statistics 2e</i>, built the same way as the algebra pages: a real problem first, then pictures you can play with, then practice and worked examples. A chapter's page appears here when you reach it.</p>
+<h1>Statistics, plotted point by point</h1>
+<p>Every chapter of OpenStax <i>Introductory Statistics</i> is a point on the curve. Filled points are done, the amber one is where you are now, and the dashed path is what's ahead. Tap any point to see what's in it.</p>
 </div>
 </header>
 
 <section class="band">
+<div class="wrap hero">
+<div>
+<div class="fig wide"><svg id="road" role="img" aria-label="The statistics track plotted as chapter points on a rising curve"></svg></div>
+<p class="hint" style="text-align:center;margin-top:8px">x is the chapter, y is how much statistics you can do. Tap a point, or use Tab and Enter.</p>
+</div>
+<div>
+<div class="panel" id="now"></div>
+<div class="panel" id="pick" style="margin-top:14px" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
 <div class="wrap">
 <h2>Chapters</h2>
-<div class="key">
-<a class="card ready" href="1-sampling-data.html"><span class="n">Chapter 1 · ready</span><h3>Sampling and data</h3>Key terms, kinds of data, five sampling methods, frequency tables, levels of measurement, and fair experiments. Open the explainer &rarr;</a>
-<div class="soon"><span class="n">Chapter 2</span><h3>Descriptive statistics</h3>Stem plots, histograms, box plots, mean, median, and standard deviation.</div>
-<div class="soon"><span class="n">Chapter 3</span><h3>Probability topics</h3>Events, independence, conditional probability, and tree and Venn diagrams.</div>
-<div class="soon"><span class="n">Chapter 4</span><h3>Discrete random variables</h3>Expected value and the binomial, geometric and Poisson distributions.</div>
-<div class="soon"><span class="n">Chapter 5</span><h3>Continuous random variables</h3>The uniform and exponential distributions.</div>
-<div class="soon"><span class="n">Chapter 6</span><h3>The normal distribution</h3>z-scores and the bell curve.</div>
-<div class="soon"><span class="n">Chapter 7</span><h3>The central limit theorem</h3>Why averages of samples behave so predictably.</div>
-<div class="soon"><span class="n">Chapter 8</span><h3>Confidence intervals</h3>Estimating a parameter with a margin of error.</div>
-<div class="soon"><span class="n">Chapters 9 and 10</span><h3>Hypothesis testing</h3>One sample, then two samples.</div>
-<div class="soon"><span class="n">Chapter 11</span><h3>The chi-square distribution</h3>Goodness of fit and independence tests.</div>
-<div class="soon"><span class="n">Chapter 12</span><h3>Linear regression and correlation</h3>Lines of best fit and how strong a relationship is.</div>
-<div class="soon"><span class="n">Chapter 13</span><h3>F distribution and one-way ANOVA</h3>Comparing several groups at once.</div>
-</div>
+<p id="book"></p>
+<div class="key" id="chapters"></div>
 </div>
 </section>
 
@@ -50,10 +45,87 @@
 </div>
 </footer>
 
-<script src="../data/journey.js?v=20261218stat1"></script>
-<script src="../data/projects.js?v=20261218stat1"></script>
-<script src="../data/my-ideas.js?v=20261218stat1"></script>
-<script src="../data/my-work.js?v=20261218stat1"></script>
-<script src="../assets/site.js?v=20261218stat1"></script>
+<script src="../data/journey.js?v=20261218stat2"></script>
+<script src="../data/projects.js?v=20261218stat2"></script>
+<script src="../data/my-ideas.js?v=20261218stat2"></script>
+<script src="../data/my-work.js?v=20261218stat2"></script>
+<script src="../data/stats.js?v=20261218stat2"></script>
+<script src="../assets/site.js?v=20261218stat2"></script>
+<script>
+{
+const {esc} = MJ;
+const J = window.STATS, B = "../";
+const sectionOf = id => { for(const c of J.chapters) for(const s of (c.sections||[])) if(s.id === id) return {c, s}; return null };
+const C = J.chapters, N = C.length;
+const cur = sectionOf(J.current);
+const state = c => c.status === "done" ? "done" : c.status === "current" ? "now" : "later";
+const href = c => c.folder ? `${B}${c.folder}/index.html` : null;
+
+/* now panel */
+document.getElementById("now").innerHTML = cur ? `<div class="row"><span class="chip cm">You are here</span><span class="hint">Chapter ${cur.c.n}</span></div>
+<div class="big">${esc(cur.s.id)} ${esc(cur.s.title)}</div>
+<div class="btns">${cur.s.page ? `<a class="btn go" href="${B}${cur.s.page}">Open the ${esc(cur.s.id)} explainer</a>` : ""}<a class="btn" href="${href(cur.c)}">Go to Chapter ${cur.c.n}</a></div>
+<div class="hint">Section ${cur.c.sections.indexOf(cur.s) + 1} of ${cur.c.sections.length} in this chapter</div><div class="bar"><i style="width:${100*cur.c.sections.indexOf(cur.s)/cur.c.sections.length}%"></i></div>` : "";
+
+/* chapter detail panel */
+const pick = document.getElementById("pick");
+function show(i){
+  const c = C[i], s = state(c);
+  const chip = s === "done" ? '<span class="chip ci">Done</span>' : s === "now" ? '<span class="chip cm">In progress</span>' : '<span class="chip cg">Ahead</span>';
+  const secs = c.sections ? `<div class="hint">${c.sections.length} sections${c.capstone ? " plus a capstone" : ""}</div>` : "";
+  pick.innerHTML = `<div class="row">${chip}<span class="hint">Chapter ${c.n} of ${N}</span></div><h3>${esc(c.title)}</h3>${c.note ? `<p>${esc(c.note)}</p>` : ""}${secs}
+  ${href(c) ? `<div class="btns"><a class="btn" href="${href(c)}">Go to Chapter ${c.n}</a></div>` : s === "later" ? '<p class="hint">Pages for this chapter appear when you get here.</p>' : ""}`;
+  sel = i; draw();
+}
+
+/* journey plane */
+const svg = document.getElementById("road");
+let sel = C.findIndex(c => c.status === "current"); if(sel < 0) sel = 0;
+const f = x => 0.6 + 0.03*x*x + 0.4*x, O = 0.9; /* chapter n sits at x = n + O */
+function draw(){
+  const W = svg.clientWidth, H = svg.clientHeight; if(!W) return;
+  const narrow = W < 520, pad = narrow ? 26 : 38;
+  const XM = N + O + 1.3, YM = Math.ceil(f(XM)) + 1;
+  const ux = (W - 2*pad) / XM, uy = (H - 2*pad) / YM;
+  const X = x => pad + x*ux, Y = y => H - pad - y*uy;
+  let g = "";
+  for(let i = 1; i <= Math.floor(XM); i++) g += `<line class="${i%5===0?"gl5":"gl"}" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(YM)}"/>`;
+  for(let j = 1; j <= YM; j++) g += `<line class="${j%5===0?"gl5":"gl"}" x1="${X(0)}" y1="${Y(j)}" x2="${X(XM)}" y2="${Y(j)}"/>`;
+  g += `<line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(XM)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(YM)}"/>`;
+  g += `<text class="lab" x="${X(XM)-4}" y="${Y(0)-8}" text-anchor="end">chapter</text>`;
+  const ci = C.findIndex(c => c.status === "current"), split = ci < 0 ? 0 : C[ci].n + O;
+  const pth = (a, b) => { let d = ""; for(let x = a; x <= b + 1e-9; x += 0.05) d += (d ? "L" : "M") + X(x).toFixed(1) + " " + Y(f(x)).toFixed(1); return d };
+  g += `<path class="trail" d="${pth(0, split)}"/><path class="ahead" d="${pth(split, XM - .2)}"/>`;
+  /* the goal star */
+  const gx = X(XM - .2), gy = Y(f(XM - .2));
+  const star = Array.from({length: 10}, (_, k) => { const r = k % 2 ? 6 : 14, a = -Math.PI/2 + k*Math.PI/5; return `${(gx + r*Math.cos(a)).toFixed(1)},${(gy + r*Math.sin(a)).toFixed(1)}` }).join(" ");
+  g += `<polygon class="pm" points="${star}"/><text class="lab" x="${gx + 12}" y="${gy - 22}" text-anchor="end">${narrow ? "Goal" : esc(J.goal)}</text>`;
+  C.forEach((c, i) => {
+    const x = X(c.n + O), y = Y(f(c.n + O)), s = state(c), on = i === sel;
+    let mark = s === "done" ? `<circle cx="${x}" cy="${y}" r="10" style="fill:var(--ink)"/><path d="M${x-4.5} ${y}l3 3.2 6-6.4" stroke="var(--bg)" stroke-width="2.6" fill="none"/>`
+      : s === "now" ? `<g class="pulse"><rect class="pm" x="${x-9}" y="${y-9}" width="18" height="18" transform="rotate(45 ${x} ${y})"/></g>`
+      : `<circle class="ring" cx="${x}" cy="${y}" r="8"/>`;
+    if(on) mark = `<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="var(--a)" stroke-width="2.5"/>` + mark;
+    const lbl = narrow ? String(c.n) : `${c.n} ${c.short}`;
+    const below = i % 2 === 1, dx = below ? 14 : -14, dy = below ? 24 : -14;
+    g += `<g class="pt" tabindex="0" role="button" data-i="${i}" aria-label="Chapter ${c.n}: ${esc(c.title)}">${mark}<circle class="hit" cx="${x}" cy="${y}" r="20"/>
+    <text ${on ? 'class="lab"' : ""} x="${x + dx}" y="${y + dy}" text-anchor="${below ? "start" : "end"}">${esc(lbl)}</text></g>`;
+  });
+  svg.innerHTML = g;
+}
+svg.addEventListener("click", e => { const p = e.target.closest(".pt"); if(p) show(+p.dataset.i) });
+svg.addEventListener("keydown", e => { const p = e.target.closest(".pt"); if(p && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); show(+p.dataset.i); svg.querySelector(`.pt[data-i="${p.dataset.i}"]`)?.focus() } });
+const roadObs = new ResizeObserver(draw); roadObs.observe(svg);
+show(sel);
+
+/* chapter cards */
+document.getElementById("book").innerHTML = `Following <a href="${J.bookUrl}">${esc(J.book)}</a>, one chapter at a time. Done chapters are outlined green; the current one, amber.`;
+document.getElementById("chapters").innerHTML = C.map(c => {
+  const s = state(c), body = `<div class="row">${s === "done" ? '<span class="chip ci">Done</span>' : s === "now" ? '<span class="chip cm">In progress</span>' : '<span class="chip cg">Ahead</span>'}</div><h3>${c.n}. ${esc(c.title)}</h3>${c.sections ? `<div class="hint">Sections ${esc(c.sections[0].id)} to ${esc(c.sections[c.sections.length-1].id)}</div>` : ""}`;
+  return href(c) ? `<div class="card ${s}"><a class="stretch" href="${href(c)}">${body}</a></div>` : `<div class="card ${s}">${body}</div>`;
+}).join("");
+
+}
+</script>
 </body>
 </html>
