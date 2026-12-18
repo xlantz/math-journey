@@ -1,6 +1,6 @@
 /* Shared helpers for every page. Load after data/*.js. A page sets on <body>:
    data-base   path back to the site root ("" at root, "../" one folder down)
-   data-here   which nav link is current: home, chN, stats, projects  */
+   data-here   which nav item is current: home or chN (inside the Algebra & Trig menu), stats, projects  */
 window.SITE = {
   repo: "xlantz/math-journey",          // GitHub repo, used for the "edit my ideas" link
   branch: "main",
@@ -39,24 +39,25 @@ if(nav){
 .site .menu summary::-webkit-details-marker{display:none}
 .site .menu summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .site .menu[open] summary::after{transform:translateY(1px) rotate(-135deg)}
-.site .menu div{position:absolute;right:0;top:100%;z-index:20;min-width:200px;display:grid;padding:6px;background:#0e1822;border:1px solid #2c4c63;border-radius:10px;box-shadow:0 10px 30px #0008}
+.site .menu div{position:absolute;left:0;top:100%;z-index:20;min-width:200px;display:grid;padding:6px;background:#0e1822;border:1px solid #2c4c63;border-radius:10px;box-shadow:0 10px 30px #0008}
 .site .menu div a{padding:9px 12px;border-radius:6px}
 .site .menu div a:hover{background:#152331}
-@media(max-width:520px){.site{gap:4px 14px;font-size:14.5px}.site .home .full{display:none}}
+.site .sm{display:none}
+@media(max-width:520px){.site{gap:4px 14px;font-size:14.5px}.site .home .full{display:none}.site .lg{display:none}.site .sm{display:inline}}
 @media(max-width:360px){.site{gap:4px 12px;font-size:14px}.site .home>span{display:none}}`;
   document.head.appendChild(st);
-  const chLink = c => `<a href="${B}${c.folder}/index.html"${cur("ch"+c.n)}>Chapter ${c.n}</a>`;
-  /* one live chapter: a plain link. Two or more: a small "Chapters" menu so the bar never grows */
-  const chapters = live.length <= 1 ? live.map(chLink).join("") :
-    `<details class="menu${live.some(c => here === "ch"+c.n) ? " on" : ""}"><summary>Chapters</summary><div>${
-      live.map(c => `<a href="${B}${c.folder}/index.html"${cur("ch"+c.n)}>Chapter ${c.n}: ${esc(c.short || c.title)}</a>`).join("")}</div></details>`;
+  /* everything from the Algebra and Trigonometry book sits in one menu: its tracker, then each live chapter */
+  const algHere = here === "home" || live.some(c => here === "ch"+c.n);
+  const chapters = `<details class="menu${algHere ? " on" : ""}"><summary><span class="lg">Algebra &amp; Trig</span><span class="sm">Alg &amp; Trig</span></summary><div>` +
+    `<a href="${B}index.html"${cur("home")}>Tracker: all chapters</a>` +
+    live.map(c => `<a href="${B}${c.folder}/index.html"${cur("ch"+c.n)}>Chapter ${c.n}: ${esc(c.short || c.title)}</a>`).join("") + `</div></details>`;
   nav.setAttribute("aria-label", "Site");
-  nav.innerHTML = `<a class="home" href="${B}index.html" aria-label="Math journey home"${cur("home")}>${logo}<span>Math<span class="full"> journey</span></span></a>` +
+  nav.innerHTML = `<a class="home" href="${B}index.html" aria-label="Math journey home">${logo}<span>Math<span class="full"> journey</span></span></a>` +
     chapters +
     `<a href="${B}stats/index.html"${cur("stats")}>Statistics</a>` +
     `<a href="${B}projects/index.html"${cur("projects")}>Projects</a>` +
     `<a href="${SITE.home}">Personal site</a>`;
-  /* close the chapters menu when tapping elsewhere or pressing Escape */
+  /* close the Algebra & Trig menu when tapping elsewhere or pressing Escape */
   const menu = nav.querySelector(".menu");
   if(menu){
     document.addEventListener("click", e => { if(!menu.contains(e.target)) menu.open = false });
