@@ -1,6 +1,6 @@
 /* Shared helpers for every page. Load after data/*.js. A page sets on <body>:
    data-base   path back to the site root ("" at root, "../" one folder down)
-   data-here   which nav link is current: home, chN, projects  */
+   data-here   which nav link is current: home, chN, stats, projects  */
 window.SITE = {
   repo: "xlantz/math-journey",          // GitHub repo, used for the "edit my ideas" link
   branch: "main",
@@ -53,6 +53,7 @@ if(nav){
   nav.setAttribute("aria-label", "Site");
   nav.innerHTML = `<a class="home" href="${B}index.html" aria-label="Math journey home"${cur("home")}>${logo}<span>Math<span class="full"> journey</span></span></a>` +
     chapters +
+    `<a href="${B}stats/index.html"${cur("stats")}>Statistics</a>` +
     `<a href="${B}projects/index.html"${cur("projects")}>Projects</a>` +
     `<a href="${SITE.home}">Personal site</a>`;
   /* close the chapters menu when tapping elsewhere or pressing Escape */

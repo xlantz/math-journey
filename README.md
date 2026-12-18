@@ -11,6 +11,8 @@ index.html            Home: the journey roadmap, current section, chapters, proj
 ch2/index.html        Chapter page (sections, capstone, Alex's ideas for the chapter)
 ch2/2-1.html          Section explainer (interactive, self-contained styles)
 ch2/2-2-project.html  Interactive project page (set `workbench` on the project in projects.js to link it)
+stats/index.html      Statistics side track hub (OpenStax Introductory Statistics 2e), linked in the top nav
+stats/1-sampling-data.html  Statistics Chapter 1 explainer (self-contained styles, like the section pages)
 projects/index.html   All project ideas: Claude's and Alex's, with tickable checklists
 data/journey.js       Chapters, sections, which pages exist, and the current section
 data/projects.js      Claude's project write-ups (mini-projects and capstones)
