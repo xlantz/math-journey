@@ -6,151 +6,107 @@
 <title>Alex's math journey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261218nav9">
+<link rel="stylesheet" href="assets/site.css?v=20261218home1">
 </head>
 <body data-base="" data-here="home">
 <header class="band top">
 <div class="wrap">
 <nav class="site" id="site"></nav>
 <p class="src">From College Algebra to proof-based mathematics</p>
-<h1>Alex's math journey, plotted point by point</h1>
-<p>Every chapter is a point on the curve. Filled points are done, the amber one is where you are now, and the dashed path is what's ahead. Tap any point to see what's in it.</p>
+<h1>Alex's math journey</h1>
+<p>Two tracks, learned through real problems and practical projects: algebra and trigonometry on the road to proof-based math, and statistics alongside it. Here's where you are in each, and everything you've finished so far.</p>
 </div>
 </header>
 
 <section class="band">
-<div class="wrap hero">
-<div>
-<div class="fig wide"><svg id="road" role="img" aria-label="The journey plotted as chapter points on a rising curve"></svg></div>
-<p class="hint" style="text-align:center;margin-top:8px">x is the chapter, y is how much math you can do. Tap a point, or use Tab and Enter.</p>
-</div>
-<div>
-<div class="panel" id="now"></div>
-<div class="panel" id="pick" style="margin-top:14px" aria-live="polite"></div>
-</div>
-</div>
-</section>
-
-<section class="band alt">
 <div class="wrap">
-<h2>Chapters</h2>
-<p id="book"></p>
-<div class="key" id="chapters"></div>
+<h2>Your tracks</h2>
+<div class="two" id="tracks"></div>
 </div>
 </section>
 
-<section class="band">
-<div class="wrap two">
-<div>
-<h2>Statistics</h2>
-<p>A side track with OpenStax <i>Introductory Statistics 2e</i>: how to ask a few people and learn about everyone, how to organize data, and how to run a fair test. Same style as the algebra explainers.</p>
-<div class="btns"><a class="btn go" href="stats/1-sampling-data.html">Chapter 1: Sampling and data</a><a class="btn" href="stats/index.html">All statistics chapters</a></div>
-</div>
-<div class="panel"><h3>Chapter 1 explainer is ready</h3><p>Survey a made-up town of 400 households, try five sampling methods, build a frequency table from your own numbers, and see why random assignment beats letting people choose.</p></div>
-</div>
-</section>
-
-<section class="band alt">
-<div class="wrap two">
-<div>
-<h2>Projects</h2>
-<p>Every section ends with a practical mini-project for real people and every chapter with a capstone. Your own ideas live right beside Claude's, so nothing you think of gets lost.</p>
-<div class="btns"><a class="btn go" href="projects/index.html">Open projects</a><a class="btn" href="projects/index.html#add">Add your own idea</a></div>
-</div>
-<div class="panel" id="ptease"></div>
+<section class="band alt" id="finished">
+<div class="wrap">
+<h2>Finished projects</h2>
+<p id="fsum"></p>
+<div class="key" id="work" style="align-items:start"></div>
+<div class="btns" style="margin-top:14px"><a class="btn go" href="projects/index.html#workBox">See all finished work</a><a class="btn" href="projects/index.html">All project ideas</a><a class="btn" href="projects/index.html#add">Add your own idea</a></div>
 </div>
 </section>
 
 <footer class="band">
 <div class="wrap">
-<p class="hint">Textbook: <a href="https://openstax.org/details/books/algebra-and-trigonometry-2e">OpenStax Algebra and Trigonometry 2e</a>. Check hand graphs in the free <a href="https://www.desmos.com/calculator">Desmos calculator</a>. Ticked checklists are remembered in this browser.</p>
+<p class="hint">Textbooks: <a href="https://openstax.org/details/books/algebra-and-trigonometry-2e">OpenStax Algebra and Trigonometry 2e</a> and <a href="https://openstax.org/details/books/introductory-statistics-2e">OpenStax Introductory Statistics 2e</a>. Check hand graphs in the free <a href="https://www.desmos.com/calculator">Desmos calculator</a>. Ticked checklists are remembered in this browser.</p>
 </div>
 </footer>
 
-<script src="data/journey.js?v=20261218nav9"></script>
-<script src="data/projects.js?v=20261218nav9"></script>
-<script src="data/my-ideas.js?v=20261218nav9"></script>
-<script src="data/my-work.js?v=20261218nav9"></script>
-<script src="assets/site.js?v=20261218nav9"></script>
+<script src="data/journey.js?v=20261218home1"></script>
+<script src="data/projects.js?v=20261218home1"></script>
+<script src="data/my-ideas.js?v=20261218home1"></script>
+<script src="data/my-work.js?v=20261218home1"></script>
+<script src="data/stats.js?v=20261218home1"></script>
+<script src="assets/site.js?v=20261218home1"></script>
 <script>
 {
-const {J, P, W, esc, sectionOf, progress, allIdeas} = MJ;
-const C = J.chapters, N = C.length;
-const cur = sectionOf(J.current);
-const state = c => c.status === "done" ? "done" : c.status === "current" ? "now" : "later";
-const href = c => c.folder ? `${c.folder}/index.html` : null;
+const {J, P, W, esc, progress} = MJ;
+const S = window.STATS;
+const find = (T, id) => { for(const c of T.chapters) for(const s of (c.sections||[])) if(s.id === id) return {c, s}; return null };
 
-/* now panel */
-const proj = cur && P.find(p => p.id === cur.s.project);
-const pr = proj ? progress(proj) : null;
-document.getElementById("now").innerHTML = cur ? `<div class="row"><span class="chip cm">You are here</span><span class="hint">Chapter ${cur.c.n}</span></div>
-<div class="big">${esc(cur.s.id)} ${esc(cur.s.title)}</div>
-<div class="btns">${cur.s.page ? `<a class="btn go" href="${cur.s.page}">Open the ${esc(cur.s.id)} explainer</a>` : ""}${proj ? (W.find(w => w.project === proj.id) ? `<a class="btn" href="projects/index.html#work-${proj.id}">See your finished project</a>` : `<a class="btn" href="projects/index.html#${proj.id}">Do the mini-project</a>`) : ""}</div>
-${pr ? `<div class="hint">Mini-project proof of mastery: ${pr.done} of ${pr.total} ticked</div><div class="bar"><i style="width:${100*pr.done/pr.total}%"></i></div>` : ""}` : "";
-
-/* chapter detail panel */
-const pick = document.getElementById("pick");
-function show(i){
-  const c = C[i], s = state(c);
-  const chip = s === "done" ? '<span class="chip ci">Done</span>' : s === "now" ? '<span class="chip cm">In progress</span>' : '<span class="chip cg">Ahead</span>';
-  const secs = c.sections ? `<div class="hint">${c.sections.length} sections${c.capstone ? " plus a capstone" : ""}</div>` : "";
-  pick.innerHTML = `<div class="row">${chip}<span class="hint">Chapter ${c.n} of ${N}</span></div><h3>${esc(c.title)}</h3>${c.note ? `<p>${esc(c.note)}</p>` : ""}${secs}
-  ${href(c) ? `<div class="btns"><a class="btn" href="${href(c)}">Go to Chapter ${c.n}</a></div>` : s === "later" ? '<p class="hint">Pages for this chapter appear when you get here.</p>' : ""}`;
-  sel = i; draw();
+/* one track card: a row of chapter points (the same marks as the trackers), then where you are */
+function track(T, name, tracker, extra){
+  const cur = find(T, T.current), C = T.chapters, N = C.length;
+  const done = C.filter(c => c.status === "done").length;
+  const si = cur ? cur.c.sections.indexOf(cur.s) : 0, sn = cur ? cur.c.sections.length : 1;
+  const ch = c => c.folder ? `${c.folder}/index.html` : null;
+  return `<div class="panel">
+<div class="row"><span class="chip cb">${esc(name)}</span><span class="hint">${esc(T.book)}</span></div>
+<div class="fig" style="aspect-ratio:auto;height:92px;max-width:none;margin:10px 0"><svg class="mini" data-n="${N}" data-done="${done}" data-cur="${cur ? cur.c.n : 0}" role="img" aria-label="${esc(name)}: chapter ${cur ? cur.c.n : 1} of ${N}"></svg></div>
+${cur ? `<div class="row"><span class="chip cm">You are here</span><span class="hint">Chapter ${cur.c.n} of ${N}: ${esc(cur.c.title)}</span></div>
+<div class="big" style="white-space:normal;margin:4px 0 8px">${esc(cur.s.id)} ${esc(cur.s.title)}</div>
+<div class="hint">Section ${si + 1} of ${sn} in this chapter · ${done} of ${N} chapters done</div>
+<div class="bar"><i style="width:${100 * (done + si / sn) / N}%"></i></div>` : ""}
+<div class="btns">${cur && cur.s.page ? `<a class="btn go" href="${cur.s.page}">Open the ${esc(cur.s.id)} explainer</a>` : ""}<a class="btn" href="${tracker}">Open the tracker</a>${cur && ch(cur.c) ? `<a class="btn" href="${ch(cur.c)}">Chapter ${cur.c.n}</a>` : ""}</div>
+${extra || ""}
+</div>`;
 }
+const cs = J.chapters.find(c => c.n === (find(J, J.current) || {c:{n:0}}).c.n);
+const proj = (() => { const f = find(J, J.current); return f && P.find(p => p.id === f.s.project) })();
+const pr = proj ? progress(proj) : null;
+const algExtra = proj ? `<p class="hint" style="margin:6px 0 0">Mini-project: <a href="${W.find(w => w.project === proj.id) ? `projects/index.html#work-${proj.id}` : `projects/index.html#${proj.id}`}">${esc(proj.title)}</a> · ${pr.done} of ${pr.total} ticked</p>` : "";
+document.getElementById("tracks").innerHTML =
+  track(J, "Algebra & Trig", "algebra/index.html", algExtra) +
+  track(S, "Statistics", "stats/index.html", '<p class="hint" style="margin:6px 0 0">Each chapter\'s explainer appears when you reach it.</p>');
 
-/* journey plane */
-const svg = document.getElementById("road");
-let sel = C.findIndex(c => c.status === "current"); if(sel < 0) sel = 0;
-const f = x => 0.6 + 0.03*x*x + 0.4*x, O = 0.9; /* chapter n sits at x = n + O */
-function draw(){
-  const W = svg.clientWidth, H = svg.clientHeight; if(!W) return;
-  const narrow = W < 520, pad = narrow ? 26 : 38;
-  const XM = N + O + 1.3, YM = Math.ceil(f(XM)) + 1;
-  const ux = (W - 2*pad) / XM, uy = (H - 2*pad) / YM;
-  const X = x => pad + x*ux, Y = y => H - pad - y*uy;
-  let g = "";
-  for(let i = 1; i <= Math.floor(XM); i++) g += `<line class="${i%5===0?"gl5":"gl"}" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(YM)}"/>`;
-  for(let j = 1; j <= YM; j++) g += `<line class="${j%5===0?"gl5":"gl"}" x1="${X(0)}" y1="${Y(j)}" x2="${X(XM)}" y2="${Y(j)}"/>`;
-  g += `<line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(XM)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(YM)}"/>`;
-  g += `<text class="lab" x="${X(XM)-4}" y="${Y(0)-8}" text-anchor="end">chapter</text>`;
-  const ci = C.findIndex(c => c.status === "current"), split = ci < 0 ? 0 : C[ci].n + O;
-  const pth = (a, b) => { let d = ""; for(let x = a; x <= b + 1e-9; x += 0.05) d += (d ? "L" : "M") + X(x).toFixed(1) + " " + Y(f(x)).toFixed(1); return d };
-  g += `<path class="trail" d="${pth(0, split)}"/><path class="ahead" d="${pth(split, XM - .2)}"/>`;
-  /* the goal star */
-  const gx = X(XM - .2), gy = Y(f(XM - .2));
-  const star = Array.from({length: 10}, (_, k) => { const r = k % 2 ? 6 : 14, a = -Math.PI/2 + k*Math.PI/5; return `${(gx + r*Math.cos(a)).toFixed(1)},${(gy + r*Math.sin(a)).toFixed(1)}` }).join(" ");
-  g += `<polygon class="pm" points="${star}"/><text class="lab" x="${gx + 12}" y="${gy - 22}" text-anchor="end">${narrow ? "Proofs" : "Proof-based math"}</text>`;
-  C.forEach((c, i) => {
-    const x = X(c.n + O), y = Y(f(c.n + O)), s = state(c), on = i === sel;
-    let mark = s === "done" ? `<circle cx="${x}" cy="${y}" r="10" style="fill:var(--ink)"/><path d="M${x-4.5} ${y}l3 3.2 6-6.4" stroke="var(--bg)" stroke-width="2.6" fill="none"/>`
-      : s === "now" ? `<g class="pulse"><rect class="pm" x="${x-9}" y="${y-9}" width="18" height="18" transform="rotate(45 ${x} ${y})"/></g>`
-      : `<circle class="ring" cx="${x}" cy="${y}" r="8"/>`;
-    if(on) mark = `<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="var(--a)" stroke-width="2.5"/>` + mark;
-    const lbl = narrow ? String(c.n) : `${c.n} ${c.short}`;
-    const below = i % 2 === 1, dx = below ? 14 : -14, dy = below ? 24 : -14;
-    g += `<g class="pt" tabindex="0" role="button" data-i="${i}" aria-label="Chapter ${c.n}: ${esc(c.title)}">${mark}<circle class="hit" cx="${x}" cy="${y}" r="20"/>
-    <text ${on ? 'class="lab"' : ""} x="${x + dx}" y="${y + dy}" text-anchor="${below ? "start" : "end"}">${esc(lbl)}</text></g>`;
-  });
+/* chapter points, drawn to fit the card */
+function drawMini(svg){
+  const Wd = svg.clientWidth, H = svg.clientHeight; if(!Wd) return;
+  const n = +svg.dataset.n, d = +svg.dataset.done, c = +svg.dataset.cur, pad = 18, y = 40;
+  const X = i => pad + (Wd - 2 * pad) * (i - 1) / (n - 1);
+  let g = `<line class="ax" x1="${pad - 8}" y1="${y}" x2="${Wd - pad + 8}" y2="${y}"/>`;
+  if(c > 1) g += `<line style="stroke:var(--ink);stroke-width:5;stroke-linecap:round" x1="${X(1)}" y1="${y}" x2="${X(c)}" y2="${y}"/>`;
+  for(let i = 1; i <= n; i++){
+    const x = X(i);
+    g += i === c ? `<g class="pulse"><rect class="pm" x="${x-8}" y="${y-8}" width="16" height="16" transform="rotate(45 ${x} ${y})"/></g>`
+      : i <= d ? `<circle cx="${x}" cy="${y}" r="8" style="fill:var(--ink)"/>` : `<circle class="ring" cx="${x}" cy="${y}" r="6.5"/>`;
+    if(i === 1 || i === n || i === c || Wd > 420) g += `<text class="${i === c ? "lab" : ""}" x="${x}" y="${y + 30}" text-anchor="middle">${i}</text>`;
+  }
   svg.innerHTML = g;
 }
-svg.addEventListener("click", e => { const p = e.target.closest(".pt"); if(p) show(+p.dataset.i) });
-svg.addEventListener("keydown", e => { const p = e.target.closest(".pt"); if(p && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); show(+p.dataset.i); svg.querySelector(`.pt[data-i="${p.dataset.i}"]`)?.focus() } });
-const roadObs = new ResizeObserver(draw); roadObs.observe(svg);
-show(sel);
+const miniObs = new ResizeObserver(es => es.forEach(e => drawMini(e.target)));
+document.querySelectorAll("svg.mini").forEach(s => miniObs.observe(s));
 
-/* chapter cards */
-document.getElementById("book").innerHTML = `Following <a href="${J.bookUrl}">${esc(J.book)}</a>, one chapter at a time. Done chapters are outlined green; the current one, amber.`;
-document.getElementById("chapters").innerHTML = C.map(c => {
-  const s = state(c), body = `<div class="row">${s === "done" ? '<span class="chip ci">Done</span>' : s === "now" ? '<span class="chip cm">In progress</span>' : '<span class="chip cg">Ahead</span>'}</div><h3>${c.n}. ${esc(c.title)}</h3>${c.sections ? `<div class="hint">Sections ${esc(c.sections[0].id)} to ${esc(c.sections[c.sections.length-1].id)}</div>` : ""}`;
-  return href(c) ? `<div class="card ${s}"><a class="stretch" href="${href(c)}">${body}</a></div>` : `<div class="card ${s}">${body}</div>`;
+/* finished projects */
+const nice = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+document.getElementById("fsum").textContent = W.length ? `${W.length} finished so far, each with your own numbers, math and explanation.` : "None yet. Your first finished project will show up here.";
+document.getElementById("work").innerHTML = W.slice().reverse().map(w => {
+  const p = P.find(x => x.id === w.project) || {};
+  const sec = p.section === "capstone" ? `Chapter ${p.chapter} capstone` : p.section ? `Section ${p.section}` : "";
+  return `<a class="card done" style="display:block;text-decoration:none;color:inherit" href="projects/index.html#work-${esc(w.project)}">
+${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.imageAlt || "")}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:8px" loading="lazy">` : ""}
+<div class="row">${sec ? `<span class="chip cb">${esc(sec)}</span>` : ""}<span class="chip ci">Done</span></div>
+<h3>${esc(w.title)}</h3>${p.title ? `<div class="hint">Project: ${esc(p.title)}</div>` : ""}${w.finished ? `<div class="hint">Finished ${nice(w.finished)}</div>` : ""}
+<p style="margin:8px 0 0;font-weight:700;color:var(--b)">See my work &rarr;</p></a>`;
 }).join("");
-
-/* projects teaser */
-const mine = allIdeas().length;
-const chP = P.filter(p => p.chapter === (cur ? cur.c.n : 2));
-document.getElementById("ptease").innerHTML = `<div class="row"><span class="big">${P.length}</span><span>project ideas from Claude</span></div><div class="row"><span class="big">${mine}</span><span>of your own ideas so far</span></div><div class="row"><span class="big">${W.length}</span><span>finished, with your own map and math</span></div>${W.length ? '<a href="projects/index.html#workBox">See your finished work</a>' : ""}<hr>
-<h3>Chapter ${cur ? cur.c.n : 2}</h3><ul style="margin:0;padding-left:1.2em">${chP.map(p => `<li><a href="projects/index.html#${p.id}">${p.section === "capstone" ? "Capstone" : esc(p.section)}: ${esc(p.title)}</a></li>`).join("")}</ul>`;
 }
 </script>
 </body>

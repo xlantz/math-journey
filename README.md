@@ -7,7 +7,8 @@ Hosted on GitHub Pages from the `main` branch root.
 ## Layout
 
 ```
-index.html            Home: the journey roadmap, current section, chapters, projects teaser
+index.html            Home: both tracks (where you are in each) and finished projects
+algebra/index.html    Algebra & Trig tracker: the journey curve, current section, chapters, projects teaser
 ch2/index.html        Chapter page (sections, capstone, Alex's ideas for the chapter)
 ch2/2-1.html          Section explainer (interactive, self-contained styles)
 ch2/2-2-project.html  Interactive project page (set `workbench` on the project in projects.js to link it)

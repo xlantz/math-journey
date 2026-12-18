@@ -1,6 +1,6 @@
 /* Shared helpers for every page. Load after data/*.js. A page sets on <body>:
    data-base   path back to the site root ("" at root, "../" one folder down)
-   data-here   which nav item is current: home or chN (inside the Algebra & Trig menu), stats, projects  */
+   data-here   which nav item is current: home, alg or chN (inside the Algebra & Trig menu), stats, projects  */
 window.SITE = {
   repo: "xlantz/math-journey",          // GitHub repo, used for the "edit my ideas" link
   branch: "main",
@@ -47,12 +47,12 @@ if(nav){
 @media(max-width:360px){.site{gap:4px 12px;font-size:14px}.site .home>span{display:none}}`;
   document.head.appendChild(st);
   /* everything from the Algebra and Trigonometry book sits in one menu: its tracker, then each live chapter */
-  const algHere = here === "home" || live.some(c => here === "ch"+c.n);
+  const algHere = here === "alg" || live.some(c => here === "ch"+c.n);
   const chapters = `<details class="menu${algHere ? " on" : ""}"><summary><span class="lg">Algebra &amp; Trig</span><span class="sm">Alg &amp; Trig</span></summary><div>` +
-    `<a href="${B}index.html"${cur("home")}>Tracker: all chapters</a>` +
+    `<a href="${B}algebra/index.html"${cur("alg")}>Tracker: all chapters</a>` +
     live.map(c => `<a href="${B}${c.folder}/index.html"${cur("ch"+c.n)}>Chapter ${c.n}: ${esc(c.short || c.title)}</a>`).join("") + `</div></details>`;
   nav.setAttribute("aria-label", "Site");
-  nav.innerHTML = `<a class="home" href="${B}index.html" aria-label="Math journey home">${logo}<span>Math<span class="full"> journey</span></span></a>` +
+  nav.innerHTML = `<a class="home" href="${B}index.html" aria-label="Math journey home"${cur("home")}>${logo}<span>Math<span class="full"> journey</span></span></a>` +
     chapters +
     `<a href="${B}stats/index.html"${cur("stats")}>Statistics</a>` +
     `<a href="${B}projects/index.html"${cur("projects")}>Projects</a>` +
