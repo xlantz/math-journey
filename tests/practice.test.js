@@ -13,7 +13,7 @@ const back = t => { let s = t.replace(/\{,\}|\\mathopen\{\}/g,"").replace(/([a-z
   return s.replace(/\\left\|/g,"|(").replace(/\\right\|/g,")|").replace(/\\left|\\right/g,"").replace(/\\cdot|\\,/g,"*").replace(/\\pm/g,"±").replace(/\\le\b/g,"<=").replace(/\\ge\b/g,">=").replace(/\\ne\b/g,"!=").replace(/\\infty/g,"inf").replace(/\\/g," ") };
 const vals = (s, i) => { const n = MX.parse(s), e = {}; MX.varsOf(n).forEach(v => e[v] = 0.83+0.037*(v.charCodeAt(0)-64)+0.11*(v.charCodeAt(2)%7||0)+0.21*i); return (n.k === "rel" ? n.parts : [n]).map(x => MX.evalN(x,e)) };
 const seenTex = new Set();
-function faithful(k, s, t){
+function faithful(k, s, t){ if(/(?:^|[^a-z\\])(?:[a-z] ){3,}[a-z]\b/.test(t)) fail(k, "a word was split into letters: " + t);
   if(seenTex.has(s) || /[;U]|^\s*[\[(<].*,|,/.test(s) || /begin|langle|text/.test(t) || /[fgh]\([^()]*\)\^/.test(s)) return; seenTex.add(s); let a; try{ a = [vals(s,0),vals(s,1)] }catch(e){ return }
   let b; try{ b = [vals(back(t),0),vals(back(t),1)] }catch(e){ return fail(k, `reads back badly: ${s} -> ${t} (${e.message})`) }
   if(a.some((x,i) => x.length !== b[i].length || x.some((v,j) => [0,1].some(c => isFinite(v[c]) && Math.abs(v[c]-b[i][j][c]) > 1e-6*Math.max(1,Math.abs(v[c])))))) fail(k, `shows something else: ${s} -> ${t}`);

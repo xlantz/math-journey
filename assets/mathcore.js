@@ -4,14 +4,14 @@
 (function(root){
 "use strict";
 const FN = ["arcsin","arccos","arctan","asin","acos","atan","sinh","cosh","tanh","sqrt","cbrt","root","sin","cos","tan","sec","csc","cot","log","exp","ln"];
-const CONST = ["theta","alpha","beta","lambda","phi","inf","pi"];
+const CONST = ["theta","alpha","beta","lambda","sigma","delta","gamma","rho","mu","phi","inf","pi"];
 const ALIAS = {asin:"arcsin", acos:"arccos", atan:"arctan"};
 class MathError extends Error {}
 const bad = m => { throw new MathError(m) };
 
 function norm(s){
   return String(s).replace(/[−–—]/g,"-").replace(/[×·⋅]/g,"*").replace(/÷/g,"/").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4")
-    .replace(/√/g,"sqrt").replace(/∞/g,"inf").replace(/infinity|infty|\boo\b/gi,"inf").replace(/π/g,"pi").replace(/θ/g,"theta").replace(/λ/g,"lambda")
+    .replace(/√/g,"sqrt").replace(/∞/g,"inf").replace(/infinity|infty|\boo\b/gi,"inf").replace(/π/g,"pi").replace(/θ/g,"theta").replace(/λ/g,"lambda").replace(/σ/g,"sigma").replace(/μ|µ/g,"mu").replace(/ρ/g,"rho").replace(/δ/g,"delta").replace(/γ/g,"gamma").replace(/α/g,"alpha").replace(/β/g,"beta")
     .replace(/≤|=</g,"<=").replace(/≥/g,">=").replace(/≠/g,"!=").replace(/∪/g,"U").replace(/\*\*/g,"^").replace(/\u00a0/g," ").trim();
 }
 function lex(s){
@@ -131,7 +131,7 @@ const varsOf = n => { const s = new Set(); walk(n, x => { if(x.k === "v" && !["p
 const has = (n, pred) => { let r = false; walk(n, x => { if(pred(x)) r = true }); return r };
 
 /* ---------- expression -> TeX, tidying 1x, +0 and "+ -3" ---------- */
-const GREEK = {theta:"\\theta",alpha:"\\alpha",beta:"\\beta",lambda:"\\lambda",phi:"\\phi",pi:"\\pi",inf:"\\infty"};
+const GREEK = {theta:"\\theta",alpha:"\\alpha",beta:"\\beta",lambda:"\\lambda",sigma:"\\sigma",delta:"\\delta",gamma:"\\gamma",rho:"\\rho",mu:"\\mu",phi:"\\phi",pi:"\\pi",inf:"\\infty"};
 const isZero = n => (n.k === "n" && n.v === 0) || (n.k === "neg" && isZero(n.a)) || (n.k === "*" && (isZero(n.a)||isZero(n.b))) || (n.k === "/" && isZero(n.a));
 function sign(n){ /* pull a leading minus out: returns [negative?, node] */
   if(n.k === "neg"){ const [s,m] = sign(n.a); return [!s, m] }
