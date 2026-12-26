@@ -43,6 +43,7 @@ function calc(k, q, a){
   if(t === "sum"){ let r = 0; for(let i = x; i < 160; i++){ const w = ev(f,{n:i}); if(isFinite(w)) r += w } if(!near(r, ev(a.s), 1e-4)) no(r) }
   if(t === "limn"){ const r = ev(f,{n:1e5}); if(!near(r, ev(a.s), 3e-3)) no(r) }
   if(["mv","inv","eig","evec","nul","rank","ls","sim"].includes(t)) linear(k, q, a, no);
+  if(t === "ode"){ const g = u => ev(a.s,{x:u}); let c = 0; for(const u of [.13,.41,.87,-.32]){ const h = 1e-3, y = g(u), P = (g(u+h)-g(u-h))/(2*h), Q = (g(u+h)-2*y+g(u-h))/(h*h), v = ev(f,{x:u,y,p:P,q:Q}); if(![y,P,Q,v].every(isFinite)) continue; c++; if(Math.abs(v) > 2e-3*(1+Math.abs(y)+Math.abs(P)+Math.abs(Q))) return no(`residual ${v} at ${u}`) } if(!c) no("no sample points"); if(x){ if(!near(g(x[0]),x[1],1e-7)) no("start"); if(x.length > 2 && !near((g(x[0]+1e-5)-g(x[0]-1e-5))/2e-5,x[2],1e-4)) no("start slope") } }
   if(t === "val"){ if(!near(ev(f), ev(a.s), x || 1e-6)) no(ev(f)) }
 }
 /* linear algebra answers are put back into the matrix they came from */
