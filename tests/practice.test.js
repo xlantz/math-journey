@@ -4,6 +4,7 @@
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
 global.MX = require(root + "/assets/mathcore.js"); const FIG = require(root + "/assets/figs.js");
 require(root + "/data/chapter-projects.js"); require(root + "/data/chapter-projects-calc.js");
+require(root + "/data/chapter-projects.js"); require(root + "/data/chapter-projects-adv.js");
 fs.readdirSync(root + "/data/practice").forEach(f => require(root + "/data/practice/" + f));
 const T = require(root + "/data/track.js"), {check, ev, T: tex, setSeed} = MX, pre = process.argv[2] || "", katex = require(root + "/assets/katex/katex.min.js");
 let bad = 0, n = 0; const seen = {}, fail = (k, m) => { bad++; seen[k] = (seen[k]||0)+1; if(seen[k] < 4) console.log("FAIL", k, m) };
@@ -41,7 +42,22 @@ function calc(k, q, a){
   if(t === "dbl"){ const [, , p, r, lo, hi] = a.chk, v = simp(u => simp(w => ev(f,{x:u,y:w}), ev(lo,{x:u}), ev(hi,{x:u}), 40), ev(p), ev(r), 40); if(!near(v, ev(a.s), 1e-5)) no(v) }
   if(t === "sum"){ let r = 0; for(let i = x; i < 160; i++){ const w = ev(f,{n:i}); if(isFinite(w)) r += w } if(!near(r, ev(a.s), 1e-4)) no(r) }
   if(t === "limn"){ const r = ev(f,{n:1e5}); if(!near(r, ev(a.s), 3e-3)) no(r) }
+  if(["mv","inv","eig","evec","nul","rank","ls","sim"].includes(t)) linear(k, q, a, no);
   if(t === "val"){ if(!near(ev(f), ev(a.s), x || 1e-6)) no(ev(f)) }
+}
+/* linear algebra answers are put back into the matrix they came from */
+function linear(k, q, a, no){
+  const [t, X, y, flat] = a.chk, num = s => s.split(",").map(u => ev(u)), vec = () => num(a.s.replace(/[<>()]/g,"")), rows = () => a.s.split(";").map(num), eq = (p,r) => Math.abs(p-r) < 1e-8;
+  const dot = (p,r) => p.reduce((s,u,i) => s+u*r[i],0), mv = (M,p) => M.map(r => dot(r,p)), mul = (M,N) => M.map(r => N[0].map((_,j) => r.reduce((s,u,i) => s+u*N[i][j],0))), same = (M,N) => M.every((r,i) => r.every((u,j) => eq(u,N[i][j])));
+  const det = M => M.length === 1 ? M[0][0] : M[0].reduce((s,u,j) => s+(j%2?-1:1)*u*det(M.slice(1).map(r => r.filter((_,i) => i !== j))),0), cols = M => M[0].map((_,j) => M.map(r => r[j]));
+  if(t === "mv" && !mv(X,vec()).every((u,i) => eq(u,y[i]))) no();
+  if(t === "inv" && !same(mul(X,rows()), X.map((r,i) => r.map((_,j) => +(i===j))))) no();
+  if(t === "sim" && !same(mul(y,rows()), mul(X,y))) no();
+  if(t === "eig"){ const l = num(a.s), tr = X.reduce((s,r,i) => s+r[i],0); if(!l.every(v => eq(det(X.map((r,i) => r.map((u,j) => u-(i===j?v:0)))),0))) no(); if(l.length === X.length && !eq(l.reduce((s,u) => s+u,0),tr)) no("trace") }
+  if(t === "evec"){ const w = vec(); if(!w.some(Boolean) || !mv(X,w).every((u,i) => eq(u,y*w[i]))) no() }
+  if(t === "nul"){ const w = vec(); if(!w.some(Boolean) || !mv(X,w).every(u => eq(u,0))) no() }
+  if(t === "ls"){ const w = vec(), fit = flat ? w : mv(X,w); if(!cols(X).every(c => eq(dot(c,y.map((u,i) => u-fit[i])),0))) no(); if(flat && !X.every((r,i) => X.every((s,j) => eq(r[0]*w[j],s[0]*w[i])))) no("off the line") }
+  if(t === "rank"){ /* biggest square piece with a nonzero determinant */ const sub = (n,m) => m === 0 ? [[]] : n < m ? [] : [...sub(n-1,m), ...sub(n-1,m-1).map(c => [...c,n-1])]; let r = 0; for(let m = 1; m <= Math.min(X.length,X[0].length); m++) if(sub(X.length,m).some(R => sub(X[0].length,m).some(C => !eq(det(R.map(i => C.map(j => X[i][j]))),0)))) r = m; if(r !== ev(a.s)) no(r) }
 }
 for(const [key, sec] of Object.entries(PRACTICE)){
   if(!key.startsWith(pre)) continue; if(!T.sec[key]) fail(key, "not in track.js");

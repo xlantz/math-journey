@@ -234,7 +234,7 @@ const A = {
   x:(s,o)=>O("expr",s,o),           // an expression with letters. o.fac: needed factors, o.expand, o.C, o.pos, o.test
   q:(s,o)=>O("eq",s,o),             // an equation such as "x^2+y^2=25"
   iv:(s,o)=>O("iv",s,o),            // interval notation: "(-inf,3]U(5,inf)", "all", "none"
-  p:(s,o)=>O("pts",s,o),            // points or vectors: "(3,-2)" or "(1,2),(3,4)"
+  p:(s,o)=>O("pts",s,o),            // points or vectors: "(3,-2)" or "(1,2),(3,4)". o.dir: any nonzero multiple will do
   m:(s,o)=>O("mat",s,o),            // matrix "1,2;3,4"
   c:(right,...wrong)=>({kind:"choice", s:right, right, wrong})
 };
@@ -345,6 +345,7 @@ function check(spec, input){
     if(spec.kind === "pts"){
       if(NONE.test(s)) return {ok: spec.s === "none"}; if(spec.s === "none") return {ok:false};
       const W = tuples(spec.s), G = tuples(s); if(G[0].length !== W[0].length) return {redo:`Type it like (${W[0].map((_,i) => "abc"[i]).join(", ")}).`};
+      if(spec.dir){ const w = W[0].map(x => evalN(x.node)[0]), g = G[0].map(x => evalN(x.node)[0]), i = w.findIndex(x => Math.abs(x) > 1e-9), k = g[i]/w[i]; if(g.every(x => Math.abs(x) < 1e-9)) return {redo:"It can't be the zero vector."}; return {ok: G.length === 1 && Math.abs(k) > 1e-9 && g.every((x,j) => Math.abs(x-k*w[j]) <= Math.max(1e-6*Math.abs(k)*Math.max(1,Math.abs(w[j])), tolFor(G[0][j].raw,[x,0],spec)))} }   /* any nonzero multiple */
       const same = (g,w) => g.length === w.length && g.every((x,i) => { const v = evalN(w[i].node); return close(evalN(x.node), v, tolFor(x.raw,v,spec)) });
       const ok = G.length === W.length && W.every(w => G.some(g => same(g,w))); return {ok, note: !ok && G.length < W.length && G.every(g => W.some(w => same(g,w))) ? "Right so far, but there is another one." : ""};
     }
