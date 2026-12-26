@@ -151,7 +151,13 @@ var TRACK = {
     {n:2, title:"Properties of spaces", bk:"Point-set notes, chapters 2 to 4", secs:["2.1 Connectedness","2.2 Compactness","2.3 Hausdorff Spaces and Quotients"]},
     {n:3, title:"Algebraic topology", bk:"Algebraic Topology, chapters 1 and 2", secs:["3.1 Loops and the Fundamental Group","3.2 Van Kampen and Covering Spaces","3.3 Homology and Euler Characteristic"]}
   ]},
-  { id:"gradalg", ready:false, title:"Graduate algebra", route:"later", hours:180, book:"Milne, Group Theory and Fields and Galois Theory notes (free)", link:"https://www.jmilne.org/math/CourseNotes", topics:["Modules","Galois theory","Commutative algebra"]},
+  { id:"gradalg", ready:true, title:"Graduate algebra", route:"later", hours:180, book:"Milne, Group Theory, Fields and Galois Theory, and Algebraic Geometry notes (free)", link:"https://www.jmilne.org/math/CourseNotes",
+    chapters: [
+    {n:1, title:"Groups", bk:"Group Theory, chapters 5 and 6", secs:["1.1 Sylow Theorems at Work","1.2 Solvable Groups and Series"]},
+    {n:2, title:"Modules", bk:"Ash, Abstract Algebra: The Basic Graduate Year, chapter on modules", secs:["2.1 Modules over a PID","2.2 Canonical Forms","2.3 Exact Sequences and Tensor Products"]},
+    {n:3, title:"Galois theory", bk:"Fields and Galois Theory, chapters 2 to 5", secs:["3.1 Splitting Fields and Separability","3.2 The Galois Correspondence","3.3 Radicals and Constructions"]},
+    {n:4, title:"Commutative algebra", bk:"Algebraic Geometry, chapters 1 and 2", secs:["4.1 Noetherian Rings and Localization","4.2 The Nullstellensatz"]}
+  ]},
   { id:"thesis", title:"Master's project", route:"later", hours:200, topics:["Pick one area","Read one research paper closely","Write a 20 to 40 page exposition with your own examples and full proofs"]}
   ]
 };
