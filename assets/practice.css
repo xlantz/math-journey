@@ -1,0 +1,52 @@
+/* Practice pages. Loaded after site.css, same tokens. */
+.pq{font-size:20px;line-height:1.6;min-height:3.2em;margin:6px 0 12px}
+.pq .katex{font-size:1.12em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.5em 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px}
+.ans input,.field{flex:1 1 11em;font:700 19px "Atkinson Hyperlegible",sans-serif;min-height:48px;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);width:100%}
+textarea.field{font-weight:400;font-size:16.5px;min-height:110px;display:block}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.keys button{min-height:44px;min-width:44px;padding:4px 10px;justify-content:center;border:1px solid var(--grid2)}
+.see{min-height:2em;color:var(--mut);overflow-x:auto}
+.see .katex{color:var(--ink);font-size:1.1em}
+.opts{display:grid;gap:8px}
+.opts button{justify-content:flex-start;text-align:left;font-weight:500;width:100%}
+.opts .right{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.opts .wrong{border-color:var(--a)}
+.fb{font-weight:700;margin:10px 0;min-height:1.6em}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--a)}.fb.redo{color:var(--mut)}
+ol.work{margin:8px 0;padding-left:1.3em}ol.work li{margin-bottom:6px;overflow-wrap:anywhere}
+.pfig{display:block;width:100%;max-width:480px;height:auto;margin:10px auto;background:var(--bg);border-radius:12px;box-shadow:0 0 0 1px var(--grid2)}
+.board{list-style:none;margin:0;padding:0}
+.board li{border-bottom:1px solid var(--grid2)}
+.board li:last-child{border:0}
+.board button{width:100%;border:0;background:none;border-radius:6px;padding:8px 6px;font:500 16.5px "Atkinson Hyperlegible",sans-serif;justify-content:space-between;gap:12px;text-align:left}
+.board button[aria-pressed=true]{background:color-mix(in srgb,var(--m) 22%,transparent)}
+.pips{display:flex;gap:4px;align-items:center;flex:none;font:700 13px Outfit,sans-serif;color:var(--mut)}
+.pips i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--grid2)}
+.pips i.on{background:var(--b);box-shadow:none}.pips.solid i.on{background:var(--ok)}.pips.mastered{color:var(--ok)}
+.sl{display:grid;grid-template-columns:minmax(6em,auto) 1fr 3.4em;gap:10px;align-items:center;margin:6px 0;font-weight:700}
+.sl input{width:100%;height:32px;accent-color:var(--b)}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.crumbs{font-size:15px}
+.secs{list-style:none;margin:0;padding:0}
+.secs li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--grid2)}
+.secs .id{font:800 18px Outfit,sans-serif}
+.meter{display:flex;gap:3px;align-items:center}.meter i{width:10px;height:18px;border-radius:3px;background:var(--grid)}.meter i.s{background:var(--b)}.meter i.g{background:var(--ok)}.meter i.p{background:var(--grid2)}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route>li{position:relative;padding:0 0 18px 40px}
+.route>li::before{content:"";position:absolute;left:12px;top:26px;bottom:-4px;width:3px;background:var(--grid2)}
+.route>li:last-child::before{display:none}
+.route>li::after{content:"";position:absolute;left:4px;top:8px;width:19px;height:19px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--grid2)}
+.route>li.open::after{background:var(--m);box-shadow:none}
+.route details{margin:0}
+.route summary{line-height:1.5}
+.steps4{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(13em,1fr))}
+.steps4 li{counter-increment:s;border-top:4px solid var(--b);padding-top:10px}
+.steps4 li::before{content:counter(s);font:800 26px Outfit,sans-serif;color:var(--b)}
+.steps4 h3{margin:2px 0 4px}
+p.big2{margin-bottom:8px}
+.big2{font:800 clamp(30px,4vw,44px) Outfit,sans-serif;line-height:1.1}
+.task{border-top:1px solid var(--grid2);padding:20px 0}
+.task.ok h3::after{content:" ✓";color:var(--ok)}
+@media(max-width:600px){.secs li{grid-template-columns:2.8em minmax(0,1fr)}.secs .meter{grid-column:2}.pq{font-size:18.5px}.sl{grid-template-columns:5.5em 1fr 3em}}
+@media print{.keys,.btns,nav{display:none}}

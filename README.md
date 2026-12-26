@@ -18,6 +18,18 @@ projects/index.html   All project ideas: Claude's and Alex's, with tickable chec
 data/journey.js       Chapters, sections, which pages exist, and the current section
 data/projects.js      Claude's project write-ups (mini-projects and capstones)
 data/my-ideas.js      Alex's own ideas (edit on GitHub to make them permanent)
+practice/index.html   Fast track: the route from algebra to Econ PhD and master's level math, progress, reviews
+practice/section.html Practice for one section (?s=alg-2.4) or all due reviews (?review=1)
+practice/test.html    Chapter test (?c=alg-2)
+practice/project.html Chapter project with given numbers (?c=alg-2)
+data/track.js         Every course, chapter and section on the route, with book links
+data/practice/*.js    The problem generators, one entry per section
+data/chapter-projects.js  The chapter projects
+assets/mathcore.js    Reads typed math, renders it, checks answers
+assets/figs.js        Graphs, number lines, unit circles, triangles, bar charts
+assets/practice.js    Mastery rules (RULE at the top), answer box, progress storage
+assets/katex/         KaTeX 0.16.11 (MIT license), for math notation
+tests/practice.test.js    Run `node tests/practice.test.js` after changing any problem
 assets/site.css       Shared look (same tokens as the explainer pages)
 assets/site.js        Shared nav, project renderer, checklist memory, ideas helpers
 ```
@@ -28,6 +40,16 @@ assets/site.js        Shared nav, project renderer, checklist memory, ideas help
    `<nav class="site" id="site">` line, the `data-base="../"` on `<body>`, and the four
    `<script src>` lines before the page's own script.
 2. In `data/journey.js`, set `page: "ch2/2-2.html"` on that section, and move `current`.
+
+## Open a new course for practice
+
+1. In `data/track.js`, give the course `chapters` and set `ready: true`.
+2. Add `data/practice/<course>.js`. Copy the shape of `alg-a.js`: each skill has an id, a name, an idea and a
+   function that returns a fresh question, answer, steps and optional picture. Write original problems and never copy
+   them from a textbook.
+3. Add its `<script>` tag to the four pages in `practice/`, add its projects to `data/chapter-projects.js`, and run the tests.
+
+Never change a skill's id once it's live: saved progress is stored under it.
 
 ## Start a new chapter
 

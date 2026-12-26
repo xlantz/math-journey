@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=20261226p1">
+<link rel="stylesheet" href="../assets/practice.css?v=20261226p1">
+</head>
+<body data-base="../" data-here="practice">
+<header class="band top"><div class="wrap"><nav class="site" id="site"></nav><p class="src"><a href="index.html">Fast track</a></p><h1 id="title"></h1><p id="who"></p></div></header>
+<section class="band"><div class="wrap" style="max-width:860px" id="main"></div></section>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../data/journey.js?v=20261226p1"></script>
+<script src="../data/projects.js?v=20261226p1"></script>
+<script src="../data/my-ideas.js?v=20261226p1"></script>
+<script src="../data/my-work.js?v=20261226p1"></script>
+<script src="../assets/site.js?v=20261226p1"></script>
+<script src="../assets/mathcore.js?v=20261226p1"></script>
+<script src="../assets/figs.js?v=20261226p1"></script>
+<script src="../data/track.js?v=20261226p1"></script>
+<script src="../data/chapter-projects.js?v=20261226p1"></script>
+<script src="../data/practice/alg-a.js?v=20261226p1"></script>
+<script src="../data/practice/alg-b.js?v=20261226p1"></script>
+<script src="../data/practice/alg-c.js?v=20261226p1"></script>
+<script src="../assets/practice.js?v=20261226p1"></script>
+<script>
+{
+const {M, answerBox, ansHtml, workHtml} = PR, {esc, store} = MJ, $ = id => document.getElementById(id), key = new URLSearchParams(location.search).get("c") || "alg-2", p = PROJ[key], ch = TRACK.chap[key];
+if(!p){ $("title").textContent = "This project isn't open yet"; $("main").innerHTML = '<p>Pick a chapter from the <a href="index.html">fast track</a>.</p>' }
+else {
+document.title = p.title; $("title").textContent = p.title; $("who").textContent = `Chapter ${ch.n} project. ${p.time}. Who it helps: ${p.who}`;
+const S = store.get("proj:"+key, {}); S.v = S.v || {}; S.ok = S.ok || {}; S.help = S.help || {}; const save = () => store.set("proj:"+key, S), n = p.tasks.length;
+$("main").innerHTML = `<h2>The problem</h2><p style="font-size:18px">${M(p.story)}</p><div class="bar" aria-hidden="true"><i id="bar"></i></div><p class="hint" id="cnt" aria-live="polite"></p>${p.tasks.map((t,i) => `<div class="task" id="t${i}"><h3>${i+1}. ${esc(t.h)}</h3><div class="pq" style="min-height:0">${M(t.q)}</div><div class="box"></div><div class="fb" role="status"></div><div class="btns"><button data-s="${i}">Show the steps</button></div><div class="out"></div></div>`).join("")}
+<div class="task"><h3>Make the decision</h3><p>${M(p.decide)}</p><textarea class="field" id="dec" aria-label="Your decision">${esc(S.dec||"")}</textarea></div><div class="task"><h3>Explain why</h3><p>${M(p.explain)}</p><textarea class="field" id="exp" aria-label="Your explanation">${esc(S.exp||"")}</textarea></div>
+<div class="panel"><h3>Finished?</h3><p>Copy your results and paste them into the project chat. Claude checks the writing and adds it to your finished work.</p><div class="btns"><button class="on" id="copy">Copy my results</button><button id="reset">Start over</button></div><p class="toast" id="msg" aria-live="polite"></p></div>`;
+const tick = () => { const c = p.tasks.filter((_,i) => S.ok[i]).length; $("bar").style.width = 100*c/n + "%"; $("cnt").textContent = `${c} of ${n} solved`; p.tasks.forEach((_,i) => $("t"+i).classList.toggle("ok", !!S.ok[i])) };
+const reveal = i => { const t = p.tasks[i]; $("t"+i).querySelector(".out").innerHTML = workHtml(t.steps,t.fig) + `<p><b>Answer:</b> ${ansHtml(t.a)}</p>` };
+p.tasks.forEach((t,i) => { const el = $("t"+i), fb = el.querySelector(".fb"), bx = answerBox(el.querySelector(".box"), t.a, (ok,v,note) => { fb.className = "fb " + (ok ? "good" : "bad"); fb.textContent = ok ? "Right. " + note : "Not yet. " + (note || "Check your setup and try again."); S.v[i] = v; if(ok){ S.ok[i] = 1; reveal(i) } save(); tick() }, {fb, retry:true, value:S.v[i], onType:v => { S.v[i] = v; save() }}); if(S.ok[i]){ bx.lock(); reveal(i) } });
+$("main").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if(!b) return; const i = b.dataset.s; if(!S.ok[i]) S.help[i] = 1; save(); reveal(i) });
+["dec","exp"].forEach(k => $(k).oninput = () => { S[k] = $(k).value; save() });
+$("copy").onclick = async () => { const plain = s => s.replace(/\[\[|\]\]|\$\$/g,""), t = `Project: ${p.title} (Chapter ${ch.n})\n\n` + p.tasks.map((t,i) => `${i+1}. ${t.h}: ${S.v[i] ? plain(S.v[i]) : "(blank)"}${S.ok[i] ? " (correct)" : ""}${S.help[i] ? " (used the steps)" : ""}`).join("\n") + `\n\nDecision: ${S.dec||"(blank)"}\n\nExplain why: ${S.exp||"(blank)"}`; try{ await navigator.clipboard.writeText(t); $("msg").textContent = "Copied." }catch(e){ $("exp").insertAdjacentHTML("afterend", `<textarea class="field" readonly>${esc(t)}</textarea>`); $("msg").textContent = "Copy it from the box above." } };
+let sure = false; $("reset").onclick = () => { if(!sure){ sure = true; $("reset").textContent = "Erase my answers"; $("msg").textContent = "This clears everything on this page. Press again to do it."; return } store.set("proj:"+key, {}); location.reload() };
+tick();
+}
+}
+</script>
+</body>
+</html>

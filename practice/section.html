@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=20261226p1">
+<link rel="stylesheet" href="../assets/practice.css?v=20261226p1">
+</head>
+<body data-base="../" data-here="practice">
+<header class="band top">
+<div class="wrap">
+<nav class="site" id="site"></nav>
+<p class="src" id="src"></p>
+<h1 id="title"></h1>
+<nav class="nav" id="links" aria-label="For this section"></nav>
+</div>
+</header>
+<section class="band"><div class="wrap hero">
+<div class="panel" id="play"></div>
+<div><div class="panel"><h3 id="bh">Skills</h3><ul class="board" id="board"></ul><p class="hint" id="bnote" style="margin:12px 0 0"></p></div></div>
+</div></section>
+<section class="band alt" id="see" hidden><div class="wrap"><h2>Move it and see</h2><div id="viz"></div></div></section>
+<section class="band" id="learn" hidden><div class="wrap"><h2>The ideas, with worked examples</h2><div id="ideas"></div></div></section>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../data/journey.js?v=20261226p1"></script>
+<script src="../data/projects.js?v=20261226p1"></script>
+<script src="../data/my-ideas.js?v=20261226p1"></script>
+<script src="../data/my-work.js?v=20261226p1"></script>
+<script src="../assets/site.js?v=20261226p1"></script>
+<script src="../assets/mathcore.js?v=20261226p1"></script>
+<script src="../assets/figs.js?v=20261226p1"></script>
+<script src="../data/track.js?v=20261226p1"></script>
+<script src="../data/chapter-projects.js?v=20261226p1"></script>
+<script src="../data/practice/alg-a.js?v=20261226p1"></script>
+<script src="../data/practice/alg-b.js?v=20261226p1"></script>
+<script src="../data/practice/alg-c.js?v=20261226p1"></script>
+<script src="../assets/practice.js?v=20261226p1"></script>
+<script>
+{
+const {M, answerBox, ansHtml, workHtml, record, status, get, isSolid, pips, skills, secInfo} = PR, {esc, store, J, P:PJ} = MJ, $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
+const review = q.has("review"), key = q.get("s") || "alg-" + J.current, sec = TRACK.sec[key], pr = PRACTICE[key];
+if(!review && (!sec || !pr)){ $("title").textContent = "This section isn't open yet"; $("play").innerHTML = '<p>Pick one from the <a href="index.html">fast track</a>.</p>'; $("bh").parentElement.hidden = true }
+else {
+let list = review ? PR.due().map(id => skills[id]) : pr.skills, mode, focus = null, queue = [], last = null, sessionN = 0, res = [];
+if(review){ $("title").textContent = "Reviews"; document.title = "Reviews"; $("src").innerHTML = '<a href="index.html">Fast track</a>'; $("bh").textContent = "Due now" }
+else {
+  document.title = `${sec.id} ${sec.title}: practice`; $("title").textContent = `${sec.id} ${sec.title}`; $("src").innerHTML = `<a href="index.html">Fast track</a>, ${esc(sec.course.title)}, Chapter ${sec.chapter.n}`;
+  const js = sec.course.id === "alg" && MJ.sectionOf(sec.id), L = TRACK.courses.filter(c => c.ready).flatMap(c => c.chapters).flatMap(h => h.secs), i = L.indexOf(sec);
+  $("links").innerHTML = `${js && js.s.page ? `<a href="../${js.s.page}">Your ${sec.id} explainer</a>` : ""}<a href="${sec.url}">Read it in the book</a>${pr.viz ? '<a href="#see">Picture</a>' : ""}<a href="#learn">Ideas and examples</a>${i ? `<a href="section.html?s=${L[i-1].key}">Back to ${L[i-1].id}</a>` : ""}${L[i+1] ? `<a href="section.html?s=${L[i+1].key}">On to ${L[i+1].id}</a>` : ""}`;
+  if(pr.viz){ $("see").hidden = false; PR.explorer($("viz"), pr.viz) }
+  $("learn").hidden = false;
+  $("ideas").innerHTML = pr.skills.map((s,i) => `<details id="i${i}"><summary>${esc(s.name)}</summary><p style="font-size:18px">${M(s.idea)}</p><div class="ex"></div><div class="btns"><button data-ex="${i}">Another example</button><button data-go="${i}">Practice this skill</button></div></details>`).join("");
+  const ex = i => { const [t,a,st,f] = pr.skills[i].gen(); $("i"+i).querySelector(".ex").innerHTML = `<p class="pq">${M(t)}</p>${workHtml(st,f)}<p><b>Answer:</b> ${ansHtml(a)}</p>` };
+  $("ideas").querySelectorAll("details").forEach((d,i) => d.addEventListener("toggle", () => { if(d.open && !d.querySelector(".ex").innerHTML) ex(i) }));
+  $("ideas").onclick = e => { const b = e.target.closest("button"); if(!b) return; if(b.dataset.ex) ex(+b.dataset.ex); else { focus = pr.skills[b.dataset.go].id; mode = "practice"; next(); $("play").scrollIntoView({block:"start"}) } };
+}
+function board(){ $("board").innerHTML = list.map(s => `<li><button data-id="${s.id}" aria-pressed="${focus === s.id}"><span>${esc(s.name)}${review ? ` <span class="hint">${TRACK.sec[s.sec].id}</span>` : ""}</span>${pips(s.id)}</button></li>`).join("") || "<li>Nothing due.</li>";
+  $("bnote").textContent = review ? "One right answer keeps a skill. A miss sends it back to practice." : focus ? "Practicing one skill. Tap it again to mix them." : "Three right in a row fills the dots. Tap a skill to practice only that one." }
+$("board").onclick = e => { const b = e.target.closest("button"); if(!b || review) return; focus = focus === b.dataset.id ? null : b.dataset.id; mode = "practice"; next() };
+function choose(){
+  if(mode === "quick" || review) return queue.shift();
+  if(focus) return skills[focus];
+  const open = list.filter(s => !isSolid(s.id)); if(!open.length) return null;
+  if(last && !last.ok && last.n < 2 && !isSolid(last.id)) return skills[last.id];         /* missed it: try a fresh one right away */
+  const three = open.slice(0,3), rest = three.filter(s => !last || s.id !== last.id); return MX.pick(rest.length ? rest : three);
+}
+function home(){
+  const i = secInfo(key); board();
+  if(i.solid === i.total) return finished();
+  const fresh = i.sk.filter(s => !get(s.id).n);
+  $("play").innerHTML = i.tried ? `<h2>Pick up where you left off</h2><p>${i.solid} of ${i.total} skills are solid.</p><div class="btns"><button class="on" id="go">Practice</button></div>` : `<h2>Quick check</h2><p>${i.total} problems, one per skill, with no help. What you get right moves fast. What you miss shows you what to study. Use paper and a calculator when you want one.</p><div class="btns"><button class="on" id="qc">Start the quick check</button><button id="go">Skip it and practice</button></div>`;
+  $("go").onclick = () => { mode = "practice"; next() }; if($("qc")) $("qc").onclick = () => { mode = "quick"; queue = [...fresh]; res = []; next() };
+}
+function finished(){
+  const L = TRACK.courses.filter(c => c.ready).flatMap(c => c.chapters).flatMap(h => h.secs), n = L[L.indexOf(sec)+1], end = !n || n.chapter !== sec.chapter, i = secInfo(key);
+  $("play").innerHTML = `<h2>Every skill here is solid</h2><p>It took ${i.tried} problems. Move on now. These skills come back for review in 2 days, and that's what turns solid into mastered.</p><div class="btns">${end ? `<a class="btn go" href="test.html?c=${sec.chapter.key}">Take the Chapter ${sec.chapter.n} test</a>` : `<a class="btn go" href="section.html?s=${n.key}">On to ${n.id} ${esc(n.title)}</a>`}<button id="more">Keep practicing anyway</button></div>`;
+  $("more").onclick = () => { focus = MX.pick(list).id; mode = "practice"; next() };
+}
+function next(){
+  const s = choose(); board();
+  if(!s){ if(review) return $("play").innerHTML = `<h2>${sessionN ? "Reviews done" : "Nothing is due"}</h2><p>${sessionN ? "" : "Skills show up here 2 days after they become solid."}</p><div class="btns"><a class="btn go" href="index.html">Back to the fast track</a></div>`;
+    if(mode === "quick"){ const miss = res.filter(r => !r.ok); $("play").innerHTML = `<h2>${res.length - miss.length} of ${res.length} right</h2><p>${miss.length ? `Look at the ideas for ${miss.map(r => `<a href="#i${pr.skills.findIndex(x => x.id === r.id)}" data-open="${pr.skills.findIndex(x => x.id === r.id)}">${esc(skills[r.id].name)}</a>`).join(", ")}. Then practice.` : "You know this section. One more right on each skill and you can move on."}</p><div class="btns"><button class="on" id="go">Practice</button></div>`; mode = "practice"; $("go").onclick = next; $("play").querySelectorAll("[data-open]").forEach(a => a.onclick = () => $("i"+a.dataset.open).open = true); return }
+    return finished() }
+  const [t,a,st,f,o] = s.gen(), si = pr ? pr.skills.indexOf(s) : -1; let over = false;
+  $("play").innerHTML = `<div class="row"><b>${esc(s.name)}</b><span class="hint">${mode === "quick" ? `Quick check, ${res.length+1} of ${res.length+queue.length+1}` : review ? `${queue.length} more after this` : ""}</span></div><div class="pq">${M(t)}</div>${o && o.q ? FIG(f) : ""}<div id="box"></div><div class="fb" id="fb" role="status"></div><div id="work"></div><div class="btns" id="acts"><button id="give">Show me the steps</button></div>`;
+  const fin = (ok, note, gave) => { if(over) return; over = true; box.lock(); sessionN++; const r = record(s.id, ok, mode), fb = $("fb"); last = {id:s.id, ok, n: last && last.id === s.id && !ok ? last.n + 1 : 1}; res.push({id:s.id, ok});
+    const now = get(s.id); fb.className = "fb " + (ok ? "good" : "bad");
+    fb.innerHTML = ok ? `Right. ${esc(note||"")} ${r.now !== r.was && isSolid(s.id) && r.was !== "due" ? "This skill is solid." : r.was === "due" ? (now.r >= 2 ? "Mastered." : "Kept. One more review in a week.") : !isSolid(s.id) ? `${now.k} of 3 in a row.` : ""}` : `${gave ? "" : "Not this time. " + esc(note||"")} The answer is ${ansHtml(a)}`;
+    $("work").innerHTML = ok ? `<details><summary>See the steps</summary>${workHtml(st, o && o.q ? null : f)}</details>` : workHtml(st, o && o.q ? null : f) + (si >= 0 ? `<p><a href="#i${si}" id="idea">Read the idea behind this</a></p>` : "");
+    if($("idea")) $("idea").onclick = () => $("i"+si).open = true;
+    board(); $("acts").innerHTML = '<button class="on" id="nx">Next problem</button>'; $("nx").onclick = next; $("nx").focus({preventScroll:true}) };
+  const box = answerBox($("box"), a, (ok, v, note) => fin(ok, note), {fb:$("fb")}); $("give").onclick = () => fin(false, "", true);
+  if(sessionN || mode === "quick") box.focus();
+}
+if(review){ mode = "review"; queue = MX.shuffle(list); next() } else home();
+const h = /^#i(\d+)$/.exec(location.hash); if(h && $("i"+h[1])) $("i"+h[1]).open = true;
+}
+}
+</script>
+</body>
+</html>

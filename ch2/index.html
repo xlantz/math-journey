@@ -6,7 +6,7 @@
 <title>Chapter 2: Equations and inequalities</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=20261218nav9">
+<link rel="stylesheet" href="../assets/site.css?v=20261226p1">
 </head>
 <!-- To make a new chapter page: copy this file to chN/index.html and change data-ch below. -->
 <body data-base="../" data-here="ch2" data-ch="2">
@@ -15,7 +15,7 @@
 <nav class="site" id="site"></nav>
 <p class="src" id="src"></p>
 <h1 id="title"></h1>
-<p>Each section has an interactive explainer (it appears when you reach that section) and a practical mini-project that helps a real person. The capstone at the end proves you own the whole chapter.</p>
+<p>Practice each section until every skill is solid, then take the <a href="../practice/test.html?c=alg-2">chapter test</a> and do the <a href="../practice/project.html?c=alg-2">chapter project</a>, which has the numbers ready-made. The section mini-projects and the bigger capstone below are optional.</p>
 <nav class="nav" aria-label="On this page"><a href="#sections">Sections</a><a href="#capstone">Capstone</a><a href="#ideas">Your ideas for this chapter</a></nav>
 </div>
 </header>
@@ -55,11 +55,11 @@
 </div>
 </footer>
 
-<script src="../data/journey.js?v=20261218nav9"></script>
-<script src="../data/projects.js?v=20261218nav9"></script>
-<script src="../data/my-ideas.js?v=20261218nav9"></script>
-<script src="../data/my-work.js?v=20261218nav9"></script>
-<script src="../assets/site.js?v=20261218nav9"></script>
+<script src="../data/journey.js?v=20261226p1"></script>
+<script src="../data/projects.js?v=20261226p1"></script>
+<script src="../data/my-ideas.js?v=20261226p1"></script>
+<script src="../data/my-work.js?v=20261226p1"></script>
+<script src="../assets/site.js?v=20261226p1"></script>
 <script>
 {
 const {B, J, P, workFor, esc, chapterOf, renderProject, progress, allIdeas, openHash} = MJ;
@@ -75,7 +75,7 @@ document.getElementById("list").innerHTML = secs.map((s, i) => {
   const p = P.find(x => x.id === s.project), pr = p ? progress(p) : null;
   return `<li class="${st(i)}"><span class="id">${esc(s.id)}</span><div><h3 style="margin:0">${esc(s.title)}</h3>
   <div class="hint">${st(i) === "now" ? '<span class="chip cm">You are here</span> ' : st(i) === "done" ? '<span class="chip ci">Done</span> ' : ""}${p && workFor(p.id) ? '<span class="chip cdone">Project done</span> ' : ""}${p ? `Project: ${esc(p.title)}${pr.done ? ` · ${pr.done} of ${pr.total} ticked` : ""}` : ""}</div></div>
-  <div class="acts">${s.page ? `<a class="btn go" href="${B}${s.page}">Explainer</a>` : `<span class="hint">Explainer comes when you get here</span>`}${p ? `<a class="btn" href="${B}projects/index.html#${p.id}">Project</a>` : ""}${p && workFor(p.id) ? `<a class="btn" href="${B}projects/index.html#work-${p.id}">My work</a>` : ""}</div></li>`;
+  <div class="acts">${s.page ? `<a class="btn go" href="${B}${s.page}">Explainer</a>` : ""}<a class="btn${s.page ? "" : " go"}" href="${B}practice/section.html?s=alg-${s.id}">Practice</a>${p ? `<a class="btn" href="${B}projects/index.html#${p.id}">Project</a>` : ""}${p && workFor(p.id) ? `<a class="btn" href="${B}projects/index.html#work-${p.id}">My work</a>` : ""}</div></li>`;
 }).join("");
 
 /* capstone */
