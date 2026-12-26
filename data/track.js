@@ -145,7 +145,12 @@ var TRACK = {
     {n:3, title:"Integration", bk:"Chapters 4 and 5", secs:["3.1 Integrals Along Paths","3.2 Cauchy's Theorem and Formula","3.3 Liouville and the Maximum Principle"]},
     {n:4, title:"Series and residues", bk:"Chapters 7 to 9", secs:["4.1 Taylor and Laurent Series","4.2 Residues","4.3 Real Integrals and Counting Zeros"]}
   ]},
-  { id:"topo", ready:false, title:"Topology", route:"later", hours:160, book:"Hatcher, Algebraic Topology and his point-set notes (free)", link:"https://pi.math.cornell.edu/~hatcher/AT/ATpage.html", topics:["Open sets, compactness, connectedness","Fundamental group","Homology"]},
+  { id:"topo", ready:true, title:"Topology", route:"later", hours:160, book:"Hatcher, Algebraic Topology and his point-set notes (free)", link:"https://pi.math.cornell.edu/~hatcher/AT/ATpage.html",
+    chapters: [
+    {n:1, title:"Spaces and maps", bk:"Point-set notes, chapter 1", secs:["1.1 Open Sets and Bases","1.2 Closure and Interior","1.3 Continuity and Homeomorphisms"]},
+    {n:2, title:"Properties of spaces", bk:"Point-set notes, chapters 2 to 4", secs:["2.1 Connectedness","2.2 Compactness","2.3 Hausdorff Spaces and Quotients"]},
+    {n:3, title:"Algebraic topology", bk:"Algebraic Topology, chapters 1 and 2", secs:["3.1 Loops and the Fundamental Group","3.2 Van Kampen and Covering Spaces","3.3 Homology and Euler Characteristic"]}
+  ]},
   { id:"gradalg", ready:false, title:"Graduate algebra", route:"later", hours:180, book:"Milne, Group Theory and Fields and Galois Theory notes (free)", link:"https://www.jmilne.org/math/CourseNotes", topics:["Modules","Galois theory","Commutative algebra"]},
   { id:"thesis", title:"Master's project", route:"later", hours:200, topics:["Pick one area","Read one research paper closely","Write a 20 to 40 page exposition with your own examples and full proofs"]}
   ]

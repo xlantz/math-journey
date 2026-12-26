@@ -42,14 +42,14 @@ let bid = 0;
 function answerBox(el, a, onDone, opt){
   opt = opt || {}; const id = "ab" + (++bid);
   if(a.kind === "choice"){
-    const o = MX.shuffle([a.right, ...a.wrong]); el.innerHTML = `<div class="opts" role="group" aria-label="Choices">${o.map((x,i) => `<button type="button" data-i="${i}">${M(x)}</button>`).join("")}</div>`;
+    const o = MX.shuffle([a.right, ...a.wrong]); el.innerHTML = `<div class="opts" role="group" aria-label="Choices">${o.map((x,i) => `<button type="button" data-i="${i}"><span>${M(x)}</span></button>`).join("")}</div>`;
     el.querySelectorAll("button").forEach(b => b.onclick = () => { const ok = o[b.dataset.i] === a.right; if(!opt.retry || ok) el.querySelectorAll("button").forEach((x,i) => { x.disabled = true; if(!opt.blind){ if(o[i] === a.right) x.classList.add("right"); else if(x === b) x.classList.add("wrong") } }); else b.classList.add("wrong"); if(opt.blind) b.classList.add("on"); onDone(ok, o[b.dataset.i], "") });
     return {focus(){ el.querySelector("button").focus({preventScroll:true}) }, lock(){ el.querySelectorAll("button").forEach((x,i) => { x.disabled = true; if(o[i] === a.right) x.classList.add("right") }) }};
   }
   if(a.kind === "order"){
     const all = [...a.lines, ...a.extra], left = MX.shuffle(all.map((_,i) => i)), got = []; let shut = false;
     el.innerHTML = `<p class="hint">Tap the lines in order. Tap a line in your proof to take it back.${a.extra.length ? ` ${a.extra.length === 1 ? "One line doesn't" : a.extra.length + " lines don't"} belong.` : ""}</p><ol class="mine" aria-label="Your proof"></ol><div class="opts pool" role="group" aria-label="Lines to use"></div><div class="btns"><button type="button" class="on chk">Check</button></div>`;
-    const mine = el.querySelector(".mine"), pool = el.querySelector(".pool"), draw = () => { mine.innerHTML = got.map(i => `<li><button type="button" data-i="${i}">${M(all[i])}</button></li>`).join(""); pool.innerHTML = left.filter(i => !got.includes(i)).map(i => `<button type="button" data-i="${i}">${M(all[i])}</button>`).join("") };
+    const mine = el.querySelector(".mine"), pool = el.querySelector(".pool"), draw = () => { mine.innerHTML = got.map(i => `<li><button type="button" data-i="${i}"><span>${M(all[i])}</span></button></li>`).join(""); pool.innerHTML = left.filter(i => !got.includes(i)).map(i => `<button type="button" data-i="${i}"><span>${M(all[i])}</span></button>`).join("") };
     const lock = () => { shut = true; el.querySelectorAll("button").forEach(b => b.disabled = true) }; draw();
     pool.onclick = e => { const b = e.target.closest("button"); if(!b || shut) return; got.push(+b.dataset.i); draw(); const f = pool.querySelector("button") || el.querySelector(".chk"); f.focus({preventScroll:true}) };
     mine.onclick = e => { const b = e.target.closest("button"); if(!b || shut) return; got.splice(got.indexOf(+b.dataset.i), 1); draw(); pool.querySelector("button").focus({preventScroll:true}) };
