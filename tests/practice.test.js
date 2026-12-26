@@ -37,6 +37,8 @@ function calc(k, q, a){
   if(t === "def"){ const r = simp(F(f,v), ev(x), ev(y)); if(!near(r, ev(a.s), 1e-4)) no(r) }
   if(t === "lim"){ const at = ev(x), s = ev(a.s), g = F(f), e = isFinite(at) ? (y === "-" ? [at-1e-4] : y === "+" ? [at+1e-4] : [at-1e-4,at+1e-4]) : [Math.sign(at)*1e4]; e.forEach(p => { const r = g(p); if(isFinite(s) ? !near(r,s,3e-3) : !(r*Math.sign(s) > 40)) no(r) }) }
   if(t === "imp"){ let c = 0; const G = (p,r) => ev(f,{x:p,y:r}), h = 1e-5; for(const [p,r] of [[.7,1.3],[1.4,.6],[2.1,1.7]]){ const d = -(G(p+h,r)-G(p-h,r))/(G(p,r+h)-G(p,r-h)), s = ev(a.s,{x:p,y:r}); if(!isFinite(d) || !isFinite(s)) continue; c++; if(!near(d,s,1e-4)) no(d) } if(!c) no("no sample points") }
+  if(t === "sum"){ let r = 0; for(let i = x; i < 160; i++){ const w = ev(f,{n:i}); if(isFinite(w)) r += w } if(!near(r, ev(a.s), 1e-4)) no(r) }
+  if(t === "limn"){ const r = ev(f,{n:1e5}); if(!near(r, ev(a.s), 3e-3)) no(r) }
   if(t === "val"){ if(!near(ev(f), ev(a.s), x || 1e-6)) no(ev(f)) }
 }
 for(const [key, sec] of Object.entries(PRACTICE)){
