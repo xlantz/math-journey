@@ -115,7 +115,7 @@ Object.assign(root.PROJ, {
   {h:"Mark a point",q:"Where is the edge of the bed at [[theta=pi/2]]? Type (x, y).",a:A.p("(0,2)"),steps:["[[r=2+0=2]], straight up"],fig:{eq:true,x:[-2,5],y:[-3.2,3.2],par:[["(2+2cos(t))cos(t)","(2+2cos(t))sin(t)",0,6.2832]],pts:[[0,2],[4,0]]}},
   {h:"How much soil",q:"Find the area of the bed in square meters, exactly.",a:A.n("6pi",{chk:["def","(2+2cos(x))^2/2","0","2pi"]}),steps:["Half the integral of [[(2+2cos(theta))^2]]","[[(1/2)(4)(3pi)=6pi]], about 18.85"]},
   {h:"How much edging",q:"Find the length of the edge in meters.",a:A.n("16"),steps:["The integrand is [[4|cos(theta/2)|]]","From 0 to [[pi]] it gives 8. Double it: 16."]},
-  {h:"The path",q:"The path is [[x=6cos(t)]], [[y=4sin(t)]]. Write it as an equation in x and y.",a:A.q("x^2/36+y^2/16=1"),steps:["[[(x/6)^2+(y/4)^2=1]]"]},
+  {h:"The path",q:"The path is [[x=6cos(t)]], [[y=5sin(t)]]. Write it as an equation in x and y.",a:A.q("x^2/36+y^2/25=1"),steps:["[[(x/6)^2+(y/5)^2=1]]"]},
   {h:"Does the garden fit?",q:"The bed's farthest point is 4 m from the origin along the x-axis. How much room is left between it and the path there, in meters?",a:A.n("2"),steps:["The path is at 6, and [[6-4=2]]"]},
   {h:"The zip line",q:"The zip line's seat is at [[x=3t]], [[y=4t]] meters after t seconds. How far has it gone after 10 seconds?",a:A.n("50"),steps:["Speed [[sqrt(9+16)=5]]","[[5*10=50]]"]}],
   decide:"Write the order: square meters of soil (round up), meters of edging, and one sentence on whether the path leaves enough room for a wheelchair, which needs 1.5 m.",

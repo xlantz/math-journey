@@ -263,7 +263,7 @@ Object.assign(root.PROJ, {
   story:"A person's yearly medical cost averages $500, but it varies wildly, with a standard deviation of $1,500. Members pay the same fee at the start of the year. If the bills are bigger than the fees, the fund is broke.",
   tasks:[
   {h:"One village",q:"One village has 400 people. What is the standard error of the average cost, in dollars?",a:A.n("75"),steps:["[[1500/sqrt(400)]]"]},
-  {h:"A fee of $575",q:"What is the probability that the fund runs out? P(Z < 1) = 0.8413.",a:A.n("0.1587",{tol:.002}),steps:["[[z=(575-500)/75=1]]"]},
+  {h:"A fee of $575",q:"Each member pays $575. What is the probability that the fund runs out? P(Z < 1) = 0.8413.",a:A.n("0.1587",{tol:.002}),steps:["[[z=(575-500)/75=1]]"]},
   {h:"A safe fee",q:"What fee is 2 standard errors above the average cost?",a:A.n("650"),steps:["[[500+2(75)]], which fails about 2.3% of the time"]},
   {h:"Nine villages",q:"Nine villages join, 3,600 people. What is the safe fee now?",a:A.n("550"),steps:["[[1500/sqrt(3600)=25]]","[[500+2(25)]]"],fig:{x:[0,4000],y:[480,720],f:["500+3000/sqrt(x)"],pts:[[400,650,"400 people"],[3600,550,"3,600"]],hl:[500],xl:"members"}},
   {h:"Without the CLT",q:"Chebyshev promises that the chance of being off by 2 standard errors or more is at most what?",a:A.n("1/4"),steps:["[[1/2^2]]. A promise without any assumption on the shape, but a weak one."]},
