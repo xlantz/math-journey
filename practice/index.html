@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/site.css?v=20261226q9">
-<link rel="stylesheet" href="../assets/practice.css?v=20261226q9">
+<link rel="stylesheet" href="../assets/site.css?v=20261226r2">
+<link rel="stylesheet" href="../assets/practice.css?v=20261226r2">
 </head>
 <body data-base="../" data-here="practice">
 <header class="band top">
@@ -53,38 +53,38 @@
 <div class="btns"><button id="pt">Load it</button></div><p class="toast" id="msg" aria-live="polite"></p>
 </div></section>
 <script src="../assets/katex/katex.min.js"></script>
-<script src="../data/journey.js?v=20261226q9"></script>
-<script src="../data/projects.js?v=20261226q9"></script>
-<script src="../data/my-ideas.js?v=20261226q9"></script>
-<script src="../data/my-work.js?v=20261226q9"></script>
-<script src="../assets/site.js?v=20261226q9"></script>
-<script src="../assets/mathcore.js?v=20261226q9"></script>
-<script src="../assets/figs.js?v=20261226q9"></script>
-<script src="../data/track.js?v=20261226q9"></script>
-<script src="../data/chapter-projects.js?v=20261226q9"></script>
-<script src="../data/chapter-projects-calc.js?v=20261226q9"></script>
-<script src="../data/chapter-projects-adv.js?v=20261226q9"></script>
-<script src="../data/practice/alg-a.js?v=20261226q9"></script>
-<script src="../data/practice/alg-b.js?v=20261226q9"></script>
-<script src="../data/practice/alg-c.js?v=20261226q9"></script>
-<script src="../data/practice/calc1-a.js?v=20261226q9"></script>
-<script src="../data/practice/calc1-b.js?v=20261226q9"></script>
-<script src="../data/practice/calc2.js?v=20261226q9"></script>
-<script src="../data/practice/calc3.js?v=20261226q9"></script>
-<script src="../data/practice/linalg.js?v=20261226q9"></script>
-<script src="../data/practice/stats.js?v=20261226q9"></script>
-<script src="../data/practice/prob.js?v=20261226q9"></script>
-<script src="../data/practice/ode.js?v=20261226q9"></script>
-<script src="../data/practice/proofs.js?v=20261226q9"></script>
-<script src="../data/practice/real.js?v=20261226q9"></script>
-<script src="../data/practice/opt.js?v=20261226q9"></script>
-<script src="../data/practice/measure.js?v=20261226q9"></script>
-<script src="../data/practice/disc.js?v=20261226q9"></script>
-<script src="../data/practice/absalg.js?v=20261226q9"></script>
-<script src="../data/practice/complex.js?v=20261226q9"></script>
-<script src="../data/practice/topo.js?v=20261226q9"></script>
-<script src="../data/practice/gradalg.js?v=20261226q9"></script>
-<script src="../assets/practice.js?v=20261226q9"></script>
+<script src="../data/journey.js?v=20261226r2"></script>
+<script src="../data/projects.js?v=20261226r2"></script>
+<script src="../data/my-ideas.js?v=20261226r2"></script>
+<script src="../data/my-work.js?v=20261226r2"></script>
+<script src="../assets/site.js?v=20261226r2"></script>
+<script src="../assets/mathcore.js?v=20261226r2"></script>
+<script src="../assets/figs.js?v=20261226r2"></script>
+<script src="../data/track.js?v=20261226r2"></script>
+<script src="../data/chapter-projects.js?v=20261226r2"></script>
+<script src="../data/chapter-projects-calc.js?v=20261226r2"></script>
+<script src="../data/chapter-projects-adv.js?v=20261226r2"></script>
+<script src="../data/practice/alg-a.js?v=20261226r2"></script>
+<script src="../data/practice/alg-b.js?v=20261226r2"></script>
+<script src="../data/practice/alg-c.js?v=20261226r2"></script>
+<script src="../data/practice/calc1-a.js?v=20261226r2"></script>
+<script src="../data/practice/calc1-b.js?v=20261226r2"></script>
+<script src="../data/practice/calc2.js?v=20261226r2"></script>
+<script src="../data/practice/calc3.js?v=20261226r2"></script>
+<script src="../data/practice/linalg.js?v=20261226r2"></script>
+<script src="../data/practice/stats.js?v=20261226r2"></script>
+<script src="../data/practice/prob.js?v=20261226r2"></script>
+<script src="../data/practice/ode.js?v=20261226r2"></script>
+<script src="../data/practice/proofs.js?v=20261226r2"></script>
+<script src="../data/practice/real.js?v=20261226r2"></script>
+<script src="../data/practice/opt.js?v=20261226r2"></script>
+<script src="../data/practice/measure.js?v=20261226r2"></script>
+<script src="../data/practice/disc.js?v=20261226r2"></script>
+<script src="../data/practice/absalg.js?v=20261226r2"></script>
+<script src="../data/practice/complex.js?v=20261226r2"></script>
+<script src="../data/practice/topo.js?v=20261226r2"></script>
+<script src="../data/practice/gradalg.js?v=20261226r2"></script>
+<script src="../assets/practice.js?v=20261226r2"></script>
 <script>
 {
 const {M, secInfo, due, meter, RULE} = PR, {esc, store, J} = MJ, $ = id => document.getElementById(id);
@@ -94,7 +94,7 @@ const order = TRACK.courses.filter(c => c.ready).flatMap(c => c.chapters).flatMa
 const start = order.findIndex(s => s.id === J.current && s.course.id === "alg"), before = s => s.course.id === "alg" && order.indexOf(s) < start;
 const done = s => { const i = secInfo(s.key); return i.total && i.solid === i.total };
 const nx = order.slice(Math.max(0,start)).find(s => !done(s));
-if(nx){ const i = secInfo(nx.key); $("next").innerHTML = `<h3>Next up</h3><p class="big2">${esc(nx.id)} ${esc(nx.title)}</p><p>${i.solid} of ${i.total} skills solid. ${i.tried ? `${i.tried} problems done.` : `Start with the quick check: ${i.total} problems.`}</p><div class="btns"><a class="btn go" href="section.html?s=${nx.key}">${i.tried ? "Keep going" : "Start the quick check"}</a></div>` } else $("next").innerHTML = `<h3>Every open section is solid</h3><p>Keep up the reviews while the next course is built.</p>`;
+if(nx){ const i = secInfo(nx.key); $("next").innerHTML = `<h3>Next up</h3><p class="big2">${esc(nx.id)} ${esc(nx.title)}</p><p>${i.solid} of ${i.total} skills solid. ${i.tried ? `${i.tried} problems done.` : `Start with the quick check: ${i.total} problems.`}</p><div class="btns"><a class="btn go" href="section.html?s=${nx.key}">${i.tried ? "Keep going" : "Start the quick check"}</a></div>` } else $("next").innerHTML = `<h3>Every open section is solid</h3><p>Keep up the reviews, and start your master's project.</p>`;
 const d = due(), all = Object.keys(PR.skills), sol = all.filter(PR.isSolid).length, mas = all.filter(k => PR.status(k) === "mastered").length;
 $("rev").innerHTML = `<h3>Reviews</h3><p class="big2">${d.length} due</p><p>${d.length ? "Do these first. One right answer each keeps the skill." : "Nothing to review right now."} You have ${sol} solid skills and ${mas} mastered, out of ${all.length} open.</p>${d.length ? `<div class="btns"><a class="btn go" href="section.html?review=1">Review now</a></div>` : ""}`;
 /* expected number of tries to get 3 right in a row, plus reviews that send you back after a miss */
@@ -102,7 +102,7 @@ const need = p => { const run = (1-p**3)/(p**3*(1-p)); return 4*(run + (2 + (1-p
 const acc = $("acc"); acc.oninput = () => { const p = acc.value/100; acc.nextElementSibling.textContent = acc.value + "%"; $("accOut").innerHTML = `<span class="big2">About ${Math.round(need(p))} problems</span><br>${p < .75 ? "That's a sign to go back to the idea and the examples first. More practice at this level is slow." : p < .93 ? "This is the normal range for new material." : "You know this. Take the quick check and move on."}` }; acc.oninput();
 /* courses */
 const mm = c => c.chapters ? c.chapters.map(h => { const t = tests[h.key], pj = window.PROJ && PROJ[h.key]; return `<details${nx && nx.chapter === h ? " open" : ""}><summary>Chapter ${h.n}: ${esc(h.title)}</summary>${h.st ? `<p class="hint">In Stewart: ${esc(h.st)}. Editions differ, so match by topic.</p>` : ""}${h.bk ? `<p class="hint">In the book: ${esc(h.bk)}.</p>` : ""}<ul class="secs">${h.secs.map(s => `<li><span class="id">${s.id}</span><span>${c.ready ? `<a href="section.html?s=${s.key}">${esc(s.title)}</a>` : `<a href="${s.url}">${esc(s.title)}</a>`}${s.light ? ' <span class="hint">light</span>' : ""}${c.ready && before(s) && !secInfo(s.key).tried ? ' <span class="hint">finished earlier</span>' : ""}</span>${c.ready ? meter(s.key) : ""}</li>`).join("")}</ul>${c.ready ? `<div class="btns"><a class="btn" href="test.html?c=${h.key}">Chapter test${t ? `: best ${Math.round(100*t.best)}%` : ""}</a>${pj ? `<a class="btn" href="project.html?c=${h.key}">Project: ${esc(pj.title)}</a>` : ""}</div>` : ""}</details>` }).join("") : `<ul>${(c.topics||[]).map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
-const row = c => { const ks = c.ready ? c.chapters.flatMap(h => h.secs).map(s => secInfo(s.key)) : []; return `<li class="${c.ready ? "open" : ""}"><details${c.ready ? " open" : ""}><summary>${esc(c.title)} <span class="hint">about ${c.hours} hours${c.optional ? ", optional" : ""}. ${c.ready ? `${ks.reduce((t,i) => t+i.solid,0)} of ${ks.reduce((t,i) => t+i.total,0)} skills solid` : "Practice not built yet"}</span></summary>${c.why ? `<p>${esc(c.why)}</p>` : ""}${c.book ? `<p><b>Book:</b> <a href="${c.link || c.url + (c.chapters ? "preface" : "")}">${esc(c.book)}</a>${(c.also||[]).map(a => `, then <a href="${a[1]}">${esc(a[0])}</a>`).join("")}</p>` : ""}${c.site ? `<p><a href="../${c.site}">Open your statistics pages</a></p>` : ""}${mm(c)}</details></li>` };
+const row = c => { const ks = c.ready ? c.chapters.flatMap(h => h.secs).map(s => secInfo(s.key)) : []; return `<li class="${c.ready ? "open" : ""}"><details${c.ready || c.guide ? " open" : ""}><summary>${esc(c.title)} <span class="hint">about ${c.hours} hours${c.optional ? ", optional" : ""}. ${c.ready ? `${ks.reduce((t,i) => t+i.solid,0)} of ${ks.reduce((t,i) => t+i.total,0)} skills solid` : c.guide ? "A guide, not practice" : "Practice not built yet"}</span></summary>${c.why ? `<p>${esc(c.why)}</p>` : ""}${c.book ? `<p><b>Book:</b> <a href="${c.link || c.url + (c.chapters ? "preface" : "")}">${esc(c.book)}</a>${(c.also||[]).map(a => `, then <a href="${a[1]}">${esc(a[0])}</a>`).join("")}</p>` : ""}${c.site ? `<p><a href="../${c.site}">Open your statistics pages</a></p>` : ""}${c.guide ? `<div class="btns"><a class="btn go" href="${c.guide}">Open the project guide</a></div>` : ""}${mm(c)}</details></li>` };
 $("econ").innerHTML = TRACK.courses.filter(c => c.route === "econ").map(row).join(""); $("later").innerHTML = TRACK.courses.filter(c => c.route === "later").map(row).join("");
 const left = TRACK.courses.filter(c => c.route === "econ" && !c.optional).reduce((t,c) => { if(!c.ready) return t + c.hours; const L = c.chapters.flatMap(h => h.secs); return t + c.hours * L.filter(s => !before(s) && !done(s)).length / L.length }, 0);
 const h = $("hrs"); h.value = store.get("hrs", 12); h.oninput = () => { h.nextElementSibling.textContent = h.value; store.set("hrs", +h.value); const w = left/h.value, e = new Date(Date.now() + w*7*864e5), y = w/52; $("hrsOut").innerHTML = `About ${Math.round(left/10)*10} hours are left on the Econ route. At ${h.value} hours a week you'd finish around <b>${e.toLocaleDateString("en-US",{month:"long",year:"numeric"})}</b>, ${y < 1 ? Math.round(w/4.35)+" months" : y.toFixed(1)+" years"} from now. The hours are rough estimates, and quick checks you pass will cut them.` }; h.oninput();

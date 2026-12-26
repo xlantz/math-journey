@@ -158,7 +158,7 @@ var TRACK = {
     {n:3, title:"Galois theory", bk:"Fields and Galois Theory, chapters 2 to 5", secs:["3.1 Splitting Fields and Separability","3.2 The Galois Correspondence","3.3 Radicals and Constructions"]},
     {n:4, title:"Commutative algebra", bk:"Algebraic Geometry, chapters 1 and 2", secs:["4.1 Noetherian Rings and Localization","4.2 The Nullstellensatz"]}
   ]},
-  { id:"thesis", title:"Master's project", route:"later", hours:200, topics:["Pick one area","Read one research paper closely","Write a 20 to 40 page exposition with your own examples and full proofs"]}
+  { id:"thesis", guide:"masters.html", title:"Master's project", route:"later", hours:200, topics:["Pick one area","Read one research paper closely","Write a 20 to 40 page exposition with your own examples and full proofs"]}
   ]
 };
 (function(T){

@@ -21,6 +21,7 @@ data/my-ideas.js      Alex's own ideas (edit on GitHub to make them permanent)
 practice/index.html   Fast track: the route from algebra to Econ PhD and master's level math, progress, reviews
 practice/section.html Practice for one section (?s=alg-2.4) or all due reviews (?review=1)
 practice/test.html    Chapter test (?c=alg-2)
+practice/masters.html The master's project guide: topics, 12-week plan, checklist, oral exam questions
 practice/project.html Chapter project with given numbers (?c=alg-2)
 data/track.js         Every course, chapter and section on the route, with book links
 data/practice/*.js    The problem generators, one entry per section
