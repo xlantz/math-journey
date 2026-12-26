@@ -47,7 +47,8 @@ assets/site.js        Shared nav, project renderer, checklist memory, ideas help
 2. Add `data/practice/<course>.js`. Copy the shape of `alg-a.js`: each skill has an id, a name, an idea and a
    function that returns a fresh question, answer, steps and optional picture. Write original problems and never copy
    them from a textbook.
-3. Add its `<script>` tag to the four pages in `practice/`, add its projects to `data/chapter-projects.js` or `data/chapter-projects-calc.js`, and run the tests.
+3. Add its `<script>` tag to the four pages in `practice/`, add its projects to `data/chapter-projects-adv.js`, and run the tests.
+   For proofs use `A.o(lines, extra)` (put lines in order) and `A.pf(...points)` (write it, then tick off each point); see `proofs.js`.
 
 Never change a skill's id once it's live: saved progress is stored under it.
 
