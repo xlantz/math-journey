@@ -26,7 +26,7 @@ function secInfo(key){ const sk = PRACTICE[key] ? PRACTICE[key].skills : []; ret
 /* math in text: [[plain text math]] and $$TeX$$ */
 const kt = (t, d) => { try{ return katex.renderToString(t, {displayMode:!!d, throwOnError:false}) }catch(e){ return esc(t) } };
 const M = h => String(h).replace(/\$\$([\s\S]+?)\$\$/g, (_,t) => kt(t)).replace(/\[\[([\s\S]+?)\]\](?!\])/g, (_,s) => { try{ return kt(T(s)) }catch(e){ return esc(s) } });
-const ansHtml = a => a.kind === "choice" ? M(a.right) : kt(T(a.s));
+const ansHtml = a => a.kind === "choice" ? M(a.right) : a.kind === "order" ? `<ol class="work">${a.lines.map(l => `<li>${M(l)}</li>`).join("")}</ol>` : a.kind === "proof" ? `a proof with all of these: ${a.points.map(M).join("; ")}` : kt(T(a.s));
 
 /* what to type, and which keys to offer, by kind of answer */
 const HINT = {num:"A number, like 5/3 or 2√5", list:"Every solution, like 2, -3", expr:"An expression, like 3x^2 - 1", eq:"An equation, like y = 2x + 1", iv:"Like (-∞, 3] ∪ (5, ∞), or x ≤ 3 or x > 5", pts:"Like (3, -2)", mat:"Like 1, 2; 3, 4"};
@@ -43,6 +43,24 @@ function answerBox(el, a, onDone, opt){
     const o = MX.shuffle([a.right, ...a.wrong]); el.innerHTML = `<div class="opts" role="group" aria-label="Choices">${o.map((x,i) => `<button type="button" data-i="${i}">${M(x)}</button>`).join("")}</div>`;
     el.querySelectorAll("button").forEach(b => b.onclick = () => { const ok = o[b.dataset.i] === a.right; if(!opt.retry || ok) el.querySelectorAll("button").forEach((x,i) => { x.disabled = true; if(!opt.blind){ if(o[i] === a.right) x.classList.add("right"); else if(x === b) x.classList.add("wrong") } }); else b.classList.add("wrong"); if(opt.blind) b.classList.add("on"); onDone(ok, o[b.dataset.i], "") });
     return {focus(){ el.querySelector("button").focus({preventScroll:true}) }, lock(){ el.querySelectorAll("button").forEach((x,i) => { x.disabled = true; if(o[i] === a.right) x.classList.add("right") }) }};
+  }
+  if(a.kind === "order"){
+    const all = [...a.lines, ...a.extra], left = MX.shuffle(all.map((_,i) => i)), got = []; let shut = false;
+    el.innerHTML = `<p class="hint">Tap the lines in order. Tap a line in your proof to take it back.${a.extra.length ? ` ${a.extra.length === 1 ? "One line doesn't" : a.extra.length + " lines don't"} belong.` : ""}</p><ol class="mine" aria-label="Your proof"></ol><div class="opts pool" role="group" aria-label="Lines to use"></div><div class="btns"><button type="button" class="on chk">Check</button></div>`;
+    const mine = el.querySelector(".mine"), pool = el.querySelector(".pool"), draw = () => { mine.innerHTML = got.map(i => `<li><button type="button" data-i="${i}">${M(all[i])}</button></li>`).join(""); pool.innerHTML = left.filter(i => !got.includes(i)).map(i => `<button type="button" data-i="${i}">${M(all[i])}</button>`).join("") };
+    const lock = () => { shut = true; el.querySelectorAll("button").forEach(b => b.disabled = true) }; draw();
+    pool.onclick = e => { const b = e.target.closest("button"); if(!b || shut) return; got.push(+b.dataset.i); draw(); const f = pool.querySelector("button") || el.querySelector(".chk"); f.focus({preventScroll:true}) };
+    mine.onclick = e => { const b = e.target.closest("button"); if(!b || shut) return; got.splice(got.indexOf(+b.dataset.i), 1); draw(); pool.querySelector("button").focus({preventScroll:true}) };
+    el.querySelector(".chk").onclick = () => { if(shut) return; const r = check(a, got.join(",")); if(r.redo){ if(opt.fb){ opt.fb.className = "fb redo"; opt.fb.textContent = r.redo } return } if(!opt.retry || r.ok) lock(); onDone(r.ok, got.map((i,n) => `${n+1}. ${all[i]}`).join("\n"), r.note || "") };
+    return {focus(){ (pool.querySelector("button") || el.querySelector(".chk")).focus({preventScroll:true}) }, lock(){ if(!shut && opt.value){ got.splice(0, got.length, ...a.lines.map((_,i) => i)); draw() } lock() }};
+  }
+  if(a.kind === "proof"){
+    let shut = false; el.innerHTML = `<textarea class="field" id="${id}" aria-label="Your proof" placeholder="Write your proof here, or on paper.">${esc(opt.value || "")}</textarea><div class="btns"><button type="button" class="on cmp">I'm done, compare</button></div><div class="grade" hidden><h4>A model proof</h4>${workHtml(opt.model || [])}<h4>Does yours have each point?</h4>${a.points.map((x,i) => `<label class="tick"><input type="checkbox" data-point="${i}"> <span>${M(x)}</span></label>`).join("")}<p class="hint">A different proof is fine if every step follows. Be strict: a point you only meant to write doesn't count.</p><div class="btns"><button type="button" class="on fin">Grade it</button></div></div>`;
+    const tx = el.querySelector("textarea"), g = el.querySelector(".grade"), lock = () => { shut = true; tx.readOnly = true; el.querySelectorAll("button,input").forEach(b => b.disabled = true) };
+    tx.oninput = () => { if(opt.onType) opt.onType(tx.value) };
+    el.querySelector(".cmp").onclick = e => { g.hidden = false; e.target.parentElement.hidden = true; g.querySelector("input").focus({preventScroll:true}) };
+    el.querySelector(".fin").onclick = () => { if(shut) return; const n = g.querySelectorAll("input:checked").length, ok = n === a.points.length; if(!opt.retry || ok) lock(); onDone(ok, tx.value.trim() || "(on paper)", ok ? "" : `${n} of ${a.points.length} points.`) };
+    return {focus(){ tx.focus({preventScroll:true}) }, lock};
   }
   el.innerHTML = `<form class="ans"><input id="${id}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="${esc(HINT[a.kind])}"><button class="on" type="submit">Check</button></form><div class="keys" role="group" aria-label="Math keys">${keysFor(a).map(k => `<button type="button" data-k="${esc(k)}">${esc(k.length > 1 ? k.replace("(","") : k)}</button>`).join("")}</div><div class="see" aria-hidden="true"></div>`;
   const inp = el.querySelector("input"), see = el.querySelector(".see"), fb = opt.fb;

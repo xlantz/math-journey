@@ -60,18 +60,25 @@ function linear(k, q, a, no){
   if(t === "ls"){ const w = vec(), fit = flat ? w : mv(X,w); if(!cols(X).every(c => eq(dot(c,y.map((u,i) => u-fit[i])),0))) no(); if(flat && !X.every((r,i) => X.every((s,j) => eq(r[0]*w[j],s[0]*w[i])))) no("off the line") }
   if(t === "rank"){ /* biggest square piece with a nonzero determinant */ const sub = (n,m) => m === 0 ? [[]] : n < m ? [] : [...sub(n-1,m), ...sub(n-1,m-1).map(c => [...c,n-1])]; let r = 0; for(let m = 1; m <= Math.min(X.length,X[0].length); m++) if(sub(X.length,m).some(R => sub(X[0].length,m).some(C => !eq(det(R.map(i => C.map(j => X[i][j]))),0)))) r = m; if(r !== ev(a.s)) no(r) }
 }
+/* proofs: lines must differ, a swap must be refused unless the two lines may go in any order, and a model must come with points to tick */
+function proofOk(k, a, steps){
+  if(a.kind === "proof"){ a.points.forEach(h => render(k, h)); if(a.points.length < 2 || steps.length < 2) fail(k, "thin proof"); return }
+  const o = [...a.lines, ...a.extra]; o.forEach(h => render(k, h)); if(new Set(o).size !== o.length) fail(k, "duplicate line"); if(a.lines.length < 3) fail(k, "too few lines");
+  a.lines.slice(1).forEach((_,i) => { const g = a.lines.map((_,j) => j); [g[i],g[i+1]] = [g[i+1],g[i]]; if(check(a, g.join(",")).ok !== (a.rank[i] === a.rank[i+1])) fail(k, "swap of line " + (i+1)) });
+  if(check(a, a.s + "," + a.lines.length).ok || check(a, a.s.slice(0,-2)).ok) fail(k, "accepts a proof of the wrong length");
+}
 for(const [key, sec] of Object.entries(PRACTICE)){
   if(!key.startsWith(pre)) continue; if(!T.sec[key]) fail(key, "not in track.js");
   if(sec.viz){ const lo = {}, hi = {}, mid = {}; for(const [k,v] of Object.entries(sec.viz.sl)){ lo[k]=v[1]; hi[k]=v[2]; mid[k]=v[4] } for(const p of [lo,mid,hi]){ try{ [FIG(sec.viz.f(p)), sec.viz.f2 ? FIG(sec.viz.f2(p)) : ""].forEach(g => { if(/NaN|undefined/.test(g)) fail(key, "viz draws NaN " + JSON.stringify(p)) }); render(key+" viz", sec.viz.say(p)) }catch(e){ fail(key, "viz " + e.message + JSON.stringify(p)) } } }
   for(const s of sec.skills){ render(s.id, s.idea); const qs = new Set();
     for(let i = 0; i < 150; i++){ setSeed(i*7919+13); n++; let r; try{ r = s.gen() }catch(e){ fail(s.id, "gen " + e.stack.split("\n").slice(0,2).join(" ")); continue }
-      const [q,a,steps,fig] = r; qs.add(q + a.s); try{ [q,...steps].forEach(h => render(s.id, h)); if(a.kind === "choice"){ const o = [a.right,...a.wrong]; o.forEach(h => render(s.id, h)); if(new Set(o).size !== o.length) fail(s.id, "duplicate choice " + o) } else { try{ faithful(s.id, a.s, tex(a.s)) }catch(e){ fail(s.id, "ans tex " + a.s + " " + e.message) } }
+      const [q,a,steps,fig] = r; qs.add(q + a.s); try{ [q,...steps].forEach(h => render(s.id, h)); if(a.kind === "choice"){ const o = [a.right,...a.wrong]; o.forEach(h => render(s.id, h)); if(new Set(o).size !== o.length) fail(s.id, "duplicate choice " + o) } else if(a.kind === "order" || a.kind === "proof") proofOk(s.id, a, steps); else { try{ faithful(s.id, a.s, tex(a.s)) }catch(e){ fail(s.id, "ans tex " + a.s + " " + e.message) } }
         const c = check(a, a.s); if(!c.ok) fail(s.id, `own answer refused: ${q} => ${a.s} ${JSON.stringify(c)}`); if(!["choice"].includes(a.kind) && a.s !== "17" && check(a, a.kind === "eq" ? "x=17.3" : a.kind === "iv" ? "(17,18)" : "917.31").ok) fail(s.id, "accepts junk " + a.s);
         const g = FIG(fig); if(/NaN|undefined/.test(g)) fail(s.id, "figure NaN " + JSON.stringify(fig)); if(i < 60) resub(s.id, q, a); if(a.chk && i < 60) calc(s.id, q, a);
       }catch(e){ fail(s.id, e.stack.split("\n").slice(0,3).join(" ") + " | " + q) } }
     if(qs.size < (r => 5)()) console.log("few variants", s.id, qs.size);
   }
 }
-if(typeof PROJ !== "undefined") for(const [k,p] of Object.entries(PROJ)){ if(!k.startsWith(pre)) continue; [p.story,p.decide,p.explain].forEach(h => render("proj "+k, h)); p.tasks.forEach((t,i) => { const id = `proj ${k} ${i+1}`; render(id,t.q); if(t.a.chk) calc(id,t.q,t.a); t.steps.forEach(s => render(id,s)); if(!check(t.a, t.a.s).ok) fail(id, "own answer refused " + JSON.stringify(check(t.a,t.a.s))); if(/NaN|undefined/.test(FIG(t.fig))) fail(id,"fig") }) }
+if(typeof PROJ !== "undefined") for(const [k,p] of Object.entries(PROJ)){ if(!k.startsWith(pre)) continue; [p.story,p.decide,p.explain].forEach(h => render("proj "+k, h)); p.tasks.forEach((t,i) => { const id = `proj ${k} ${i+1}`; render(id,t.q); if(["order","proof"].includes(t.a.kind)) proofOk(id,t.a,t.steps); if(t.a.chk) calc(id,t.q,t.a); t.steps.forEach(s => render(id,s)); if(!check(t.a, t.a.s).ok) fail(id, "own answer refused " + JSON.stringify(check(t.a,t.a.s))); if(/NaN|undefined/.test(FIG(t.fig))) fail(id,"fig") }) }
 const miss = T.courses.filter(c => c.ready).flatMap(c => c.chapters.flatMap(h => h.secs)).filter(s => s.key.startsWith(pre) && !PRACTICE[s.key]).map(s => s.key); if(miss.length) console.log("sections without practice:", miss.join(" "));
 console.log(`${n} problems, ${Object.values(PRACTICE).reduce((t,s) => t+s.skills.length,0)} skills, ${bad} failures`); process.exit(bad ? 1 : 0);

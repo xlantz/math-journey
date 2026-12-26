@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/site.css?v=20261226p9">
-<link rel="stylesheet" href="../assets/practice.css?v=20261226p9">
+<link rel="stylesheet" href="../assets/site.css?v=20261226q1">
+<link rel="stylesheet" href="../assets/practice.css?v=20261226q1">
 </head>
 <body data-base="../" data-here="practice">
 <header class="band top">
@@ -26,29 +26,30 @@
 <section class="band alt" id="see" hidden><div class="wrap"><h2>Move it and see</h2><div id="viz"></div></div></section>
 <section class="band" id="learn" hidden><div class="wrap"><h2>The ideas, with worked examples</h2><div id="ideas"></div></div></section>
 <script src="../assets/katex/katex.min.js"></script>
-<script src="../data/journey.js?v=20261226p9"></script>
-<script src="../data/projects.js?v=20261226p9"></script>
-<script src="../data/my-ideas.js?v=20261226p9"></script>
-<script src="../data/my-work.js?v=20261226p9"></script>
-<script src="../assets/site.js?v=20261226p9"></script>
-<script src="../assets/mathcore.js?v=20261226p9"></script>
-<script src="../assets/figs.js?v=20261226p9"></script>
-<script src="../data/track.js?v=20261226p9"></script>
-<script src="../data/chapter-projects.js?v=20261226p9"></script>
-<script src="../data/chapter-projects-calc.js?v=20261226p9"></script>
-<script src="../data/chapter-projects-adv.js?v=20261226p9"></script>
-<script src="../data/practice/alg-a.js?v=20261226p9"></script>
-<script src="../data/practice/alg-b.js?v=20261226p9"></script>
-<script src="../data/practice/alg-c.js?v=20261226p9"></script>
-<script src="../data/practice/calc1-a.js?v=20261226p9"></script>
-<script src="../data/practice/calc1-b.js?v=20261226p9"></script>
-<script src="../data/practice/calc2.js?v=20261226p9"></script>
-<script src="../data/practice/calc3.js?v=20261226p9"></script>
-<script src="../data/practice/linalg.js?v=20261226p9"></script>
-<script src="../data/practice/stats.js?v=20261226p9"></script>
-<script src="../data/practice/prob.js?v=20261226p9"></script>
-<script src="../data/practice/ode.js?v=20261226p9"></script>
-<script src="../assets/practice.js?v=20261226p9"></script>
+<script src="../data/journey.js?v=20261226q1"></script>
+<script src="../data/projects.js?v=20261226q1"></script>
+<script src="../data/my-ideas.js?v=20261226q1"></script>
+<script src="../data/my-work.js?v=20261226q1"></script>
+<script src="../assets/site.js?v=20261226q1"></script>
+<script src="../assets/mathcore.js?v=20261226q1"></script>
+<script src="../assets/figs.js?v=20261226q1"></script>
+<script src="../data/track.js?v=20261226q1"></script>
+<script src="../data/chapter-projects.js?v=20261226q1"></script>
+<script src="../data/chapter-projects-calc.js?v=20261226q1"></script>
+<script src="../data/chapter-projects-adv.js?v=20261226q1"></script>
+<script src="../data/practice/alg-a.js?v=20261226q1"></script>
+<script src="../data/practice/alg-b.js?v=20261226q1"></script>
+<script src="../data/practice/alg-c.js?v=20261226q1"></script>
+<script src="../data/practice/calc1-a.js?v=20261226q1"></script>
+<script src="../data/practice/calc1-b.js?v=20261226q1"></script>
+<script src="../data/practice/calc2.js?v=20261226q1"></script>
+<script src="../data/practice/calc3.js?v=20261226q1"></script>
+<script src="../data/practice/linalg.js?v=20261226q1"></script>
+<script src="../data/practice/stats.js?v=20261226q1"></script>
+<script src="../data/practice/prob.js?v=20261226q1"></script>
+<script src="../data/practice/ode.js?v=20261226q1"></script>
+<script src="../data/practice/proofs.js?v=20261226q1"></script>
+<script src="../assets/practice.js?v=20261226q1"></script>
 <script>
 {
 const {M, answerBox, ansHtml, workHtml, record, status, get, isSolid, pips, skills, secInfo} = PR, {esc, store, J, P:PJ} = MJ, $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
@@ -99,11 +100,11 @@ function next(){
   $("play").innerHTML = `<div class="row"><b>${esc(s.name)}</b><span class="hint">${mode === "quick" ? `Quick check, ${res.length+1} of ${res.length+queue.length+1}` : review ? `${queue.length} more after this` : ""}</span></div><div class="pq">${M(t)}</div>${o && o.q ? FIG(f) : ""}<div id="box"></div><div class="fb" id="fb" role="status"></div><div id="work"></div><div class="btns" id="acts"><button id="give">Show me the steps</button></div>`;
   const fin = (ok, note, gave) => { if(over) return; over = true; box.lock(); sessionN++; const r = record(s.id, ok, mode), fb = $("fb"); last = {id:s.id, ok, n: last && last.id === s.id && !ok ? last.n + 1 : 1}; res.push({id:s.id, ok});
     const now = get(s.id); fb.className = "fb " + (ok ? "good" : "bad");
-    fb.innerHTML = ok ? `Right. ${esc(note||"")} ${r.now !== r.was && isSolid(s.id) && r.was !== "due" ? "This skill is solid." : r.was === "due" ? (now.r >= 2 ? "Mastered." : "Kept. One more review in a week.") : !isSolid(s.id) ? `${now.k} of 3 in a row.` : ""}` : `${gave ? "" : "Not this time. " + esc(note||"")} The answer is ${ansHtml(a)}`;
-    $("work").innerHTML = ok ? `<details><summary>See the steps</summary>${workHtml(st, o && o.q ? null : f)}</details>` : workHtml(st, o && o.q ? null : f) + (si >= 0 ? `<p><a href="#i${si}" id="idea">Read the idea behind this</a></p>` : "");
+    fb.innerHTML = ok ? `Right. ${esc(note||"")} ${r.now !== r.was && isSolid(s.id) && r.was !== "due" ? "This skill is solid." : r.was === "due" ? (now.r >= 2 ? "Mastered." : "Kept. One more review in a week.") : !isSolid(s.id) ? `${now.k} of 3 in a row.` : ""}` : `${gave ? "" : "Not this time. " + esc(note||"")} ${a.kind === "proof" ? "Read the model proof, then write it again without looking." : `The answer is ${ansHtml(a)}`}`;
+    $("work").innerHTML = a.kind === "proof" && !gave ? "" : ok ? `<details><summary>See the steps</summary>${workHtml(st, o && o.q ? null : f)}</details>` : workHtml(st, o && o.q ? null : f) + (si >= 0 ? `<p><a href="#i${si}" id="idea">Read the idea behind this</a></p>` : "");
     if($("idea")) $("idea").onclick = () => $("i"+si).open = true;
     board(); $("acts").innerHTML = '<button class="on" id="nx">Next problem</button>'; $("nx").onclick = next; $("nx").focus({preventScroll:true}) };
-  const box = answerBox($("box"), a, (ok, v, note) => fin(ok, note), {fb:$("fb")}); $("give").onclick = () => fin(false, "", true);
+  const box = answerBox($("box"), a, (ok, v, note) => fin(ok, note), {fb:$("fb"), model:st}); $("give").onclick = () => fin(false, "", true);
   if(sessionN || mode === "quick") box.focus();
 }
 if(review){ mode = "review"; queue = MX.shuffle(list); next() } else home();

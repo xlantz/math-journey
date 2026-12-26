@@ -50,3 +50,7 @@ p.big2{margin-bottom:8px}
 .task.ok h3::after{content:" ✓";color:var(--ok)}
 @media(max-width:600px){.secs li{grid-template-columns:2.8em minmax(0,1fr)}.secs .meter{grid-column:2}.pq{font-size:18.5px}.sl{grid-template-columns:5.5em 1fr 3em}}
 @media print{.keys,.btns,nav{display:none}}
+/* proofs: lines to put in order, and the self-grading checklist */
+.mine{margin:0 0 12px;padding-left:1.8em;min-height:10px}.mine li{margin-bottom:6px}.mine button{width:100%;justify-content:flex-start;text-align:left;font-weight:500;border-style:dashed}
+.pool{margin-bottom:10px}.grade h4{margin:16px 0 6px}
+.tick{display:flex;margin:0;font-weight:400;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer}.tick input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--ink)}

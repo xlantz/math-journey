@@ -236,7 +236,11 @@ const A = {
   iv:(s,o)=>O("iv",s,o),            // interval notation: "(-inf,3]U(5,inf)", "all", "none"
   p:(s,o)=>O("pts",s,o),            // points or vectors: "(3,-2)" or "(1,2),(3,4)". o.dir: any nonzero multiple will do
   m:(s,o)=>O("mat",s,o),            // matrix "1,2;3,4"
-  c:(right,...wrong)=>({kind:"choice", s:right, right, wrong})
+  c:(right,...wrong)=>({kind:"choice", s:right, right, wrong}),
+  /* the lines of a proof, to be put in order. A nested list holds lines that can go in any order. extra: lines that don't belong */
+  o:(lines,extra=[])=>{ const rank = lines.flatMap((l,i) => [].concat(l).map(() => i)), all = lines.flat(); return {kind:"order", s:all.map((_,i) => i).join(","), lines:all, rank, extra} },
+  /* a proof written by the learner, who then ticks off each point after seeing the model */
+  pf:(...points)=>({kind:"proof", s:"all", points})
 };
 const NONE = /^(no( real)? (sol\w*|answers?|intervals?)|none|dne|does not exist|undefined|empty( set)?|∅|\{\s*\})$/i, ALL = /^(all( real)?( numbers?)?|all reals?|R|ℝ|always true)$/i;
 const FNAMES = n => { const s = new Set(); walk(n, x => { if(x.k === "f") s.add(x.f) }); return s };
@@ -299,6 +303,9 @@ function countFac(n){ /* how many variable factors are multiplied at the top lev
 /* returns {ok:true} | {ok:false} | {redo:"message"} (unreadable or wrong form: not counted as a miss) */
 function check(spec, input){
   try{
+    if(spec.kind === "proof") return {ok: input === "all"};
+    if(spec.kind === "order"){ const g = String(input).split(",").filter(x => x !== "").map(Number), w = g.findIndex((v,i) => spec.rank[v] === undefined || spec.rank[v] !== spec.rank[i]); if(!g.length) return {redo:"Tap the lines in the order they should go."};
+      return w < 0 && g.length === spec.lines.length ? {ok:true} : {ok:false, note: w < 0 ? "Good so far, but the proof isn't finished." : `Line ${w+1} is the first one out of place.`} }
     let s = norm(input); if(!s) return {redo:"Type an answer first."};
     if(spec.kind === "choice") return {ok: input === spec.right};
     if(spec.kind === "iv"){ const a = inter(spec.s), b = inter(s); return {ok: a.length === b.length && a.every((v,i) => [0,1].every(k => v[k] === b[i][k] || Math.abs(v[k]-b[i][k]) < 1e-6 * Math.max(1,Math.abs(v[k]))) && v[2] === b[i][2] && v[3] === b[i][3])} }
