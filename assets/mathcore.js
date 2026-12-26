@@ -176,6 +176,7 @@ function tx(n, inExp){
       const b = tx(n.a,inExp), wrap = !(n.a.k === "n" || n.a.k === "v" || n.a.k === "abs"); return `${wrap ? par(b) : b}^{${tx(n.b,true)}}`;
     }
     case "!": return (["n","v"].includes(n.a.k) ? tx(n.a) : par(tx(n.a))) + "!";
+    case "call": return `${tx(n.a)}${par(tx(n.b,inExp))}`;
     case "abs": return `\\left|${tx(n.a,inExp)}\\right|`;
     case "f": return fx(n,"",inExp);
     case "rel": return n.parts.map((x,i) => (i ? " " + ({"<=":"\\le",">=":"\\ge","!=":"\\ne"}[n.ops[i-1]] || n.ops[i-1]) + " " : "") + tx(x)).join("");
@@ -194,6 +195,21 @@ function splitTop(s, seps){
   for(const c of s){ if("([{<".includes(c) && c !== "<") d++; if(")]}".includes(c)) d--; if(!d && seps.includes(c)){ out.push(cur); cur = "" } else cur += c }
   out.push(cur); return out;
 }
+/* f(4) is a function value, not f times 4: find these before any sign or 1 is tidied away */
+const FV = new Set([..."fghpqrsuvABCDFGHJKLMNPQRSTVW"]), isFn = n => (n.k === "v" && FV.has(n.v)) || (n.k === "^" && n.a.k === "v" && FV.has(n.a.v) && n.b.k === "neg");
+function call(n){
+  if(n.k !== "*" || !n.imp) return n; if(n.a.k === "neg" && !n.a.par) return {k:"neg", a:call({...n, a:n.a.a})};
+  if(n.b.k === "^" && n.b.a.par && n.a.k === "v" && "fgh".includes(n.a.v)) return {k:"^", a:{k:"call", a:n.a, b:n.b.a}, b:n.b.b};
+  if(!n.b.par) return n; if(n.a.k === "v" && !n.a.par && call({...n.b, par:false}).k === "call") return {k:"call", a:n.a, b:n.b};
+  if(isFn(n.a)) return {k:"call", a:n.a, b:n.b};
+  return n.a.k === "*" && !n.a.par && isFn(n.a.b) ? {...n, a:n.a.a, b:{k:"call", a:n.a.b, b:n.b}} : n;
+}
+/* drop a power of 1, a factor of 1 in front and a division by 1 before showing */
+function tidy(n){
+  n = call(n); const m = {...n}; ["a","b","base"].forEach(k => { if(n[k] && typeof n[k] === "object") m[k] = tidy(n[k]) }); if(n.parts) m.parts = n.parts.map(tidy);
+  if(m.k === "*"){ const u = x => x.k === "n" && x.v === 1 && x.s === "1" ? 1 : x.k === "neg" && x.a.k === "n" && x.a.v === 1 ? -1 : 0, b = {...m.b, par:true}; if(u(m.a) === 1) return b; if(u(m.a) === -1) return {k:"neg", a:b, par:n.par}; if(u(m.b) === 1) return {...m.a, par:true}; if(u(m.b) === -1) return {k:"neg", a:{...m.a, par:true}, par:n.par} }
+  const one = m.b && m.b.k === "n" && m.b.v === 1; return one && (m.k === "^" || (m.k === "/" && m.a.k !== "n")) ? {...m.a, par:true} : m;
+}
 /* text -> TeX, also handling points, intervals, unions, lists and matrices */
 function T(src){
   let s = norm(src);
@@ -205,7 +221,7 @@ function T(src){
   const cs = splitTop(s,","); if(cs.length > 1) return cs.map(T).join(",\\; ");
   const m = /^([(\[])(.*)([)\]])$/.exec(s);
   if(m){ const inner = splitTop(m[2],","); if(inner.length > 1) return `\\left${m[1]}${inner.map(T).join(", ")}\\right${m[3]}` }
-  return tx(P(s));
+  return tx(tidy(P(s)));
 }
 
 /* ---------- answers ---------- */
@@ -235,7 +251,7 @@ function guard(node, spec, canon){ /* right value, wrong form: a nudge, never a 
   if(spec.reduced && node.k === "/" && node.a.k === "n" && node.b.k === "n"){ const g=(a,b)=>b?g(b,a%b):a; if(g(node.a.v,node.b.v) > 1) return "Right value, but reduce the fraction." }
   return null;
 }
-const close = (a,b,t) => Math.abs(a[0]-b[0]) <= t && Math.abs(a[1]-b[1]) <= t;
+const close = (a,b,t) => !isFinite(a[0]) || !isFinite(b[0]) ? a[0] === b[0] : Math.abs(a[0]-b[0]) <= t && Math.abs(a[1]-b[1]) <= t;
 function tolFor(raw, v, spec){
   if(spec.tol) return spec.tol; const m = [...raw.matchAll(/\.(\d+)/g)].map(x => x[1].length);
   const base = 1e-7 * Math.max(1, Math.hypot(v[0],v[1])); return m.length ? Math.max(base, 0.501 * Math.pow(10, -Math.max(...m))) : base;
@@ -285,7 +301,7 @@ function check(spec, input){
     if(spec.kind === "choice") return {ok: input === spec.right};
     if(spec.kind === "iv"){ const a = inter(spec.s), b = inter(s); return {ok: a.length === b.length && a.every((v,i) => [0,1].every(k => v[k] === b[i][k] || Math.abs(v[k]-b[i][k]) < 1e-6 * Math.max(1,Math.abs(v[k]))) && v[2] === b[i][2] && v[3] === b[i][3])} }
     if(spec.kind === "num" || spec.kind === "list"){
-      if(NONE.test(s)) return {ok: spec.s === "none"};
+      if(NONE.test(s)) return spec.kind === "num" && /inf/.test(spec.s) ? {redo:"It does fail to be a number. Say which way it goes: inf or -inf."} : {ok: spec.s === "none"};
       if(ALL.test(s)) return {ok: spec.s === "all"};
       if(["none","all"].includes(spec.s)){ parseList(s,spec); return {ok:false} }
       const want = spec.kind === "num" ? [{raw:spec.s, node:parse(spec.s)}] : parseList(spec.s,{});
@@ -309,10 +325,10 @@ function check(spec, input){
       const extra = varsOf(b).filter(v => !vs.includes(v)); if(extra.length) return {redo:`I didn't expect the letter ${extra[0]} here.`};
       if(b.k === "rel") return {redo:"Type just the expression, without an equals sign in it."};
       let ok = 0, off = null, fail = false;
-      for(let i = 0; i < 24 && ok < 7; i++){ const env = {}; vs.forEach((v,j) => env[v] = mix(i,j,spec.pos || i%3===0) * (i > 11 ? 2.7 : 1)); const x = evalN(a,env), y = evalN(b,env);
+      for(let i = 0; i < 48 && ok < 7; i++){ const env = {}; vs.forEach((v,j) => env[v] = mix(i,j,spec.pos || i%3===0) * (i > 23 ? .1 : i > 11 ? 2.7 : 1)); const x = evalN(a,env), y = evalN(b,env);
         if(!isFinite(x[0]) || !isFinite(x[1]) || (!spec.cx && Math.abs(x[1]) > 1e-9)) continue; if(!isFinite(y[0]) || !isFinite(y[1])){ fail = true; break }
-        const d = C.sub(y,x), t = 1e-6 * Math.max(1, Math.hypot(x[0],x[1])); if(spec.C){ if(off === null) off = d; else if(!close(d,off,t*10)){ fail = true; break } } else if(!close(x,y,t)){ fail = true; break } ok++ }
-      if(fail || !ok) return {ok:false};
+        const d = C.sub(y,x), t = 1e-6 * Math.max(1, Math.hypot(x[0],x[1])); if(spec.C){ d[1] = 0; if(off === null) off = d; else if(!close(d,off,t*10)){ fail = true; break } } else if(!close(x,y,t)){ fail = true; break } ok++ }
+      if(fail || ok < (spec.C ? 3 : 1)) return {ok:false};
       if(spec.fac && (["+","-","pm"].includes(b.k) || countFac(b) < spec.fac)) return {redo:"Equal, but not fully factored yet."};
       if(spec.expand && has(b, x => (x.k === "*" && [x.a,x.b].some(y => ["+","-"].includes(y.k))) || (x.k === "^" && ["+","-","*"].includes(x.a.k)))) return {redo:"Equal, but multiply it out and combine like terms."};
       if(spec.test){ const m = spec.test(s, b); if(m) return {redo:m} }
@@ -355,6 +371,14 @@ const poly = (c,v="x") => { const n = c.length-1, t = []; c.forEach((a,i) => { i
 const pmul = (a,b) => { const r = Array(a.length+b.length-1).fill(0); a.forEach((x,i) => b.forEach((y,j) => r[i+j]+=x*y)); return r };
 const round = (v,d=2) => String(+(+v).toFixed(d));
 
-const api = {parse, evalN, ev, T, A, check, varsOf, norm, inter, MathError, R, Z, pick, shuffle, some, gcd, fr, sq, surd, poly, pmul, round, rnd, setSeed:s => { seed = s>>>0 }};
+/* calculus text: raw TeX for limits and integrals, and polynomials as coefficient lists (highest power first) */
+const wrapSum = f => { const n = P(norm(f)); return ["+","-","pm"].includes(n.k) ? par(T(f)) : T(f) };
+const int = (f,v="x") => `$$\\displaystyle\\int ${wrapSum(f)}\\,d${v}$$`;
+const dint = (f,a,b,v="x") => `$$\\displaystyle\\int_{${T(a)}}^{${T(b)}} ${wrapSum(f)}\\,d${v}$$`;
+const lim = (f,a,v="x",side="") => `$$\\displaystyle\\lim_{${v}\\to ${T(a)}${side ? `^{${side}}` : ""}} ${wrapSum(f)}$$`;
+const dpoly = c => c.length < 2 ? [0] : c.slice(0,-1).map((a,i) => a*(c.length-1-i));
+const pval = (c,x) => c.reduce((t,a) => t*x+a, 0);
+
+const api = {int, dint, lim, dpoly, pval, parse, evalN, ev, T, A, check, varsOf, norm, inter, MathError, R, Z, pick, shuffle, some, gcd, fr, sq, surd, poly, pmul, round, rnd, setSeed:s => { seed = s>>>0 }};
 if(typeof module !== "undefined" && module.exports) module.exports = api; else root.MX = api;
 })(typeof window !== "undefined" ? window : globalThis);

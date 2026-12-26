@@ -6,8 +6,18 @@ global.MX = require(root + "/assets/mathcore.js"); const FIG = require(root + "/
 require(root + "/data/chapter-projects.js");
 fs.readdirSync(root + "/data/practice").forEach(f => require(root + "/data/practice/" + f));
 const T = require(root + "/data/track.js"), {check, ev, T: tex, setSeed} = MX, pre = process.argv[2] || "", katex = require(root + "/assets/katex/katex.min.js");
-let bad = 0, n = 0; const seen = {}, fail = (k, m) => { bad++; seen[k] = (seen[k]||0)+1; if(seen[k] < 3) console.log("FAIL", k, m) };
-const render = (k, h) => { String(h).replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => { try{ katex.renderToString(t,{throwOnError:true,strict:"ignore"}) }catch(e){ fail(k, "tex " + t + " " + e.message) } return "" }).replace(/\[\[([\s\S]+?)\]\](?!\])/g, (_, s) => { try{ katex.renderToString(tex(s),{throwOnError:true,strict:"ignore"}) }catch(e){ fail(k, "math " + s + " " + e.message) } return "" }); if(/\bundefined,|NaN|-?Infinity\b(?! always)|\[object/.test(h)) fail(k, "text " + h) };
+let bad = 0, n = 0; const seen = {}, fail = (k, m) => { bad++; seen[k] = (seen[k]||0)+1; if(seen[k] < 4) console.log("FAIL", k, m) };
+/* what the page shows must mean what was written: read the TeX back and compare values, so a lost parenthesis or sign is caught */
+const back = t => { let s = t.replace(/\{,\}/g,"").replace(/([a-zA-Z])_\{(\w)\}/g,"$1_$2"), p; do { p = s; s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))").replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g, "root_($1)($2)").replace(/\\sqrt\{([^{}]*)\}/g, "sqrt($1)").replace(/([\^_])\{([^{}]*)\}/g, "$1($2)") } while(s !== p);
+  return s.replace(/\\left\|/g,"|(").replace(/\\right\|/g,")|").replace(/\\left|\\right/g,"").replace(/\\cdot|\\,/g,"*").replace(/\\pm/g,"±").replace(/\\le\b/g,"<=").replace(/\\ge\b/g,">=").replace(/\\ne\b/g,"!=").replace(/\\infty/g,"inf").replace(/\\/g," ") };
+const vals = (s, i) => { const n = MX.parse(s), e = {}; MX.varsOf(n).forEach((v,j) => e[v] = 0.83+0.37*j+0.21*i); return (n.k === "rel" ? n.parts : [n]).map(x => MX.evalN(x,e)) };
+const seenTex = new Set();
+function faithful(k, s, t){
+  if(seenTex.has(s) || /[;U]|^\s*[\[(<].*,|,/.test(s) || /begin|langle|text/.test(t) || /[fgh]\([^()]*\)\^/.test(s)) return; seenTex.add(s); let a; try{ a = [vals(s,0),vals(s,1)] }catch(e){ return }
+  let b; try{ b = [vals(back(t),0),vals(back(t),1)] }catch(e){ return fail(k, `reads back badly: ${s} -> ${t} (${e.message})`) }
+  if(a.some((x,i) => x.length !== b[i].length || x.some((v,j) => [0,1].some(c => isFinite(v[c]) && Math.abs(v[c]-b[i][j][c]) > 1e-6*Math.max(1,Math.abs(v[c])))))) fail(k, `shows something else: ${s} -> ${t}`);
+}
+const render = (k, h) => { String(h).replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => { try{ katex.renderToString(t,{throwOnError:true,strict:"ignore"}) }catch(e){ fail(k, "tex " + t + " " + e.message) } return "" }).replace(/\[\[([\s\S]+?)\]\](?!\])/g, (_, s) => { try{ faithful(k, s, tex(s)); katex.renderToString(tex(s),{throwOnError:true,strict:"ignore"}) }catch(e){ fail(k, "math " + s + " " + e.message) } return "" }); if(/\bundefined,|NaN|-?Infinity\b(?! always)|\[object/.test(h)) fail(k, "text " + h) };
 /* substitute answers back into "Solve [[equation]]" questions and look for missed real solutions */
 function resub(k, q, a){
   const m = /^Solve[^[]*\[\[([^\]]+)\]\]/.exec(q); if(!m || !["list","iv"].includes(a.kind)) return; let r; try{ r = MX.parse(m[1]) }catch(e){ return } if(r.k !== "rel") return;
@@ -19,14 +29,24 @@ function resub(k, q, a){
   sol.forEach(s => { const v = r.parts.map(p => MX.evalN(p,{[vs[0]]:s})); if(Math.hypot(v[0][0]-v[1][0], v[0][1]-v[1][1]) > 1e-6*Math.max(1,Math.abs(v[0][0]))) fail(k, `resub ${q} => ${a.s}`) });
   const reals = sol.filter(s => !s[1]).map(s => s[0]); if(/sin|cos|tan/.test(m[1])) return; let p = null; for(let x = -40.0123; x < 40; x += .0217){ const v = at(x), d = v[0]-v[1]; if(p !== null && isFinite(d) && isFinite(p) && d*p < 0 && Math.abs(d) < 5 && Math.abs(p) < 5 && !reals.some(s => Math.abs(s-x) < .06)) return fail(k, `missed root near ${x.toFixed(2)}: ${q} => ${a.s}`); p = d }
 }
+/* calculus answers carry chk, and are re-checked with numbers: a derivative by a small step, an integral by summing or by differentiating it, a limit by getting close */
+const simp = (f, a, b, n = 2000) => { const h = (b-a)/n; let t = f(a)+f(b); for(let i = 1; i < n; i++) t += f(a+i*h)*(i%2 ? 4 : 2); return t*h/3 };
+function calc(k, q, a){
+  const [t, f, x, y, v = "x"] = a.chk, F = (s,w = "x") => u => ev(s, {[w]:u}), near = (p,r,e) => Math.abs(p-r) <= e*Math.max(1,Math.abs(r)), no = m => fail(k, `calc ${t}: ${q} => ${a.s} ${m||""}`);
+  if(t === "d" || t === "int"){ const w = x || "x", lo = F(t === "d" ? f : a.s.replace(/\+C$/,""), w), hi = F(t === "d" ? a.s : f, w); let c = 0; for(const p of [.05,.11,.17,.31,.77,1.23,1.9,2.6,-.42,-1.37]){ const h = 1e-5, d = (lo(p+h)-lo(p-h))/(2*h), s = hi(p); if(!isFinite(d) || !isFinite(s)) continue; c++; if(!near(d,s,1e-4)) return no(`at ${p}: ${d} vs ${s}`) } if(c < 2) no("no sample points") }
+  if(t === "def"){ const r = simp(F(f,v), ev(x), ev(y)); if(!near(r, ev(a.s), 1e-4)) no(r) }
+  if(t === "lim"){ const at = ev(x), s = ev(a.s), g = F(f), e = isFinite(at) ? (y === "-" ? [at-1e-4] : y === "+" ? [at+1e-4] : [at-1e-4,at+1e-4]) : [Math.sign(at)*1e4]; e.forEach(p => { const r = g(p); if(isFinite(s) ? !near(r,s,3e-3) : !(r*Math.sign(s) > 40)) no(r) }) }
+  if(t === "imp"){ let c = 0; const G = (p,r) => ev(f,{x:p,y:r}), h = 1e-5; for(const [p,r] of [[.7,1.3],[1.4,.6],[2.1,1.7]]){ const d = -(G(p+h,r)-G(p-h,r))/(G(p,r+h)-G(p,r-h)), s = ev(a.s,{x:p,y:r}); if(!isFinite(d) || !isFinite(s)) continue; c++; if(!near(d,s,1e-4)) no(d) } if(!c) no("no sample points") }
+  if(t === "val"){ if(!near(ev(f), ev(a.s), x || 1e-6)) no(ev(f)) }
+}
 for(const [key, sec] of Object.entries(PRACTICE)){
   if(!key.startsWith(pre)) continue; if(!T.sec[key]) fail(key, "not in track.js");
   if(sec.viz){ const lo = {}, hi = {}, mid = {}; for(const [k,v] of Object.entries(sec.viz.sl)){ lo[k]=v[1]; hi[k]=v[2]; mid[k]=v[4] } for(const p of [lo,mid,hi]){ try{ [FIG(sec.viz.f(p)), sec.viz.f2 ? FIG(sec.viz.f2(p)) : ""].forEach(g => { if(/NaN|undefined/.test(g)) fail(key, "viz draws NaN " + JSON.stringify(p)) }); render(key+" viz", sec.viz.say(p)) }catch(e){ fail(key, "viz " + e.message + JSON.stringify(p)) } } }
   for(const s of sec.skills){ render(s.id, s.idea); const qs = new Set();
     for(let i = 0; i < 150; i++){ setSeed(i*7919+13); n++; let r; try{ r = s.gen() }catch(e){ fail(s.id, "gen " + e.stack.split("\n").slice(0,2).join(" ")); continue }
-      const [q,a,steps,fig] = r; qs.add(q + a.s); try{ [q,...steps].forEach(h => render(s.id, h)); if(a.kind === "choice"){ const o = [a.right,...a.wrong]; o.forEach(h => render(s.id, h)); if(new Set(o).size !== o.length) fail(s.id, "duplicate choice " + o) } else { try{ tex(a.s) }catch(e){ fail(s.id, "ans tex " + a.s + " " + e.message) } }
+      const [q,a,steps,fig] = r; qs.add(q + a.s); try{ [q,...steps].forEach(h => render(s.id, h)); if(a.kind === "choice"){ const o = [a.right,...a.wrong]; o.forEach(h => render(s.id, h)); if(new Set(o).size !== o.length) fail(s.id, "duplicate choice " + o) } else { try{ faithful(s.id, a.s, tex(a.s)) }catch(e){ fail(s.id, "ans tex " + a.s + " " + e.message) } }
         const c = check(a, a.s); if(!c.ok) fail(s.id, `own answer refused: ${q} => ${a.s} ${JSON.stringify(c)}`); if(!["choice"].includes(a.kind) && a.s !== "17" && check(a, a.kind === "eq" ? "x=17.3" : a.kind === "iv" ? "(17,18)" : "917.31").ok) fail(s.id, "accepts junk " + a.s);
-        const g = FIG(fig); if(/NaN|undefined/.test(g)) fail(s.id, "figure NaN " + JSON.stringify(fig)); if(i < 60) resub(s.id, q, a);
+        const g = FIG(fig); if(/NaN|undefined/.test(g)) fail(s.id, "figure NaN " + JSON.stringify(fig)); if(i < 60) resub(s.id, q, a); if(a.chk && i < 60) calc(s.id, q, a);
       }catch(e){ fail(s.id, e.stack.split("\n").slice(0,3).join(" ") + " | " + q) } }
     if(qs.size < (r => 5)()) console.log("few variants", s.id, qs.size);
   }
