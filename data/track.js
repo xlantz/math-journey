@@ -138,7 +138,13 @@ var TRACK = {
     {n:3, title:"Rings", bk:"Chapters 16 to 18", secs:["3.1 Rings and Domains","3.2 Ideals and Quotient Rings","3.3 Polynomials and Factoring"]},
     {n:4, title:"Fields", bk:"Chapters 21 to 23", secs:["4.1 Field Extensions","4.2 Finite Fields","4.3 Galois Theory"]}
   ]},
-  { id:"complex", ready:false, title:"Complex analysis", route:"later", hours:120, book:"Beck and others, A First Course in Complex Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/beck-marchesi-pixton-sabalka/", topics:["Analytic functions","Cauchy's theorem","Residues"]},
+  { id:"complex", ready:true, title:"Complex analysis", route:"later", hours:120, book:"Beck and others, A First Course in Complex Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/beck-marchesi-pixton-sabalka/",
+    chapters: [
+    {n:1, title:"Complex numbers", bk:"Chapter 1", secs:["1.1 Arithmetic and Polar Form","1.2 Powers, Roots, and Regions"]},
+    {n:2, title:"Functions", bk:"Chapters 2, 3, and 6", secs:["2.1 Derivatives and Harmonic Functions","2.2 Exponential and Logarithm","2.3 Möbius Transformations~"]},
+    {n:3, title:"Integration", bk:"Chapters 4 and 5", secs:["3.1 Integrals Along Paths","3.2 Cauchy's Theorem and Formula","3.3 Liouville and the Maximum Principle"]},
+    {n:4, title:"Series and residues", bk:"Chapters 7 to 9", secs:["4.1 Taylor and Laurent Series","4.2 Residues","4.3 Real Integrals and Counting Zeros"]}
+  ]},
   { id:"topo", ready:false, title:"Topology", route:"later", hours:160, book:"Hatcher, Algebraic Topology and his point-set notes (free)", link:"https://pi.math.cornell.edu/~hatcher/AT/ATpage.html", topics:["Open sets, compactness, connectedness","Fundamental group","Homology"]},
   { id:"gradalg", ready:false, title:"Graduate algebra", route:"later", hours:180, book:"Milne, Group Theory and Fields and Galois Theory notes (free)", link:"https://www.jmilne.org/math/CourseNotes", topics:["Modules","Galois theory","Commutative algebra"]},
   { id:"thesis", title:"Master's project", route:"later", hours:200, topics:["Pick one area","Read one research paper closely","Write a 20 to 40 page exposition with your own examples and full proofs"]}

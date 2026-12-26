@@ -25,7 +25,9 @@ function secInfo(key){ const sk = PRACTICE[key] ? PRACTICE[key].skills : []; ret
 
 /* math in text: [[plain text math]] and $$TeX$$ */
 const kt = (t, d) => { try{ return katex.renderToString(t, {displayMode:!!d, throwOnError:false}) }catch(e){ return esc(t) } };
-const M = h => String(h).replace(/\$\$([\s\S]+?)\$\$/g, (_,t) => kt(t)).replace(/\[\[([\s\S]+?)\]\](?!\])/g, (_,s) => { try{ return kt(T(s)) }catch(e){ return esc(s) } });
+/* plain text keeps its powers readable too: e^(iθ) becomes e with a raised iθ */
+const sup = h => h.replace(/\^(?:\(((?:[^()]|\([^()]*\))*)\)|(-?[\p{L}\p{N}∞]+))/gu, (_,a,b) => `<sup>${a ?? b}</sup>`);
+const M = h => String(h).split(/(\$\$[\s\S]+?\$\$|\[\[[\s\S]+?\]\](?!\]))/).map(p => { if(p.startsWith("$$")) return kt(p.slice(2,-2)); if(!p.startsWith("[[")) return sup(p); try{ return kt(T(p.slice(2,-2))) }catch(e){ return esc(p.slice(2,-2)) } }).join("");
 const ansHtml = a => a.kind === "choice" ? M(a.right) : a.kind === "order" ? `<ol class="work">${a.lines.map(l => `<li>${M(l)}</li>`).join("")}</ol>` : a.kind === "proof" ? `a proof with all of these: ${a.points.map(M).join("; ")}` : kt(T(a.s));
 
 /* what to type, and which keys to offer, by kind of answer */
