@@ -96,6 +96,7 @@ const proj = cur && P.find(p => p.id === cur.s.project);
 const pr = proj ? progress(proj) : null;
 document.getElementById("now").innerHTML = cur ? `<div class="row"><span class="chip cm">You are here</span><span class="hint">Chapter ${cur.c.n}</span></div>
 <div class="big">${esc(cur.s.id)} ${esc(cur.s.title)}</div>
+<p style="margin:0 0 10px">Start with the practice. ${cur.s.page ? "If you get stuck, open the explainer. " : ""}${proj ? "The mini-project is optional. " : ""}After that, the <a href="practice/index.html">fast track</a> always shows your next step.</p>
 <div class="btns"><a class="btn go" href="practice/section.html?s=alg-${cur.s.id}">Practice ${esc(cur.s.id)}</a>${cur.s.page ? `<a class="btn" href="${cur.s.page}">Open the ${esc(cur.s.id)} explainer</a>` : ""}${proj ? (W.find(w => w.project === proj.id) ? `<a class="btn" href="projects/index.html#work-${proj.id}">See your finished project</a>` : `<a class="btn" href="projects/index.html#${proj.id}">Do the mini-project</a>`) : ""}</div>
 ${pr ? `<div class="hint">Mini-project proof of mastery: ${pr.done} of ${pr.total} ticked</div><div class="bar"><i style="width:${100*pr.done/pr.total}%"></i></div>` : ""}` : "";
 
