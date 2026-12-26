@@ -131,7 +131,13 @@ var TRACK = {
     {n:2, title:"Recurrences and graphs", bk:"the chapters on sequences and graph theory in Levin", secs:["2.1 Recurrences and Generating Functions","2.2 Graphs and Trees","2.3 Circuits, Planar Graphs and Coloring"]},
     {n:3, title:"Number theory", bk:"Stein, Chapters 1 to 4", secs:["3.1 Divisors and Euclid's Algorithm","3.2 Congruences","3.3 Fermat, Euler and RSA","3.4 Primitive Roots and Squares"]}
   ]},
-  { id:"absalg", ready:false, title:"Abstract algebra", route:"later", hours:160, book:"Judson, Abstract Algebra: Theory and Applications (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/judson/", topics:["Groups","Rings","Fields and Galois theory"]},
+  { id:"absalg", ready:true, title:"Abstract algebra", route:"later", hours:160, book:"Judson, Abstract Algebra: Theory and Applications (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/judson/",
+    chapters: [
+    {n:1, title:"Groups", bk:"Chapters 3 to 6", secs:["1.1 Groups and Subgroups","1.2 Cyclic Groups","1.3 Permutations","1.4 Cosets and Lagrange's Theorem"]},
+    {n:2, title:"Quotients and structure", bk:"Chapters 9 to 15", secs:["2.1 Homomorphisms","2.2 Normal Subgroups and Quotients","2.3 Finite Abelian Groups","2.4 Group Actions and Sylow"]},
+    {n:3, title:"Rings", bk:"Chapters 16 to 18", secs:["3.1 Rings and Domains","3.2 Ideals and Quotient Rings","3.3 Polynomials and Factoring"]},
+    {n:4, title:"Fields", bk:"Chapters 21 to 23", secs:["4.1 Field Extensions","4.2 Finite Fields","4.3 Galois Theory"]}
+  ]},
   { id:"complex", ready:false, title:"Complex analysis", route:"later", hours:120, book:"Beck and others, A First Course in Complex Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/beck-marchesi-pixton-sabalka/", topics:["Analytic functions","Cauchy's theorem","Residues"]},
   { id:"topo", ready:false, title:"Topology", route:"later", hours:160, book:"Hatcher, Algebraic Topology and his point-set notes (free)", link:"https://pi.math.cornell.edu/~hatcher/AT/ATpage.html", topics:["Open sets, compactness, connectedness","Fundamental group","Homology"]},
   { id:"gradalg", ready:false, title:"Graduate algebra", route:"later", hours:180, book:"Milne, Group Theory and Fields and Galois Theory notes (free)", link:"https://www.jmilne.org/math/CourseNotes", topics:["Modules","Galois theory","Commutative algebra"]},
