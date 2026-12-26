@@ -119,12 +119,22 @@ var TRACK = {
     {n:4, title:"Laplace transforms", bk:"Chapter 6", secs:["4.1 The Transform~","4.2 Solving Equations With It~","4.3 Shifts and Final Values~"]},
     {n:5, title:"Difference equations", bk:"not in this book, so use the examples here", secs:["5.1 First-Order Difference Equations","5.2 Second-Order Difference Equations","5.3 Cobwebs, Stability and Systems"]}
   ]},
-  { id:"measure", title:"Measure theory and integration", route:"econ", optional:true, ready:false, hours:150, book:"Axler, Measure, Integration & Real Analysis (free)", link:"https://link.springer.com/book/10.1007/978-3-030-33143-6", why:"Optional before a PhD, useful for econometrics and theory fields. Also the first graduate analysis course.", topics:["Measures and measurable functions","Integration and convergence theorems","Product measures","Lp spaces and Hilbert spaces"]},
-  { id:"disc", title:"Discrete math and number theory", route:"later", hours:110, book:"Levin, Discrete Mathematics (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/levin/", also:[["Stein, Elementary Number Theory (free)","https://textbooks.aimath.org/textbooks/approved-textbooks/stein/"]], topics:["Counting and graphs","Recurrences","Primes and congruences"]},
-  { id:"absalg", title:"Abstract algebra", route:"later", hours:160, book:"Judson, Abstract Algebra: Theory and Applications (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/judson/", topics:["Groups","Rings","Fields and Galois theory"]},
-  { id:"complex", title:"Complex analysis", route:"later", hours:120, book:"Beck and others, A First Course in Complex Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/beck-marchesi-pixton-sabalka/", topics:["Analytic functions","Cauchy's theorem","Residues"]},
-  { id:"topo", title:"Topology", route:"later", hours:160, book:"Hatcher, Algebraic Topology and his point-set notes (free)", link:"https://pi.math.cornell.edu/~hatcher/AT/ATpage.html", topics:["Open sets, compactness, connectedness","Fundamental group","Homology"]},
-  { id:"gradalg", title:"Graduate algebra", route:"later", hours:180, book:"Milne, Group Theory and Fields and Galois Theory notes (free)", link:"https://www.jmilne.org/math/CourseNotes", topics:["Modules","Galois theory","Commutative algebra"]},
+  { id:"measure", title:"Measure theory and integration", route:"econ", optional:true, ready:true, hours:150, book:"Axler, Measure, Integration & Real Analysis (free)", link:"https://link.springer.com/book/10.1007/978-3-030-33143-6", why:"Optional before a PhD, useful for econometrics and theory fields. Also the first graduate analysis course.",
+    chapters: [
+    {n:1, title:"Measures", bk:"Chapter 2", secs:["1.1 Outer Measure and Null Sets","1.2 Sigma-Algebras and Measures","1.3 Measurable Functions"]},
+    {n:2, title:"Integration", bk:"Chapter 3", secs:["2.1 The Lebesgue Integral","2.2 Convergence Theorems"]},
+    {n:3, title:"Products and function spaces", bk:"Chapters 5 to 9 and 12", secs:["3.1 Product Measures","3.2 Lp Spaces","3.3 Hilbert Spaces","3.4 Densities and Conditional Expectation"]}
+  ]},
+  { id:"disc", ready:true, title:"Discrete math and number theory", route:"later", hours:110, book:"Levin, Discrete Mathematics (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/levin/", also:[["Stein, Elementary Number Theory (free)","https://textbooks.aimath.org/textbooks/approved-textbooks/stein/"]],
+    chapters: [
+    {n:1, title:"Counting", bk:"the chapters on counting in Levin", secs:["1.1 Combinations","1.2 Inclusion-Exclusion and Pigeonhole","1.3 Stars and Bars"]},
+    {n:2, title:"Recurrences and graphs", bk:"the chapters on sequences and graph theory in Levin", secs:["2.1 Recurrences and Generating Functions","2.2 Graphs and Trees","2.3 Circuits, Planar Graphs and Coloring"]},
+    {n:3, title:"Number theory", bk:"Stein, Chapters 1 to 4", secs:["3.1 Divisors and Euclid's Algorithm","3.2 Congruences","3.3 Fermat, Euler and RSA","3.4 Primitive Roots and Squares"]}
+  ]},
+  { id:"absalg", ready:false, title:"Abstract algebra", route:"later", hours:160, book:"Judson, Abstract Algebra: Theory and Applications (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/judson/", topics:["Groups","Rings","Fields and Galois theory"]},
+  { id:"complex", ready:false, title:"Complex analysis", route:"later", hours:120, book:"Beck and others, A First Course in Complex Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/beck-marchesi-pixton-sabalka/", topics:["Analytic functions","Cauchy's theorem","Residues"]},
+  { id:"topo", ready:false, title:"Topology", route:"later", hours:160, book:"Hatcher, Algebraic Topology and his point-set notes (free)", link:"https://pi.math.cornell.edu/~hatcher/AT/ATpage.html", topics:["Open sets, compactness, connectedness","Fundamental group","Homology"]},
+  { id:"gradalg", ready:false, title:"Graduate algebra", route:"later", hours:180, book:"Milne, Group Theory and Fields and Galois Theory notes (free)", link:"https://www.jmilne.org/math/CourseNotes", topics:["Modules","Galois theory","Commutative algebra"]},
   { id:"thesis", title:"Master's project", route:"later", hours:200, topics:["Pick one area","Read one research paper closely","Write a 20 to 40 page exposition with your own examples and full proofs"]}
   ]
 };
