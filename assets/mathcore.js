@@ -212,11 +212,13 @@ function tidy(n){
 }
 /* text -> TeX, also handling points, intervals, unions, lists and matrices */
 function T(src){
+  const nv = /^([^<>=]+)=(<.*>)$/.exec(String(src)); if(nv) return `${T(nv[1])} = ${T(nv[2])}`; /* before norm, which reads =< as at most */
   let s = norm(src);
   if(s === "none") return "\\text{no solution}";
   if(s === "all") return "(-\\infty, \\infty)";
   if(/U/.test(s)) return splitTop(s,"U").map(x => T(x)).join(" \\cup ");
   if(/;/.test(s)) return "\\begin{bmatrix}" + s.replace(/^\[|\]$/g,"").split(";").map(r => splitTop(r,",").map(x => T(x)).join(" & ")).join(" \\\\ ") + "\\end{bmatrix}";
+  const fv = /^([a-zA-Z])\(([a-z](?:,[a-z])+)\)(?:=(.*))?$/.exec(s); if(fv) return `${fv[1]}(${fv[2]})${fv[3] ? " = " + T(fv[3]) : ""}`;
   const v = /^<(.*)>$/.exec(s); if(v) return `\\left\\langle ${splitTop(v[1],",").map(T).join(", ")}\\right\\rangle`;
   const cs = splitTop(s,","); if(cs.length > 1) return cs.map(T).join(",\\; ");
   const m = /^([(\[])(.*)([)\]])$/.exec(s);

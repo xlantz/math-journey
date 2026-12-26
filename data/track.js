@@ -38,7 +38,7 @@ var TRACK = {
     {n:6, title:"Power series", st:"Ch 11, Sequences, Series, and Power Series", secs:["6.1 Power Series and Functions","6.2 Properties of Power Series","6.3 Taylor and Maclaurin Series","6.4 Working with Taylor Series"]},
     {n:7, title:"Parametric equations and polar coordinates", st:"Ch 10, Parametric Equations and Polar Coordinates", secs:["7.1 Parametric Equations~","7.2 Calculus of Parametric Curves~","7.3 Polar Coordinates~","7.4 Area and Arc Length in Polar Coordinates~","7.5 Conic Sections~"]}
   ]},
-  { id:"calc3", title:"Calculus 3", route:"econ", ready:false, hours:110, book:"OpenStax Calculus Volume 3", url:"https://openstax.org/books/calculus-volume-3/pages/", why:"Many variables at once: partial derivatives, gradients and Lagrange multipliers, which is how economists write consumer and firm problems.",
+  { id:"calc3", title:"Calculus 3", route:"econ", ready:true, hours:110, book:"OpenStax Calculus Volume 3", url:"https://openstax.org/books/calculus-volume-3/pages/", why:"Many variables at once: partial derivatives, gradients and Lagrange multipliers, which is how economists write consumer and firm problems.",
     chapters: [
     {n:2, title:"Vectors in space", st:"Ch 12, Vectors and the Geometry of Space", secs:["2.1 Vectors in the Plane","2.2 Vectors in Three Dimensions","2.3 The Dot Product","2.4 The Cross Product","2.5 Equations of Lines and Planes in Space","2.6 Quadric Surfaces~","2.7 Cylindrical and Spherical Coordinates~"]},
     {n:3, title:"Vector-valued functions", st:"Ch 13, Vector Functions", secs:["3.1 Vector-Valued Functions and Space Curves~","3.2 Calculus of Vector-Valued Functions","3.3 Arc Length and Curvature~","3.4 Motion in Space~"]},

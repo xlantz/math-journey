@@ -10,7 +10,7 @@ let bad = 0, n = 0; const seen = {}, fail = (k, m) => { bad++; seen[k] = (seen[k
 /* what the page shows must mean what was written: read the TeX back and compare values, so a lost parenthesis or sign is caught */
 const back = t => { let s = t.replace(/\{,\}|\\mathopen\{\}/g,"").replace(/([a-zA-Z])_\{(\w)\}/g,"$1_$2"), p; do { p = s; s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))").replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g, "root_($1)($2)").replace(/\\sqrt\{([^{}]*)\}/g, "sqrt($1)").replace(/([\^_])\{([^{}]*)\}/g, "$1($2)") } while(s !== p);
   return s.replace(/\\left\|/g,"|(").replace(/\\right\|/g,")|").replace(/\\left|\\right/g,"").replace(/\\cdot|\\,/g,"*").replace(/\\pm/g,"±").replace(/\\le\b/g,"<=").replace(/\\ge\b/g,">=").replace(/\\ne\b/g,"!=").replace(/\\infty/g,"inf").replace(/\\/g," ") };
-const vals = (s, i) => { const n = MX.parse(s), e = {}; MX.varsOf(n).forEach((v,j) => e[v] = 0.83+0.37*j+0.21*i); return (n.k === "rel" ? n.parts : [n]).map(x => MX.evalN(x,e)) };
+const vals = (s, i) => { const n = MX.parse(s), e = {}; MX.varsOf(n).forEach(v => e[v] = 0.83+0.037*(v.charCodeAt(0)-64)+0.11*(v.charCodeAt(2)%7||0)+0.21*i); return (n.k === "rel" ? n.parts : [n]).map(x => MX.evalN(x,e)) };
 const seenTex = new Set();
 function faithful(k, s, t){
   if(seenTex.has(s) || /[;U]|^\s*[\[(<].*,|,/.test(s) || /begin|langle|text/.test(t) || /[fgh]\([^()]*\)\^/.test(s)) return; seenTex.add(s); let a; try{ a = [vals(s,0),vals(s,1)] }catch(e){ return }
@@ -37,6 +37,8 @@ function calc(k, q, a){
   if(t === "def"){ const r = simp(F(f,v), ev(x), ev(y)); if(!near(r, ev(a.s), 1e-4)) no(r) }
   if(t === "lim"){ const at = ev(x), s = ev(a.s), g = F(f), e = isFinite(at) ? (y === "-" ? [at-1e-4] : y === "+" ? [at+1e-4] : [at-1e-4,at+1e-4]) : [Math.sign(at)*1e4]; e.forEach(p => { const r = g(p); if(isFinite(s) ? !near(r,s,3e-3) : !(r*Math.sign(s) > 40)) no(r) }) }
   if(t === "imp"){ let c = 0; const G = (p,r) => ev(f,{x:p,y:r}), h = 1e-5; for(const [p,r] of [[.7,1.3],[1.4,.6],[2.1,1.7]]){ const d = -(G(p+h,r)-G(p-h,r))/(G(p,r+h)-G(p,r-h)), s = ev(a.s,{x:p,y:r}); if(!isFinite(d) || !isFinite(s)) continue; c++; if(!near(d,s,1e-4)) no(d) } if(!c) no("no sample points") }
+  if(t === "pd"){ let c = 0; for(const [p,r] of [[.7,1.3],[1.4,.6],[2.1,1.7]]){ const h = 1e-5, G = d => ev(f, x === "x" ? {x:p+d,y:r} : {x:p,y:r+d}), d = (G(h)-G(-h))/(2*h), w = ev(a.s,{x:p,y:r}); if(!isFinite(d) || !isFinite(w)) continue; c++; if(!near(d,w,1e-4)) return no(d) } if(!c) no("no sample points") }
+  if(t === "dbl"){ const [, , p, r, lo, hi] = a.chk, v = simp(u => simp(w => ev(f,{x:u,y:w}), ev(lo,{x:u}), ev(hi,{x:u}), 40), ev(p), ev(r), 40); if(!near(v, ev(a.s), 1e-5)) no(v) }
   if(t === "sum"){ let r = 0; for(let i = x; i < 160; i++){ const w = ev(f,{n:i}); if(isFinite(w)) r += w } if(!near(r, ev(a.s), 1e-4)) no(r) }
   if(t === "limn"){ const r = ev(f,{n:1e5}); if(!near(r, ev(a.s), 3e-3)) no(r) }
   if(t === "val"){ if(!near(ev(f), ev(a.s), x || 1e-6)) no(ev(f)) }
