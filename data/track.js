@@ -21,7 +21,7 @@ var TRACK = {
     {n:12, title:"Analytic geometry", secs:["12.1 The Ellipse~","12.2 The Hyperbola~","12.3 The Parabola~","12.4 Rotation of Axes~","12.5 Conic Sections in Polar Coordinates~"]},
     {n:13, title:"Sequences, probability, and counting theory", secs:["13.1 Sequences and Their Notations","13.2 Arithmetic Sequences","13.3 Geometric Sequences","13.4 Series and Their Notations","13.5 Counting Principles","13.6 Binomial Theorem","13.7 Probability"]}
   ]},
-  { id:"calc1", title:"Calculus 1", route:"econ", ready:false, hours:110, book:"OpenStax Calculus Volume 1", url:"https://openstax.org/books/calculus-volume-1/pages/", why:"Limits, derivatives and integrals. Marginal cost, marginal utility and every optimization in economics start here.",
+  { id:"calc1", title:"Calculus 1", route:"econ", ready:true, hours:110, book:"OpenStax Calculus Volume 1", url:"https://openstax.org/books/calculus-volume-1/pages/", why:"Limits, derivatives and integrals. Marginal cost, marginal utility and every optimization in economics start here.",
     chapters: [
     {n:1, title:"Functions and graphs", st:"Ch 1, Functions and Limits", secs:["1.1 Review of Functions~","1.2 Basic Classes of Functions~","1.3 Trigonometric Functions~","1.4 Inverse Functions~","1.5 Exponential and Logarithmic Functions~"]},
     {n:2, title:"Limits", st:"Ch 1, Functions and Limits", secs:["2.1 A Preview of Calculus","2.2 The Limit of a Function","2.3 The Limit Laws","2.4 Continuity","2.5 The Precise Definition of a Limit"]},

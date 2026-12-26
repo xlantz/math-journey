@@ -1,0 +1,66 @@
+/* Chapter projects for the calculus courses. Same format as chapter-projects.js. */
+(function(){
+const root = typeof window !== "undefined" ? window : globalThis, {A,lim,dint} = root.MX;
+Object.assign(root.PROJ, {
+"calc1-2": { title:"Was Maya really speeding?", time:"About 60 minutes", who:"Maya, who is fighting a speeding ticket with her dashcam video.",
+  story:"Maya got a ticket for 50 ft/s in a 44 ft/s zone. Her dashcam gives her position along the road: [[s(t)=20t+3t^2]] feet, t seconds after the light turned green. She passed the officer at [[t=4]]. Speed at one instant is a limit, so that's what the hearing needs.",
+  tasks:[
+  {h:"Average speed",q:"Find her average speed over the first 4 seconds, in ft/s.",a:A.n("32"),steps:["[[s(4)=80+48=128]]","[[128/4=32]]. This number doesn't settle anything about one instant."],fig:{x:[0,6],y:[0,240],f:["20x+3x^2"],seg:[[0,0,4,128,"hyp"]],pts:[[4,128,"officer"]],xl:"t"}},
+  {h:"Shrink the window",q:"Find her average speed between [[t=4]] and [[t=4+h]]. Simplify it with h still in it.",a:A.x("44+3h",{expand:1}),steps:["[[s(4+h)=80+20h+3(16+8h+h^2)=128+44h+3h^2]]","Subtract 128 and divide by h: [[44+3h]]"]},
+  {h:"The instant",q:"Take the limit as h goes to 0. How fast was she going as she passed the officer?",a:A.n("44"),steps:["[[44+3h]] goes to 44","Exactly the limit, not over it."]},
+  {h:"What the radar did",q:"The radar averages over 2 seconds, starting at [[t=4]]. What speed would it show?",a:A.n("50"),steps:["Use [[h=2]]: [[44+3*2=50]]","That's the number on the ticket. It is an average while she was still speeding up."]},
+  {h:"How short a window is fair?",q:"How long can the window be, at most, for the radar to be within 0.3 ft/s of the true speed? Give h in seconds.",a:A.n("0.1"),steps:["The error is [[|44+3h-44|=3h]]","[[3h<=0.3]] gives [[h<=0.1]]. This is an epsilon and delta argument, used in real life."]},
+  {h:"The fine",q:"Fines jump: $0 up to 44 ft/s, $120 above 44, and $200 above 55. What is the limit of the fine as speed comes down to 44 from above?",a:A.n("120"),steps:["Just above 44 the fine is always $120"]},
+  {h:"Is the fine continuous?",q:"What kind of break does the fine have at 44?",a:A.c("Jump","Hole (removable)","Infinite"),steps:["0 from the left, 120 from the right. The sides disagree."]}],
+  decide:"Write three sentences Maya can read at the hearing. Say why 50 is wrong and what the right number is.",
+  explain:"Why can't you find the speed at one instant by dividing distance by time?"},
+"calc1-3": { title:"How fast is the medicine working?", time:"About 75 minutes", who:"A nurse, Omar, who has to time the next dose.",
+  story:"A pill's level in the blood is [[C(t)=20t/(t^2+4)]] milligrams per liter, t hours after it is taken. Omar wants to know when it is still climbing, how fast it drops, and when the level gets too low.",
+  tasks:[
+  {h:"The rate",q:"Find C′(t).",a:A.x("20(4-t^2)/(t^2+4)^2",{vars:["t"],chk:["d","20t/(t^2+4)","t"]}),steps:["Quotient rule: [[(20(t^2+4)-20t(2t))/(t^2+4)^2]]","[[(80-20t^2)/(t^2+4)^2]]"],fig:{x:[0,10],y:[0,6],f:["20x/(x^2+4)"],xl:"hours"}},
+  {h:"After 1 hour",q:"How fast is the level changing at 1 hour, in mg/L per hour?",a:A.n("12/5"),steps:["[[20*3/25=2.4]]","Positive, so it is still climbing."]},
+  {h:"The turning point",q:"At what time does the level stop climbing?",a:A.n("2"),steps:["The top is 0 when [[t^2=4]]"]},
+  {h:"After 4 hours",q:"Find the rate at 4 hours.",a:A.n("-3/5"),steps:["[[20(4-16)/20^2=-240/400=-0.6]]"]},
+  {h:"Quick estimate",q:"The level at 4 hours is 4 mg/L. Use the tangent line to estimate the level at 5 hours.",a:A.n("3.4"),steps:["[[4+(-0.6)(1)=3.4]]","The formula gives [[100/29]], about 3.45. The estimate is a little low."]},
+  {h:"A second drug",q:"Another drug's level is [[80e^(-0.2t)]] mg/L. How fast is it changing at 5 hours? Give the exact value or 2 decimals.",a:A.n("-16/e"),steps:["Chain rule: [[80(-0.2)e^(-0.2t)=-16e^(-0.2t)]]","At 5: [[-16e^(-1)]] ≈ −5.89"]},
+  {h:"Does size matter to the speed?",q:"For that second drug, the rate is always the same fraction of the level. What is C′ divided by C?",a:A.n("-0.2"),steps:["[[-16e^(-0.2t)/(80e^(-0.2t))=-0.2]]","It loses 20% of whatever is there, per hour. That's what exponential decay means."]}],
+  decide:"The first drug has to stay above 3 mg/L. Tell Omar roughly when to give the next dose, and why the rate matters as well as the level.",
+  explain:"How can the level be high while its derivative is negative?"},
+"calc1-4": { title:"The bakery's best week", time:"About 90 minutes", who:"Rosa, who runs a small bakery and wants to stop guessing.",
+  story:"Rosa sells cakes by order. At q cakes a week she can charge [[p=14-0.05q]] dollars each, and the week costs her [[200+2q]] dollars. She also folds her own boxes. Find the best price, the best box and the point where she stops losing money.",
+  tasks:[
+  {h:"Profit",q:"Write her weekly profit as a function of q.",a:A.x("12q-0.05q^2-200",{vars:["q"]}),steps:["Revenue: [[14q-0.05q^2]]","Take away [[200+2q]]"],fig:{x:[0,240],y:[-250,600],f:["12x-0.05x^2-200"],pts:[[120,520]],xl:"cakes"}},
+  {h:"Best number",q:"How many cakes a week gives the most profit?",a:A.n("120"),steps:["[[12-0.1q=0]]","The second derivative is −0.1, so it is a maximum."]},
+  {h:"Best price",q:"What price should she charge, in dollars?",a:A.n("8"),steps:["[[14-0.05(120)=8]]"]},
+  {h:"What she makes",q:"What is that week's profit, in dollars?",a:A.n("520"),steps:["[[1440-720-200=520]]"]},
+  {h:"Break even",q:"She breaks even near 20 cakes. Take one Newton step from [[q=20]] on the profit to get a better number.",a:A.n("18"),steps:["Profit at 20: [[240-20-200=20]]. Slope: [[12-2=10]]","[[20-20/10=18]]. The exact answer is about 18.02."]},
+  {h:"The box",q:"She cuts equal squares from the corners of a 12 inch by 12 inch sheet and folds up the sides. What cut gives the biggest box?",a:A.n("2",{unit:"inches|inch|in"}),steps:["[[V=x(12-2x)^2]]","The derivative is [[(12-2x)(12-6x)]], zero at 2 (and at 6, which leaves no box)"],fig:{x:[0,6],y:[0,140],f:["x(12-2x)^2"],pts:[[2,128,"128 in³"]],xl:"cut"}},
+  {h:"If flour gets pricier",q:"Each cake now costs $1 more to make. What is the new best number of cakes?",a:A.n("110"),steps:["[[11-0.1q=0]]","She makes 10 fewer, and the price goes up to $8.50. Only half of the $1 is passed on."]}],
+  decide:"Tell Rosa the price, the number of cakes and the box size. Add what changes if flour goes up.",
+  explain:"The fixed $200 changed the profit but not the best quantity. Why?"},
+"calc1-5": { title:"Will the town's tank run dry?", time:"About 75 minutes", who:"The water manager of a small town in a dry week.",
+  story:"Water flows into the town's tank at a rate that changes through the day. The manager has five readings, and a model that fits them. The town uses water too. The question is how much is left after 8 hours.",
+  tasks:[
+  {h:"From the readings",q:"The inflow at hours 0, 2, 4, 6 and 8 was 5, 8, 9, 7 and 3 thousand gallons per hour. Estimate the water that came in with a left-endpoint sum, in thousands of gallons.",a:A.n("58"),steps:["Width 2: [[2(5+8+9+7)=58]]"],fig:{x:[0,8.5],y:[0,10],rects:[[0,2,5],[2,4,8],[4,6,9],[6,8,7]],pts:[[0,5],[2,8],[4,9],[6,7],[8,3]],xl:"hours"}},
+  {h:"The other side",q:"Now use the right endpoints.",a:A.n("54"),steps:["[[2(8+9+7+3)=54]]","The two sums are 4 apart, so you know about how rough the estimate is."]},
+  {h:"With a model",q:`Tomorrow's forecast inflow is [[r(t)=5+2t-0.25t^2]]. Find ${dint("5+2t-0.25t^2",0,8,"t")}`,a:A.n("184/3",{chk:["def","5+2x-0.25x^2","0","8"]}),steps:["[[5t+t^2-t^3/12]] at 8","[[40+64-512/12=184/3]], about 61.3 thousand gallons"]},
+  {h:"Average flow",q:"What is the average inflow over those 8 hours, in thousands of gallons per hour?",a:A.n("23/3"),steps:["[[(184/3)/8=23/3]], about 7.67"]},
+  {h:"After the town drinks",q:"The town uses a steady 6 thousand gallons an hour. The tank starts at 10 thousand. How many thousand gallons are in it after 8 hours?",a:A.n("70/3"),steps:["[[10+184/3-48=70/3]], about 23.3"]},
+  {h:"How fast at noon?",q:"Let V(t) be the water in the tank. Find V′(4), in thousands of gallons per hour.",a:A.n("3"),steps:["The derivative of the total is the rate in minus the rate out","[[r(4)-6=9-6=3]]"]},
+  {h:"A leak",q:`A pipe leaks at [[6t/(t^2+9)]] thousand gallons an hour for the first 4 hours. How much is lost? Give the exact value or 2 decimals.`,a:A.n("3ln(25/9)",{chk:["def","6x/(x^2+9)","0","4"]}),steps:["[[u=t^2+9]], so the integral is [[3ln(t^2+9)]]","[[3ln(25)-3ln(9)]] ≈ 3.07"]}],
+  decide:"Tell the manager how much water will be left after 8 hours with the leak, and whether to ask people to save water.",
+  explain:"Why does adding up a rate give an amount, and what does the derivative of that amount give back?"},
+"calc1-6": { title:"The potter's bowl", time:"About 90 minutes", who:"Lena, a potter with an order for a set of bowls.",
+  story:"The inside of Lena's bowl is the curve [[y=x^2/4]] spun around the y-axis, from the bottom to a height of 4 inches. The customer wants to know how much it holds. She wants to know when the kiln is safe to open and what to charge.",
+  tasks:[
+  {h:"How much it holds",q:"Find the volume inside, in cubic inches, exactly.",a:A.n("32pi",{chk:["def","pi*4x","0","4"]}),steps:["A slice at height y is a disk with [[r^2=x^2=4y]]",dint("4pi*y",0,4,"y"),"[[2pi(16)=32pi]]"],fig:{x:[-5,5],y:[-.5,5],pw:[["x^2/4",-4,4]],hl:[4],eq:true}},
+  {h:"In cups",q:"One cup is 14.44 cubic inches. How many cups does it hold, to 1 decimal?",a:A.n("7.0",{tol:.051}),steps:["[[32pi/14.44]] ≈ 6.96"]},
+  {h:"Half as deep",q:"Filled to only 2 inches deep, what fraction of the full amount is that?",a:A.n("1/4"),steps:["[[2pi(4)=8pi]]","[[8pi/(32pi)=1/4]]. Half the depth, a quarter of the soup."]},
+  {h:"Check it with shells",q:"With shells, the volume is the integral of [[2pi*x*h(x)]] from 0 to 4. What is the height h(x)?",a:A.x("4-x^2/4",{vars:["x"]}),steps:["From the curve up to the rim at 4","The integral gives [[32pi]] again. Two ways, one answer."]},
+  {h:"The rim-to-bottom curve",q:"Lena glues a thin gold line from the bottom to the rim. Its length is an integral from 0 to 4. What goes inside it?",a:A.x("sqrt(1+x^2/4)",{vars:["x"]}),steps:["Slope [[x/2]]","[[sqrt(1+(x/2)^2)]]"]},
+  {h:"When to open the kiln",q:"The kiln is at 1870°F in a 70°F room. After 3 hours it is 970°F. How hot is it after 9 hours?",a:A.n("295",{unit:"°?F"}),steps:["The gap is 1800, then 900. It halves every 3 hours.","After 9 hours: [[1800/8=225]], so [[70+225=295]]"]},
+  {h:"What buyers save",q:"Demand is [[p=50-2q]] and she charges $30. Find the consumer surplus in dollars.",a:A.n("100"),steps:["[[q=10]]",dint("50-2q-30",0,10,"q"),"A triangle: [[10*20/2=100]]"],fig:{x:[0,25],y:[0,55],f:["50-2x","~30"],shade:{f:"50-2x",g:"30",a:0,b:10},xl:"bowls"}}],
+  decide:"Write the card for the bowl: how many cups it holds, and how full to fill it for a two-cup serving. Then tell Lena if she can open the kiln after 9 hours, when it has to be under 300°F.",
+  explain:"When is it easier to slice into disks, and when into shells?"}
+});
+})();

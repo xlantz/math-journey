@@ -176,7 +176,7 @@ function tx(n, inExp){
       const b = tx(n.a,inExp), wrap = !(n.a.k === "n" || n.a.k === "v" || n.a.k === "abs"); return `${wrap ? par(b) : b}^{${tx(n.b,true)}}`;
     }
     case "!": return (["n","v"].includes(n.a.k) ? tx(n.a) : par(tx(n.a))) + "!";
-    case "call": return `${tx(n.a)}${par(tx(n.b,inExp))}`;
+    case "call": return `${tx(n.a)}\\mathopen{}${par(tx(n.b,inExp))}`;
     case "abs": return `\\left|${tx(n.a,inExp)}\\right|`;
     case "f": return fx(n,"",inExp);
     case "rel": return n.parts.map((x,i) => (i ? " " + ({"<=":"\\le",">=":"\\ge","!=":"\\ne"}[n.ops[i-1]] || n.ops[i-1]) + " " : "") + tx(x)).join("");

@@ -3,12 +3,12 @@
    its picture must draw, and equation-type answers are re-checked by substitution. */
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
 global.MX = require(root + "/assets/mathcore.js"); const FIG = require(root + "/assets/figs.js");
-require(root + "/data/chapter-projects.js");
+require(root + "/data/chapter-projects.js"); require(root + "/data/chapter-projects-calc.js");
 fs.readdirSync(root + "/data/practice").forEach(f => require(root + "/data/practice/" + f));
 const T = require(root + "/data/track.js"), {check, ev, T: tex, setSeed} = MX, pre = process.argv[2] || "", katex = require(root + "/assets/katex/katex.min.js");
 let bad = 0, n = 0; const seen = {}, fail = (k, m) => { bad++; seen[k] = (seen[k]||0)+1; if(seen[k] < 4) console.log("FAIL", k, m) };
 /* what the page shows must mean what was written: read the TeX back and compare values, so a lost parenthesis or sign is caught */
-const back = t => { let s = t.replace(/\{,\}/g,"").replace(/([a-zA-Z])_\{(\w)\}/g,"$1_$2"), p; do { p = s; s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))").replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g, "root_($1)($2)").replace(/\\sqrt\{([^{}]*)\}/g, "sqrt($1)").replace(/([\^_])\{([^{}]*)\}/g, "$1($2)") } while(s !== p);
+const back = t => { let s = t.replace(/\{,\}|\\mathopen\{\}/g,"").replace(/([a-zA-Z])_\{(\w)\}/g,"$1_$2"), p; do { p = s; s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))").replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g, "root_($1)($2)").replace(/\\sqrt\{([^{}]*)\}/g, "sqrt($1)").replace(/([\^_])\{([^{}]*)\}/g, "$1($2)") } while(s !== p);
   return s.replace(/\\left\|/g,"|(").replace(/\\right\|/g,")|").replace(/\\left|\\right/g,"").replace(/\\cdot|\\,/g,"*").replace(/\\pm/g,"±").replace(/\\le\b/g,"<=").replace(/\\ge\b/g,">=").replace(/\\ne\b/g,"!=").replace(/\\infty/g,"inf").replace(/\\/g," ") };
 const vals = (s, i) => { const n = MX.parse(s), e = {}; MX.varsOf(n).forEach((v,j) => e[v] = 0.83+0.37*j+0.21*i); return (n.k === "rel" ? n.parts : [n]).map(x => MX.evalN(x,e)) };
 const seenTex = new Set();
@@ -51,6 +51,6 @@ for(const [key, sec] of Object.entries(PRACTICE)){
     if(qs.size < (r => 5)()) console.log("few variants", s.id, qs.size);
   }
 }
-if(typeof PROJ !== "undefined") for(const [k,p] of Object.entries(PROJ)){ if(!k.startsWith(pre)) continue; [p.story,p.decide,p.explain].forEach(h => render("proj "+k, h)); p.tasks.forEach((t,i) => { const id = `proj ${k} ${i+1}`; render(id,t.q); t.steps.forEach(s => render(id,s)); if(!check(t.a, t.a.s).ok) fail(id, "own answer refused " + JSON.stringify(check(t.a,t.a.s))); if(/NaN|undefined/.test(FIG(t.fig))) fail(id,"fig") }) }
+if(typeof PROJ !== "undefined") for(const [k,p] of Object.entries(PROJ)){ if(!k.startsWith(pre)) continue; [p.story,p.decide,p.explain].forEach(h => render("proj "+k, h)); p.tasks.forEach((t,i) => { const id = `proj ${k} ${i+1}`; render(id,t.q); if(t.a.chk) calc(id,t.q,t.a); t.steps.forEach(s => render(id,s)); if(!check(t.a, t.a.s).ok) fail(id, "own answer refused " + JSON.stringify(check(t.a,t.a.s))); if(/NaN|undefined/.test(FIG(t.fig))) fail(id,"fig") }) }
 const miss = T.courses.filter(c => c.ready).flatMap(c => c.chapters.flatMap(h => h.secs)).filter(s => s.key.startsWith(pre) && !PRACTICE[s.key]).map(s => s.key); if(miss.length) console.log("sections without practice:", miss.join(" "));
 console.log(`${n} problems, ${Object.values(PRACTICE).reduce((t,s) => t+s.skills.length,0)} skills, ${bad} failures`); process.exit(bad ? 1 : 0);
