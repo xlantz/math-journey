@@ -103,7 +103,14 @@ var TRACK = {
     {n:6, title:"Sequences of functions", bk:"Chapter 6", secs:["6.1 Pointwise and Uniform Convergence","6.2 Switching Limits"]},
     {n:7, title:"Metric spaces", bk:"Chapter 7", secs:["7.1 Metrics","7.2 Open and Closed Sets","7.3 Compactness","7.4 Completeness and Contractions"]}
   ]},
-  { id:"opt", title:"Optimization for economics", route:"econ", ready:false, hours:90, book:"Boyd and Vandenberghe, Convex Optimization (free)", link:"https://web.stanford.edu/~boyd/cvxbook/", also:[["Sargent and Stachurski, Dynamic Programming (free)","https://dp.quantecon.org/"]], why:"What first-year microeconomics and macroeconomics use every day.", topics:["Concave and convex functions","Lagrange and Kuhn-Tucker conditions","The envelope theorem and comparative statics","The implicit function theorem","The theorem of the maximum and fixed points","Separating hyperplanes","Dynamic programming"]},
+  { id:"opt", title:"Optimization for economics", route:"econ", ready:true, hours:90, book:"Boyd and Vandenberghe, Convex Optimization (free)", link:"https://web.stanford.edu/~boyd/cvxbook/", also:[["Sargent and Stachurski, Dynamic Programming (free)","https://dp.quantecon.org/"]], why:"What first-year microeconomics and macroeconomics use every day.",
+    chapters: [
+    {n:1, title:"Convexity", bk:"Chapters 2 and 3", secs:["1.1 Convex Sets","1.2 Concave and Convex Functions","1.3 The Hessian Test","1.4 Quasiconcavity"]},
+    {n:2, title:"Constrained optimization", bk:"Chapter 5", secs:["2.1 Lagrange Multipliers","2.2 Kuhn-Tucker Conditions","2.3 Shadow Prices","2.4 Consumers and Firms"]},
+    {n:3, title:"Comparative statics", bk:"not in Boyd, so use the examples here", secs:["3.1 The Implicit Function Theorem","3.2 The Envelope Theorem","3.3 Duality"]},
+    {n:4, title:"Existence", bk:"Chapter 2 for separation; the rest isn't in Boyd", secs:["4.1 The Theorem of the Maximum","4.2 Fixed Points and Equilibrium","4.3 Separation and Linear Programs"]},
+    {n:5, title:"Dynamic programming", bk:"not in Boyd; use Sargent and Stachurski", secs:["5.1 Backward Induction","5.2 The Bellman Equation","5.3 The Euler Equation and Growth","5.4 Stopping and Search"]}
+  ]},
   { id:"ode", title:"Differential equations", route:"econ", ready:true, hours:80, book:"Lebl, Notes on Diffy Qs (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/lebl-de/", why:"On the American Economic Association's PhD minimum list, and the backbone of growth models. Stewart only introduces the subject, so this needs its own book.",
     chapters: [
     {n:1, title:"First-order equations", bk:"Chapter 1", secs:["1.1 Separable Equations","1.2 Linear Equations and Integrating Factors","1.3 Equilibrium, Stability and the Solow Model","1.4 Exact and Bernoulli Equations~","1.5 Euler's Method and Uniqueness"]},
