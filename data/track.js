@@ -93,7 +93,16 @@ var TRACK = {
     {n:5, title:"Relations and functions", bk:"Chapters 11 and 12", secs:["5.1 Equivalence Relations","5.2 Orders and Preferences","5.3 Injective and Surjective","5.4 Images and Preimages"]},
     {n:6, title:"Cardinality", bk:"Chapter 14", secs:["6.1 Countable Sets","6.2 Uncountable Sets"]}
   ]},
-  { id:"real", title:"Real analysis", route:"econ", ready:false, hours:160, book:"Lebl, Basic Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/lebl-ra/", why:"Calculus proved from the ground up. The course that shows an Econ PhD program you can handle first-year theory.", topics:["Real numbers, sup and inf","Sequences and series","Continuity and uniform continuity","The derivative and Taylor's theorem","The Riemann integral","Sequences of functions","Metric spaces, compactness and fixed points"]},
+  { id:"real", title:"Real analysis", route:"econ", ready:true, hours:160, book:"Lebl, Basic Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/lebl-ra/", why:"Calculus proved from the ground up. The course that shows an Econ PhD program you can handle first-year theory.",
+    chapters: [
+    {n:1, title:"Real numbers", bk:"Chapter 1", secs:["1.1 Sup and Inf","1.2 Completeness","1.3 Absolute Value and Bounds"]},
+    {n:2, title:"Sequences and series", bk:"Chapter 2", secs:["2.1 Limits of Sequences","2.2 Limit Rules and Monotone Sequences","2.3 Subsequences","2.4 Cauchy Sequences","2.5 Series"]},
+    {n:3, title:"Continuous functions", bk:"Chapter 3", secs:["3.1 Limits of Functions","3.2 Continuity","3.3 Extreme and Intermediate Values","3.4 Uniform Continuity"]},
+    {n:4, title:"The derivative", bk:"Chapter 4", secs:["4.1 The Derivative","4.2 The Mean Value Theorem","4.3 Taylor's Theorem"]},
+    {n:5, title:"The Riemann integral", bk:"Chapter 5", secs:["5.1 Upper and Lower Sums","5.2 Integrable Functions","5.3 The Fundamental Theorem"]},
+    {n:6, title:"Sequences of functions", bk:"Chapter 6", secs:["6.1 Pointwise and Uniform Convergence","6.2 Switching Limits"]},
+    {n:7, title:"Metric spaces", bk:"Chapter 7", secs:["7.1 Metrics","7.2 Open and Closed Sets","7.3 Compactness","7.4 Completeness and Contractions"]}
+  ]},
   { id:"opt", title:"Optimization for economics", route:"econ", ready:false, hours:90, book:"Boyd and Vandenberghe, Convex Optimization (free)", link:"https://web.stanford.edu/~boyd/cvxbook/", also:[["Sargent and Stachurski, Dynamic Programming (free)","https://dp.quantecon.org/"]], why:"What first-year microeconomics and macroeconomics use every day.", topics:["Concave and convex functions","Lagrange and Kuhn-Tucker conditions","The envelope theorem and comparative statics","The implicit function theorem","The theorem of the maximum and fixed points","Separating hyperplanes","Dynamic programming"]},
   { id:"ode", title:"Differential equations", route:"econ", ready:true, hours:80, book:"Lebl, Notes on Diffy Qs (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/lebl-de/", why:"On the American Economic Association's PhD minimum list, and the backbone of growth models. Stewart only introduces the subject, so this needs its own book.",
     chapters: [
