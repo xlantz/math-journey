@@ -48,6 +48,7 @@ var TRACK = {
     {n:7, title:"Second-order differential equations", st:"Second-Order Differential Equations (Ch 17 in many editions)", secs:["7.1 Second-Order Linear Equations","7.2 Nonhomogeneous Linear Equations","7.3 Applications~","7.4 Series Solutions of Differential Equations~"]}
   ]},
   { id:"linalg", title:"Linear algebra", route:"econ", ready:true, hours:100, book:"Hefferon, Linear Algebra (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/hefferon", also:[["Axler, Linear Algebra Done Right (free, for the second, proof-based pass)","https://textbooks.aimath.org/textbooks/approved-textbooks/axler/"]], why:"Systems, matrices, eigenvalues. Regression and almost all of econometrics is linear algebra.",
+    gaps:"Not here: numerical methods for big matrices, and proof exercises. Proofs start in the next courses.",
     chapters: [
     {n:1, title:"Linear systems", bk:"Chapter One", secs:["1.1 Row Reduction","1.2 How Many Solutions?","1.3 Reduced Echelon Form"]},
     {n:2, title:"Matrices", bk:"Chapter Three, Matrix Operations", secs:["2.1 Matrix Products","2.2 Inverses","2.3 Transposes, LU and Special Matrices"]},
@@ -75,14 +76,16 @@ var TRACK = {
     {n:13, title:"F distribution and one-way ANOVA", secs:["13.1 One-Way ANOVA~","13.2 The F Distribution and the F-Ratio~","13.3 Facts About the F Distribution~","13.4 Test of Two Variances~"]}
   ]},
   { id:"prob", title:"Probability and mathematical statistics", route:"econ", ready:true, hours:130, book:"Grinstead and Snell, Introduction to Probability (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/grinstead-snell/", also:[["MIT 18.05 readings, for estimation and tests (free)","https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials"]], why:"Probability with calculus: densities, expectation, joint distributions, estimators and likelihood. The American Economic Association lists probability and mathematical statistics as part of the minimum for a PhD.",
+    gaps:"Not here: martingales (measure theory has a first look), Brownian motion, time series and causal inference methods beyond the basics. A PhD's own econometrics courses teach these.",
     chapters: [
     {n:1, title:"Counting and conditioning", bk:"Chapters 3 and 4", secs:["1.1 Counting","1.2 Bayes With Several Causes","1.3 Independence and Traps"]},
     {n:2, title:"Random variables", bk:"Chapters 2, 5, 6 and 10", secs:["2.1 Densities and Distribution Functions","2.2 Expectation and Variance","2.3 Functions of a Random Variable","2.4 Moment Generating Functions","2.5 Jensen's Inequality and Risk"]},
-    {n:3, title:"Joint distributions", bk:"Chapters 4 to 7", secs:["3.1 Joint and Marginal Densities","3.2 Covariance and Correlation","3.3 Conditional Expectation","3.4 The Joint Normal"]},
+    {n:3, title:"Joint distributions", bk:"Chapters 4 to 7", secs:["3.1 Joint and Marginal Densities","3.2 Covariance and Correlation","3.3 Conditional Expectation","3.4 The Joint Normal","3.5 Changing Variables"]},
     {n:4, title:"Limit theorems", bk:"Chapters 8 and 9", secs:["4.1 Inequalities and the Law of Large Numbers","4.2 The Central Limit Theorem and the Delta Method"]},
-    {n:5, title:"Estimation", bk:"not in Grinstead and Snell; use the MIT 18.05 readings", link:"https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials", secs:["5.1 Bias and Mean Squared Error","5.2 Maximum Likelihood","5.3 Moments, Information and the Best Variance","5.4 Bayesian Estimation"]},
+    {n:5, title:"Estimation", bk:"not in Grinstead and Snell; use the MIT 18.05 readings", link:"https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials", secs:["5.1 Bias and Mean Squared Error","5.2 Maximum Likelihood","5.3 Moments, Information and the Best Variance","5.4 Bayesian Estimation","5.5 Sufficient Statistics"]},
     {n:6, title:"Tests and intervals", bk:"not in Grinstead and Snell; use the MIT 18.05 readings", link:"https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials", secs:["6.1 Power and the Neyman-Pearson Idea","6.2 Likelihood Ratios and Intervals"]},
-    {n:7, title:"Markov chains and Poisson processes", bk:"Chapter 11", secs:["7.1 Transition Probabilities","7.2 Absorption and Waiting","7.3 Long-Run Behavior","7.4 The Poisson Process~"]}
+    {n:7, title:"Markov chains and Poisson processes", bk:"Chapter 11", secs:["7.1 Transition Probabilities","7.2 Absorption and Waiting","7.3 Long-Run Behavior","7.4 The Poisson Process~"]},
+    {n:8, title:"The linear regression model", bk:"not in Grinstead and Snell, so use the examples here", secs:["8.1 Least Squares With Matrices","8.2 Gauss-Markov and Standard Errors","8.3 When a Regression Misleads"]}
   ]},
   { id:"proofs", title:"Introduction to proofs", route:"econ", ready:true, hours:80, book:"Hammack, Book of Proof (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/hammack/", why:"The switch from computing answers to proving statements. Do this before real analysis.",
     chapters: [
@@ -94,6 +97,7 @@ var TRACK = {
     {n:6, title:"Cardinality", bk:"Chapter 14", secs:["6.1 Countable Sets","6.2 Uncountable Sets"]}
   ]},
   { id:"real", title:"Real analysis", route:"econ", ready:true, hours:160, book:"Lebl, Basic Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/lebl-ra/", why:"Calculus proved from the ground up. The course that shows an Econ PhD program you can handle first-year theory.",
+    gaps:"Not here: line integrals as proofs and general infinite-dimensional spaces. Measure theory below picks up the second.",
     chapters: [
     {n:1, title:"Real numbers", bk:"Chapter 1", secs:["1.1 Sup and Inf","1.2 Completeness","1.3 Absolute Value and Bounds"]},
     {n:2, title:"Sequences and series", bk:"Chapter 2", secs:["2.1 Limits of Sequences","2.2 Limit Rules and Monotone Sequences","2.3 Subsequences","2.4 Cauchy Sequences","2.5 Series"]},
@@ -101,9 +105,11 @@ var TRACK = {
     {n:4, title:"The derivative", bk:"Chapter 4", secs:["4.1 The Derivative","4.2 The Mean Value Theorem","4.3 Taylor's Theorem"]},
     {n:5, title:"The Riemann integral", bk:"Chapter 5", secs:["5.1 Upper and Lower Sums","5.2 Integrable Functions","5.3 The Fundamental Theorem"]},
     {n:6, title:"Sequences of functions", bk:"Chapter 6", secs:["6.1 Pointwise and Uniform Convergence","6.2 Switching Limits"]},
-    {n:7, title:"Metric spaces", bk:"Chapter 7", secs:["7.1 Metrics","7.2 Open and Closed Sets","7.3 Compactness","7.4 Completeness and Contractions"]}
+    {n:7, title:"Metric spaces", bk:"Chapter 7", secs:["7.1 Metrics","7.2 Open and Closed Sets","7.3 Compactness","7.4 Completeness and Contractions"]},
+    {n:8, title:"Several variables", bk:"Volume II, chapters 8 to 10", secs:["8.1 The Derivative as a Linear Map","8.2 Inverse and Implicit Functions","8.3 Taylor and Second-Order Conditions","8.4 Switching the Order of Integration~"]}
   ]},
   { id:"opt", title:"Optimization for economics", route:"econ", ready:true, hours:90, book:"Boyd and Vandenberghe, Convex Optimization (free)", link:"https://web.stanford.edu/~boyd/cvxbook/", also:[["Sargent and Stachurski, Dynamic Programming (free)","https://dp.quantecon.org/"]], why:"What first-year microeconomics and macroeconomics use every day.",
+    gaps:"Not here: numerical algorithms, optimal control in continuous time, and game theory beyond Nash equilibrium.",
     chapters: [
     {n:1, title:"Convexity", bk:"Chapters 2 and 3", secs:["1.1 Convex Sets","1.2 Concave and Convex Functions","1.3 The Hessian Test","1.4 Quasiconcavity"]},
     {n:2, title:"Constrained optimization", bk:"Chapter 5", secs:["2.1 Lagrange Multipliers","2.2 Kuhn-Tucker Conditions","2.3 Shadow Prices","2.4 Consumers and Firms"]},
@@ -112,26 +118,31 @@ var TRACK = {
     {n:5, title:"Dynamic programming", bk:"not in Boyd; use Sargent and Stachurski", secs:["5.1 Backward Induction","5.2 The Bellman Equation","5.3 The Euler Equation and Growth","5.4 Stopping and Search"]}
   ]},
   { id:"ode", title:"Differential equations", route:"econ", ready:true, hours:80, book:"Lebl, Notes on Diffy Qs (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/lebl-de/", why:"On the American Economic Association's PhD minimum list, and the backbone of growth models. Stewart only introduces the subject, so this needs its own book.",
+    gaps:"Not here: partial differential equations beyond the heat and wave equations, and stochastic differential equations.",
     chapters: [
     {n:1, title:"First-order equations", bk:"Chapter 1", secs:["1.1 Separable Equations","1.2 Linear Equations and Integrating Factors","1.3 Equilibrium, Stability and the Solow Model","1.4 Exact and Bernoulli Equations~","1.5 Euler's Method and Uniqueness"]},
     {n:2, title:"Higher-order linear equations", bk:"Chapter 2", secs:["2.1 Constant Coefficients","2.2 Undetermined Coefficients and Resonance","2.3 The Wronskian and Variation of Parameters~","2.4 Vibrations~"]},
     {n:3, title:"Systems and phase planes", bk:"Chapters 3 and 8", secs:["3.1 Linear Systems","3.2 Phase Planes","3.3 Nonlinear Systems","3.4 Saddle Paths in Economics"]},
     {n:4, title:"Laplace transforms", bk:"Chapter 6", secs:["4.1 The Transform~","4.2 Solving Equations With It~","4.3 Shifts and Final Values~"]},
-    {n:5, title:"Difference equations", bk:"not in this book, so use the examples here", secs:["5.1 First-Order Difference Equations","5.2 Second-Order Difference Equations","5.3 Cobwebs, Stability and Systems"]}
+    {n:5, title:"Difference equations", bk:"not in this book, so use the examples here", secs:["5.1 First-Order Difference Equations","5.2 Second-Order Difference Equations","5.3 Cobwebs, Stability and Systems"]},
+    {n:6, title:"Fourier series", bk:"Chapter 4", secs:["6.1 Fourier Coefficients~","6.2 Convergence~","6.3 The Heat and Wave Equations~"]}
   ]},
   { id:"measure", title:"Measure theory and integration", route:"econ", optional:true, ready:true, hours:150, book:"Axler, Measure, Integration & Real Analysis (free)", link:"https://link.springer.com/book/10.1007/978-3-030-33143-6", why:"Optional before a PhD, useful for econometrics and theory fields. Also the first graduate analysis course.",
+    gaps:"The core only. Not here: the Radon–Nikodym theorem proved in full, Fourier transforms, and Banach space theorems.",
     chapters: [
     {n:1, title:"Measures", bk:"Chapter 2", secs:["1.1 Outer Measure and Null Sets","1.2 Sigma-Algebras and Measures","1.3 Measurable Functions"]},
     {n:2, title:"Integration", bk:"Chapter 3", secs:["2.1 The Lebesgue Integral","2.2 Convergence Theorems"]},
     {n:3, title:"Products and function spaces", bk:"Chapters 5 to 9 and 12", secs:["3.1 Product Measures","3.2 Lp Spaces","3.3 Hilbert Spaces","3.4 Densities and Conditional Expectation"]}
   ]},
   { id:"disc", ready:true, title:"Discrete math and number theory", route:"later", hours:110, book:"Levin, Discrete Mathematics (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/levin/", also:[["Stein, Elementary Number Theory (free)","https://textbooks.aimath.org/textbooks/approved-textbooks/stein/"]],
+    gaps:"The core only. Not here: network flows, Ramsey theory, quadratic reciprocity in depth, and analytic number theory.",
     chapters: [
     {n:1, title:"Counting", bk:"the chapters on counting in Levin", secs:["1.1 Combinations","1.2 Inclusion-Exclusion and Pigeonhole","1.3 Stars and Bars"]},
     {n:2, title:"Recurrences and graphs", bk:"the chapters on sequences and graph theory in Levin", secs:["2.1 Recurrences and Generating Functions","2.2 Graphs and Trees","2.3 Circuits, Planar Graphs and Coloring"]},
     {n:3, title:"Number theory", bk:"Stein, Chapters 1 to 4", secs:["3.1 Divisors and Euclid's Algorithm","3.2 Congruences","3.3 Fermat, Euler and RSA","3.4 Primitive Roots and Squares"]}
   ]},
   { id:"absalg", ready:true, title:"Abstract algebra", route:"later", hours:160, book:"Judson, Abstract Algebra: Theory and Applications (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/judson/",
+    gaps:"The core only. Not here: representation theory. Graduate algebra goes further on groups, modules and Galois theory.",
     chapters: [
     {n:1, title:"Groups", bk:"Chapters 3 to 6", secs:["1.1 Groups and Subgroups","1.2 Cyclic Groups","1.3 Permutations","1.4 Cosets and Lagrange's Theorem"]},
     {n:2, title:"Quotients and structure", bk:"Chapters 9 to 15", secs:["2.1 Homomorphisms","2.2 Normal Subgroups and Quotients","2.3 Finite Abelian Groups","2.4 Group Actions and Sylow"]},
@@ -139,6 +150,7 @@ var TRACK = {
     {n:4, title:"Fields", bk:"Chapters 21 to 23", secs:["4.1 Field Extensions","4.2 Finite Fields","4.3 Galois Theory"]}
   ]},
   { id:"complex", ready:true, title:"Complex analysis", route:"later", hours:120, book:"Beck and others, A First Course in Complex Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/beck-marchesi-pixton-sabalka/",
+    gaps:"The core only. Not here: the Riemann mapping theorem, analytic continuation and special functions.",
     chapters: [
     {n:1, title:"Complex numbers", bk:"Chapter 1", secs:["1.1 Arithmetic and Polar Form","1.2 Powers, Roots, and Regions"]},
     {n:2, title:"Functions", bk:"Chapters 2, 3, and 6", secs:["2.1 Derivatives and Harmonic Functions","2.2 Exponential and Logarithm","2.3 Möbius Transformations~"]},
@@ -146,12 +158,14 @@ var TRACK = {
     {n:4, title:"Series and residues", bk:"Chapters 7 to 9", secs:["4.1 Taylor and Laurent Series","4.2 Residues","4.3 Real Integrals and Counting Zeros"]}
   ]},
   { id:"topo", ready:true, title:"Topology", route:"later", hours:160, book:"Hatcher, Algebraic Topology and his point-set notes (free)", link:"https://pi.math.cornell.edu/~hatcher/AT/ATpage.html",
+    gaps:"The core only. Not here: proofs of the Tychonoff and metrization theorems, cohomology, and smooth manifolds.",
     chapters: [
     {n:1, title:"Spaces and maps", bk:"Point-set notes, chapter 1", secs:["1.1 Open Sets and Bases","1.2 Closure and Interior","1.3 Continuity and Homeomorphisms"]},
     {n:2, title:"Properties of spaces", bk:"Point-set notes, chapters 2 to 4", secs:["2.1 Connectedness","2.2 Compactness","2.3 Hausdorff Spaces and Quotients"]},
     {n:3, title:"Algebraic topology", bk:"Algebraic Topology, chapters 1 and 2", secs:["3.1 Loops and the Fundamental Group","3.2 Van Kampen and Covering Spaces","3.3 Homology and Euler Characteristic"]}
   ]},
   { id:"gradalg", ready:true, title:"Graduate algebra", route:"later", hours:180, book:"Milne, Group Theory, Fields and Galois Theory, and Algebraic Geometry notes (free)", link:"https://www.jmilne.org/math/CourseNotes",
+    gaps:"A first pass, not a full graduate year. Not here: homological algebra, representation theory and algebraic geometry past the Nullstellensatz. Work through the book's own exercises before a qualifying exam.",
     chapters: [
     {n:1, title:"Groups", bk:"Group Theory, chapters 5 and 6", secs:["1.1 Sylow Theorems at Work","1.2 Solvable Groups and Series"]},
     {n:2, title:"Modules", bk:"Ash, Abstract Algebra: The Basic Graduate Year, chapter on modules", secs:["2.1 Modules over a PID","2.2 Canonical Forms","2.3 Exact Sequences and Tensor Products"]},
