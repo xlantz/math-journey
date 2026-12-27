@@ -59,6 +59,27 @@ var TRACK = {
     {n:7, title:"Orthogonality and least squares", bk:"Chapter Three, Projection", secs:["7.1 Projections","7.2 Gram-Schmidt and Orthogonal Matrices","7.3 Least Squares"]},
     {n:8, title:"Symmetric matrices", bk:"not in Hefferon; use Axler, Chapter 7", secs:["8.1 The Spectral Theorem","8.2 Quadratic Forms and Definite Matrices","8.3 Singular Values~"]}
   ]},
+  { id:"proofs", title:"Introduction to proofs", route:"econ", ready:true, hours:80, book:"Hammack, Book of Proof (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/hammack/", why:"The switch from computing answers to proving statements. It comes right after linear algebra, so that you can start real analysis early.",
+    chapters: [
+    {n:1, title:"Sets and logic", bk:"Chapters 1 and 2", secs:["1.1 Sets and Subsets","1.2 Set Operations","1.3 Logic","1.4 Quantifiers"]},
+    {n:2, title:"Direct proof and contrapositive", bk:"Chapters 4 and 5", secs:["2.1 Direct Proof","2.2 Cases and Congruence","2.3 Contrapositive"]},
+    {n:3, title:"Contradiction and other proofs", bk:"Chapters 6 to 9", secs:["3.1 Contradiction","3.2 If and Only If, and Uniqueness","3.3 Proofs About Sets","3.4 Counterexamples"]},
+    {n:4, title:"Induction", bk:"Chapter 10", secs:["4.1 Induction","4.2 Inequalities and Strong Induction"]},
+    {n:5, title:"Relations and functions", bk:"Chapters 11 and 12", secs:["5.1 Equivalence Relations","5.2 Orders and Preferences","5.3 Injective and Surjective","5.4 Images and Preimages"]},
+    {n:6, title:"Cardinality", bk:"Chapter 14", secs:["6.1 Countable Sets","6.2 Uncountable Sets"]}
+  ]},
+  { id:"real", title:"Real analysis", route:"econ", ready:true, hours:160, book:"Lebl, Basic Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/lebl-ra/", why:"Calculus proved from the ground up. Harvard says that most successful applicants have taken it, so take it for credit as well.",
+    gaps:"Not here: line integrals as proofs and general infinite-dimensional spaces. Measure theory below picks up the second.",
+    chapters: [
+    {n:1, title:"Real numbers", bk:"Chapter 1", secs:["1.1 Sup and Inf","1.2 Completeness","1.3 Absolute Value and Bounds"]},
+    {n:2, title:"Sequences and series", bk:"Chapter 2", secs:["2.1 Limits of Sequences","2.2 Limit Rules and Monotone Sequences","2.3 Subsequences","2.4 Cauchy Sequences","2.5 Series"]},
+    {n:3, title:"Continuous functions", bk:"Chapter 3", secs:["3.1 Limits of Functions","3.2 Continuity","3.3 Extreme and Intermediate Values","3.4 Uniform Continuity"]},
+    {n:4, title:"The derivative", bk:"Chapter 4", secs:["4.1 The Derivative","4.2 The Mean Value Theorem","4.3 Taylor's Theorem"]},
+    {n:5, title:"The Riemann integral", bk:"Chapter 5", secs:["5.1 Upper and Lower Sums","5.2 Integrable Functions","5.3 The Fundamental Theorem"]},
+    {n:6, title:"Sequences of functions", bk:"Chapter 6", secs:["6.1 Pointwise and Uniform Convergence","6.2 Switching Limits"]},
+    {n:7, title:"Metric spaces", bk:"Chapter 7", secs:["7.1 Metrics","7.2 Open and Closed Sets","7.3 Compactness","7.4 Completeness and Contractions"]},
+    {n:8, title:"Several variables", bk:"Volume II, chapters 8 to 10", secs:["8.1 The Derivative as a Linear Map","8.2 Inverse and Implicit Functions","8.3 Taylor and Second-Order Conditions","8.4 Switching the Order of Integration~"]}
+  ]},
   { id:"stats", title:"Statistics", route:"econ", ready:true, hours:80, book:"OpenStax Introductory Statistics 2e", url:"https://openstax.org/books/introductory-statistics-2e/pages/", link:"https://openstax.org/details/books/introductory-statistics-2e", site:"stats/index.html", why:"The idea of inference, before the calculus version. Your Chapter 1 explainer is already on the site.",
     chapters: [
     {n:1, title:"Sampling and data", secs:["1.1 Definitions of Statistics, Probability, and Key Terms","1.2 Data, Sampling, and Variation in Data and Sampling","1.3 Frequency, Frequency Tables, and Levels of Measurement","1.4 Experimental Design and Ethics"]},
@@ -87,35 +108,16 @@ var TRACK = {
     {n:7, title:"Markov chains and Poisson processes", bk:"Chapter 11", secs:["7.1 Transition Probabilities","7.2 Absorption and Waiting","7.3 Long-Run Behavior","7.4 The Poisson Process~"]},
     {n:8, title:"The linear regression model", bk:"not in Grinstead and Snell, so use the examples here", secs:["8.1 Least Squares With Matrices","8.2 Gauss-Markov and Standard Errors","8.3 When a Regression Misleads"]}
   ]},
-  { id:"proofs", title:"Introduction to proofs", route:"econ", ready:true, hours:80, book:"Hammack, Book of Proof (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/hammack/", why:"The switch from computing answers to proving statements. Do this before real analysis.",
-    chapters: [
-    {n:1, title:"Sets and logic", bk:"Chapters 1 and 2", secs:["1.1 Sets and Subsets","1.2 Set Operations","1.3 Logic","1.4 Quantifiers"]},
-    {n:2, title:"Direct proof and contrapositive", bk:"Chapters 4 and 5", secs:["2.1 Direct Proof","2.2 Cases and Congruence","2.3 Contrapositive"]},
-    {n:3, title:"Contradiction and other proofs", bk:"Chapters 6 to 9", secs:["3.1 Contradiction","3.2 If and Only If, and Uniqueness","3.3 Proofs About Sets","3.4 Counterexamples"]},
-    {n:4, title:"Induction", bk:"Chapter 10", secs:["4.1 Induction","4.2 Inequalities and Strong Induction"]},
-    {n:5, title:"Relations and functions", bk:"Chapters 11 and 12", secs:["5.1 Equivalence Relations","5.2 Orders and Preferences","5.3 Injective and Surjective","5.4 Images and Preimages"]},
-    {n:6, title:"Cardinality", bk:"Chapter 14", secs:["6.1 Countable Sets","6.2 Uncountable Sets"]}
-  ]},
-  { id:"real", title:"Real analysis", route:"econ", ready:true, hours:160, book:"Lebl, Basic Analysis (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/lebl-ra/", why:"Calculus proved from the ground up. The course that shows an Econ PhD program you can handle first-year theory.",
-    gaps:"Not here: line integrals as proofs and general infinite-dimensional spaces. Measure theory below picks up the second.",
-    chapters: [
-    {n:1, title:"Real numbers", bk:"Chapter 1", secs:["1.1 Sup and Inf","1.2 Completeness","1.3 Absolute Value and Bounds"]},
-    {n:2, title:"Sequences and series", bk:"Chapter 2", secs:["2.1 Limits of Sequences","2.2 Limit Rules and Monotone Sequences","2.3 Subsequences","2.4 Cauchy Sequences","2.5 Series"]},
-    {n:3, title:"Continuous functions", bk:"Chapter 3", secs:["3.1 Limits of Functions","3.2 Continuity","3.3 Extreme and Intermediate Values","3.4 Uniform Continuity"]},
-    {n:4, title:"The derivative", bk:"Chapter 4", secs:["4.1 The Derivative","4.2 The Mean Value Theorem","4.3 Taylor's Theorem"]},
-    {n:5, title:"The Riemann integral", bk:"Chapter 5", secs:["5.1 Upper and Lower Sums","5.2 Integrable Functions","5.3 The Fundamental Theorem"]},
-    {n:6, title:"Sequences of functions", bk:"Chapter 6", secs:["6.1 Pointwise and Uniform Convergence","6.2 Switching Limits"]},
-    {n:7, title:"Metric spaces", bk:"Chapter 7", secs:["7.1 Metrics","7.2 Open and Closed Sets","7.3 Compactness","7.4 Completeness and Contractions"]},
-    {n:8, title:"Several variables", bk:"Volume II, chapters 8 to 10", secs:["8.1 The Derivative as a Linear Map","8.2 Inverse and Implicit Functions","8.3 Taylor and Second-Order Conditions","8.4 Switching the Order of Integration~"]}
-  ]},
-  { id:"opt", title:"Optimization for economics", route:"econ", ready:true, hours:90, book:"Boyd and Vandenberghe, Convex Optimization (free)", link:"https://web.stanford.edu/~boyd/cvxbook/", also:[["Sargent and Stachurski, Dynamic Programming (free)","https://dp.quantecon.org/"]], why:"What first-year microeconomics and macroeconomics use every day.",
-    gaps:"Not here: numerical algorithms, optimal control in continuous time, and game theory beyond Nash equilibrium.",
+  { id:"opt", title:"Optimization for economics", route:"econ", ready:true, hours:130, book:"Boyd and Vandenberghe, Convex Optimization (free)", link:"https://web.stanford.edu/~boyd/cvxbook/", also:[["Sargent and Stachurski, Dynamic Programming (free)","https://dp.quantecon.org/"],["Osborne and Rubinstein, A Course in Game Theory (free after you register)","https://books.osborne.economics.utoronto.ca/"]], why:"What first-year microeconomics and macroeconomics use every day, ending with the topics of Harvard's own math camp and the games in its micro course.",
+    gaps:"Not here: numerical algorithms, stochastic calculus, and mechanism design beyond simple cases.",
     chapters: [
     {n:1, title:"Convexity", bk:"Chapters 2 and 3", secs:["1.1 Convex Sets","1.2 Concave and Convex Functions","1.3 The Hessian Test","1.4 Quasiconcavity"]},
     {n:2, title:"Constrained optimization", bk:"Chapter 5", secs:["2.1 Lagrange Multipliers","2.2 Kuhn-Tucker Conditions","2.3 Shadow Prices","2.4 Consumers and Firms"]},
     {n:3, title:"Comparative statics", bk:"not in Boyd, so use the examples here", secs:["3.1 The Implicit Function Theorem","3.2 The Envelope Theorem","3.3 Duality"]},
     {n:4, title:"Existence", bk:"Chapter 2 for separation; the rest isn't in Boyd", secs:["4.1 The Theorem of the Maximum","4.2 Fixed Points and Equilibrium","4.3 Separation and Linear Programs"]},
-    {n:5, title:"Dynamic programming", bk:"not in Boyd; use Sargent and Stachurski", secs:["5.1 Backward Induction","5.2 The Bellman Equation","5.3 The Euler Equation and Growth","5.4 Stopping and Search"]}
+    {n:5, title:"Dynamic programming", bk:"not in Boyd; use Sargent and Stachurski", secs:["5.1 Backward Induction","5.2 The Bellman Equation","5.3 The Euler Equation and Growth","5.4 Stopping and Search"]},
+    {n:6, title:"Dynamics in macroeconomics", bk:"not in Boyd, so use the examples here", secs:["6.1 Optimal Control","6.2 Growth in Continuous Time","6.3 Expectations and Loglinear Models"]},
+    {n:7, title:"Games and information", bk:"not in Boyd; use Osborne and Rubinstein, A Course in Game Theory", link:"https://books.osborne.economics.utoronto.ca/", secs:["7.1 Nash Equilibrium","7.2 Games Over Time","7.3 Auctions and Hidden Information"]}
   ]},
   { id:"ode", title:"Differential equations", route:"econ", ready:true, hours:80, book:"Lebl, Notes on Diffy Qs (free)", link:"https://textbooks.aimath.org/textbooks/approved-textbooks/lebl-de/", why:"On the American Economic Association's PhD minimum list, and the backbone of growth models. Stewart only introduces the subject, so this needs its own book.",
     gaps:"Not here: partial differential equations beyond the heat and wave equations, and stochastic differential equations.",
@@ -127,7 +129,19 @@ var TRACK = {
     {n:5, title:"Difference equations", bk:"not in this book, so use the examples here", secs:["5.1 First-Order Difference Equations","5.2 Second-Order Difference Equations","5.3 Cobwebs, Stability and Systems"]},
     {n:6, title:"Fourier series", bk:"Chapter 4", secs:["6.1 Fourier Coefficients~","6.2 Convergence~","6.3 The Heat and Wave Equations~"]}
   ]},
-  { id:"measure", title:"Measure theory and integration", route:"econ", optional:true, ready:true, hours:150, book:"Axler, Measure, Integration & Real Analysis (free)", link:"https://link.springer.com/book/10.1007/978-3-030-33143-6", why:"Optional before a PhD, useful for econometrics and theory fields. Also the first graduate analysis course.",
+  { id:"metrics", title:"First-year econometrics", route:"econ", ready:true, hours:90, book:"Cunningham, Causal Inference: The Mixtape (online version)", link:"https://mixtape.scunning.com/", also:[["Hansen, Econometrics (to buy or borrow)","https://users.ssc.wisc.edu/~bhansen/econometrics"]], why:"The topics of Harvard's two first-year econometrics courses, Economics 2120 and 2140: large samples, cause and effect, decisions and shrinkage. Doing this early also helps you read papers and work as a research assistant.",
+    gaps:"Not here: time series, dynamic panel models, moment inequalities and coding with real data. Learn R, Python or Stata next to this course, because research assistants need it.",
+    chapters: [
+    {n:1, title:"Large samples", bk:"not in the Mixtape; see Hansen on large samples, GMM and the bootstrap", secs:["1.1 Convergence and the Delta Method","1.2 GMM and Robust Errors","1.3 The Bootstrap and Clusters"]},
+    {n:2, title:"Cause and effect", bk:"the chapters on potential outcomes, unconfoundedness, instruments, discontinuity and difference-in-differences", secs:["2.1 Potential Outcomes and Experiments","2.2 Comparing Like With Like","2.3 Instruments and Compliers","2.4 Before and After, and Cutoffs"]},
+    {n:3, title:"Decisions, shrinkage and choice", bk:"not in the Mixtape; see Hansen on shrinkage, choice models and kernels", secs:["3.1 Decision Theory","3.2 Shrinkage, Ridge and Lasso","3.3 Choice Models and Kernels"]}
+  ]},
+  { id:"gre", title:"GRE math", route:"econ", ready:true, hours:25, book:"ETS, GRE Math Review (free)", link:"https://www.in.ets.org/pdfs/gre/gre-math-review.pdf", also:[["Khan Academy videos for the GRE (free)","https://www.ets.org/gre/test-takers/general-test/prepare/khan-prep-videos.html"]], why:"Harvard requires the GRE. The math part uses only arithmetic, algebra, geometry and data, but it is about speed and traps. You can do this course any time after Algebra. Scores are valid for five years at most.",
+    gaps:"Not here: full timed tests, and the verbal and writing parts. Take the official practice tests for those.",
+    chapters: [
+    {n:1, title:"Quantitative reasoning", bk:"the whole Math Review", secs:["1.1 Quantitative Comparison","1.2 Numbers and Percents","1.3 Geometry","1.4 Word Problems and Data"]}
+  ]},
+  { id:"measure", title:"Measure theory and integration", route:"econ", optional:true, ready:true, hours:150, book:"Axler, Measure, Integration & Real Analysis (free)", link:"https://link.springer.com/book/10.1007/978-3-030-33143-6", why:"Optional. Harvard's economics department calls a full year of real analysis especially impressive, and this is the natural second term. It also helps with econometrics and theory.",
     gaps:"The core only. Not here: the Radon–Nikodym theorem proved in full, Fourier transforms, and Banach space theorems.",
     chapters: [
     {n:1, title:"Measures", bk:"Chapter 2", secs:["1.1 Outer Measure and Null Sets","1.2 Sigma-Algebras and Measures","1.3 Measurable Functions"]},
